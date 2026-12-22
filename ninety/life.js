@@ -6,6 +6,7 @@
    Options: if(p) only when true, need: a remembered choice (these come up more often)
    Effects that depend on you: pw months of your pay, mo months of your tenant's rent, mp percent of what you've saved, rr rent up or down in percent,
             hv / rv what your home / second place is worth, in percent, baby, house look at homes, sellh / sellr sell it, mg someone manages the place for you
+   loss: someone dies. At most one in a whole life, and rare. Two hard things never come in a row (luck in game.js)
    HAP is what nobody asks you about: one after every roll, before the choice. REN and RC only happen to landlords */
 /* A real choice: an option may only be worth more points if it also costs something, money, hours, pay or luck. No option may contain another one. */
 "use strict";
@@ -50,8 +51,8 @@ const CAR={
 const JOBS={none:["barista","shop","hair","trainer","truck","electric","chef","police","estate","insure"],Business:["account","analyst","insure","estate","lawyer"],Science:["software","engineer","analyst","software"],Arts:["design","film","teacher","lawyer"],"Health & Teaching":["nurse","teacher","physio","doctor"]};
 const at=function(l,y){ if(y<=l[0][0]) return l[0][1]; for(let i=1;i<l.length;i++) if(y<=l[i][0]){ const a=l[i-1],b=l[i]; return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]); } return l[l.length-1][1]; };
 const PPL=["Mostly at a desk","Works with a team","Meets people all day"];
-/* nobody here has a name a real player could have */
-const NAMES=["Pudding","Mochi","Peanut","Sprout","Marshmallow","Button","Dimples","Cricket","Doodle","Jellybean"];
+/* who you might meet: names everyone knows from cartoons and games, and no real player has. Just the names. Nobody who is a kid in their own story, except Nemo, whom Johnny asked for */
+const NAMES=["Nemo","Dory","Simba","Nala","Shrek","Mulan","Baymax","Totoro","Snoopy","Garfield","Tigger","Goofy","Popeye","Scooby","SpongeBob","Squidward","Goku","Sonic","Pac-Man","Megamind","Gru","Pumbaa","WALL-E","Aladdin","Rapunzel","Daffy","Tweety","Johnny Bravo","Doraemon","Zorro"];
 const job=function(p){ return p.job; }, home=function(p){ return p.love===3; }, kid=function(p){ return p.kids>0; }, solo=function(p){ return p.love<2; }, swings=function(p){ return p.job&&p.job.v>=.3; }, is=function(){ const l=[].slice.call(arguments); return function(p){ return p.job&&l.indexOf(p.job.id)>=0; }; };
 const owns=function(p){ return !!p.home; }, rents0=function(p){ return !p.home; };
 const EV=[null,
@@ -235,7 +236,7 @@ const HAP=[null,
 ["coin","The company closes","Your mom loses her job. Dinner gets quieter for a few months, and closer.",{A:-1,L:1}],
 ["card","Snow day","No school. The hill behind the houses is perfect.",{H:1,L:1}],
 ["Adventure","The raffle","You never win anything. Today you win a bike.",{A:1,H:1}],
-["Love","Your grandfather","He taught you cards and let you win. This spring he dies, and you keep the cards.",{L:-1,G:1}],
+["Love","Your grandfather","He taught you cards and let you win. This spring he dies, and you keep the cards.",{L:-1,G:1},{loss:1}],
 ["Health","Chicken pox","Two weeks at home with a stack of comics.",{H:-1,P:1}],
 ["Love","A dog follows you home","He stays eleven years.",{L:2}],
 ["Passion","The substitute teacher","For one month, someone makes you love a subject you hated.",{P:1}],
@@ -251,7 +252,7 @@ const HAP=[null,
 ["Work","Nobody's hiring","The whole country has a bad year. No raises.",{raise:-1},{if:job}],
 ["coin","A bonus","The company had a good year, and for once they share it.",{pw:1.5},{if:job}],
 ["Health","Appendix","It's out by midnight.",{m:-3,H:-1}],
-["coin","Your aunt's envelope","She never had kids. She leaves you a little money and a very bad painting.",{m:12}],
+["coin","Your aunt's envelope","She sold her apartment and moved to the beach. You get a little money and a very bad painting.",{m:12}],
 ["bill","The empty parking spot","You're sure you parked here. The police are sure too.",{m:-4}],
 ["bill","The rent goes up","Three hundred more a month, starting on the first.",{m:-3.6},{if:rents}],
 ["Adventure","Overbooked","They need one volunteer. You get a hotel, a voucher and a strange city.",{A:2,m:.6}],
@@ -273,9 +274,9 @@ const HAP=[null,
 ["Health","Two weeks of waiting","The doctor wants one more test. It's nothing. You walk home the long way.",{H:1,L:1}],
 ["Love","The trampoline","One kid, one ankle, one long night in the emergency room.",{m:-2,L:1},{if:kid}],
 ["Love","Your mother can't live alone","She moves in with two suitcases and a lot of opinions.",{L:2,m:-6,hl:1}],
-["coin","What they left you","A lawyer you've never met reads your uncle's will.",{m:35}],
+["coin","The painting from your aunt","It was never bad. Someone at a fair knows exactly who made it.",{m:35}],
 ["Love","Three days without power","You play cards with neighbors you'd never met.",{L:1,G:1}],
-["Love","Someone your age","An old friend dies. You call everyone else that week.",{L:-1,H:1}],
+["Love","Same table, ten years later","Your old friends all make it, for once. Nobody looks at a phone.",{L:2}],
 ["bill","A letter from the tax office","You both made a mistake. Yours costs money.",{m:-5}],
 ["Love","A drawing on the fridge","Everyone in it is holding hands, and you're the tallest.",{L:1},{if:kid}],
 ["Health","The back goes out","You were picking up a sock.",{H:-1,m:-1}],
@@ -287,7 +288,7 @@ const HAP=[null,
 ["coin","The market falls","You read the number once and close the laptop.",{mp:-14},{if:function(p){ return p.m>40; }}],
 ["coin","The market has a great year","You did nothing. It worked.",{mp:11},{if:function(p){ return p.m>40; }}],
 ["Health","The scare","A tight chest on a Tuesday. You're home by Friday, with a list.",{H:-2,m:-5}],
-["Love","You lose a parent","You keep finding yourself about to call them.",{L:-1,G:1}],
+["Love","You lose a parent","You keep finding yourself about to call them.",{L:-1,G:1},{loss:1}],
 ["coin","The old family house","You and your cousins sell it, and take one doorknob each.",{m:55}],
 ["bill","Water in the basement","It rained for nine days.",{m:-9},{if:own}],
 ["coin","Your street is suddenly cool","There's a bakery with a line. Your home is worth more.",{hv:14},{if:own}],
@@ -303,7 +304,7 @@ const HAP=[null,
 ["Health","The fall","One step you've taken ten thousand times.",{H:-1,m:-3}],
 ["Health","New lenses","They fix your eyes on a Monday. Blue is so blue.",{P:1,A:1}],
 ["Love","Four generations","The baby falls asleep on your arm, and your arm falls asleep too.",{L:2},{if:grown(46)}],
-["Love","An empty chair","One of the old group is gone. You tell his best story at the table.",{L:-1,G:1}],
+["Love","An empty chair","One of the old group is gone. You tell his best story at the table.",{L:-1,G:1},{loss:1}],
 ["coin","The market falls","You've seen this before. You put the kettle on.",{mp:-12},{if:function(p){ return p.m>40; }}],
 ["bill","The phone call","He sounded just like the bank.",{m:-4}],
 ["Love","Visitors from far away","They were only passing through. They stay a week.",{L:2}],
