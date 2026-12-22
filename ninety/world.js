@@ -85,35 +85,6 @@ function build(ch){ // ch 0..5, on the spaces set by setLayout
   return l; }
 function ground(ch,cx,u){ const p=road(u),d=Math.abs(cx-p[0]); let h=p[1]; if(u>97&&u<128&&d<14) return h; if(d>4.4) h+=Math.max(0,Math.floor((Math.sin(cx*.35+ch)+Math.sin(u*.21+ch*2)+1.1)*Math.min(3,(d-4)*.22)*2)/2); return h-.1; }
 
-/* A chibi: big head, small body. mode "sit" shows only head, torso and arms (in a car). */
-function person(l,o){ const sk=o.skin,hr=o.old?"#e9edf5":o.hair,st=o.shirt,t=o.t||0,w=o.walk?Math.sin(t*11)*.7:0,sit=o.sit;
-  if(!sit){ l.limb(-.19,.42,0,.42,.27,.3,NE.qx(w),"#4a5580"); l.limb(.19,.42,0,.42,.27,.3,NE.qx(-w),"#4a5580"); }
-  const b=sit?0:.4; l.box(0,b,0,.72,.62,.46,st); l.box(0,b,0,.74,.12,.48,sh(st,.8));
-  const arm=o.cheer?Math.PI-.4+Math.sin(t*9)*.3:(sit?-1.15:-w*.8); l.limb(-.45,b+.56,0,.46,.2,.24,NE.qx(arm),sh(st,.92)); l.limb(.45,b+.56,0,.46,.2,.24,NE.qx(o.cheer?arm:(sit?-1.15:w*.8)),sh(st,.92));
-  const y=b+.6; l.box(0,y,0,1.06,.94,.96,sk); l.box(0,y+.62,.02,1.18,.5,1.1,hr); l.box(0,y+.12,.36,1.16,.62,.36,hr); [-.55,.55].forEach(function(x){ l.box(x,y+.3,.06,.12,.44,.72,hr); });
-  if(o.long){ l.box(0,y-.32,.42,1.1,.5,.26,hr); }
-  if(o.spike){ [-.3,.05,.35].forEach(function(x,i){ l.box(x,y+1.08,-.1+i*.12,.28,.24,.28,hr); }); }
-  [-.25,.25].forEach(function(x){ l.box(x,y+.24,-.49,.17,.28,.05,"#2e2742"); l.box(x-.03,y+.4,-.52,.07,.08,.03,"#ffffff",.6); l.box(x*1.6,y+.12,-.49,.16,.1,.04,"#ff9aa8"); });
-  if(o.cap){ l.box(0,y+.86,.02,1.24,.34,1.16,st); l.box(0,y+.86,-.72,.9,.12,.45,sh(st,.85)); } }
-
-/* The car, seen from behind. Faces -z. It changes with every chapter of life. */
-function car(l,p,ch,t,o){ const c=p.color,d=sh(c,.78),W="#3a3350",roll=o.roll||0;
-  const wheel=function(x,z,r){ const q=NE.qx(roll); const s=l.s,v=NE.qr(l.q,[x*s,r*s,z*s]); [0,Math.PI/4].forEach(function(a){ l.raw(l.x+v[0],l.y+v[1],l.z+v[2],.34*s,r*1.72*s,r*1.72*s,NE.qm(l.q,NE.qm(q,NE.qx(a))),W,0); }); l.raw(l.x+v[0],l.y+v[1],l.z+v[2],.4*s,r*.8*s,r*.8*s,NE.qm(l.q,q),"#f1f4fa",0); };
-  const big=ch===2||ch===3, w=big?2:1.7, len=big?3:2.5, y=.36;
-  l.box(0,y,0,w,.5,len,c); l.box(0,y-.06,0,w+.12,.16,len+.12,d); l.box(0,y+.5,-len/2+.42,w-.2,.22,.8,c); l.box(0,y+.5,len/2-.14,w,.34,.28,d);
-  l.box(0,y+.52,.0,w-.34,.06,len-1.2,"#5a4a5f"); l.box(0,y+.7,-len/2+.85,w-.3,.42,.08,"#bfeaff",.25);
-  [-w/2+.26,w/2-.26].forEach(function(x){ l.box(x,y+.12,len/2+.03,.32,.2,.08,"#ff5151",o.moving?.2:.8); l.box(x,y+.12,-len/2-.03,.34,.24,.08,"#fff6c9",.8); }); l.box(0,y+.08,len/2+.05,.7,.26,.06,"#ffffff"); l.box(0,y+.14,len/2+.08,.5,.1,.06,c);
-  if(ch===0){ l.box(0,y+.82,len/2-.1,.08,1.1,.08,"#ffffff"); l.box(.38,y+1.55,len/2-.1,.7,.42,.06,"#ffd23f"); }
-  if(ch===1){ l.box(0,y+1.02,len/2-.05,w+.2,.1,.4,d); [-.55,.55].forEach(function(x){ l.box(x,y+.8,len/2-.05,.12,.26,.2,d); }); }
-  if(ch===2){ [-.4,.35].forEach(function(x,i){ l.box(x,y+.8,len/2-.18,.7,.5,.5,i?"#e0a35a":"#5aa9d8"); }); }
-  if(ch===3){ l.box(-.7,y+.6,len/2-.3,.22,1.9,.12,"#ffd23f"); }
-  if(ch===4||ch===5){ ["#ff7f9f","#ffd23f","#7fd0ff"].forEach(function(k,i){ const x=(i-1)*.55,yy=2.6+Math.sin(t*1.6+i)*.12+(i===1?.4:0); l.box(x,y+.7,len/2-.1,.04,yy-.7,.04,"#ffffff"); l.box(x,y+yy,len/2-.1,.5,.58,.5,k); }); }
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(a){ wheel(a[0]*(w/2+.06),a[1]*(len/2-.5),.42); });
-  const sx=l.x,sy=l.y,sz=l.z,ss=l.s,sq=l.q, seat=function(x,yy,z,k,fn){ const v=NE.qr(sq,[x*ss,yy*ss,z*ss]); l.x=sx+v[0];l.y=sy+v[1];l.z=sz+v[2];l.s=ss*k; fn(); l.x=sx;l.y=sy;l.z=sz;l.s=ss; };
-  const kidP=["#ffe0c4","#8a5a3a","#b98cff",1], pas=ch===0?[]:((p.love>=2?[["#ffd9b8","#5a3a2c","#ffb43a",1]]:p.pts&&p.pts.Love>=6?[["#d9a06f","#2e2742","#7fd0ff",0]]:[]).concat((p.kids>0&&ch<4)?[["#e9b48c","#2e2742","#5ecbb5",0]]:[],(p.kids>1&&ch<4)?[kidP]:[])), bob=Math.abs(Math.sin(t*(o.moving?14:3)))*(o.moving?.05:.02), k=ch===0?.8:1;
-  seat(pas.length?-.42:0,y+.55+bob,.05,k*.86,function(){ person(l,{skin:p.skin,hair:p.hair,shirt:c,long:p.long,spike:p.spike,cap:ch===0,old:ch>=4,sit:1,t:t,cheer:o.cheer}); });
-  const front=p.love>=2||(p.pts&&p.pts.Love>=6); pas.forEach(function(a,i){ const grown=front&&i===0, x=grown?.42:(i%2?-.42:.42), z=grown?.05:.95, kk=grown?.82:.62; seat(x,y+.55+bob*(i?1.4:.8),z,kk,function(){ person(l,{skin:a[0],hair:a[1],shirt:a[2],long:a[3],old:ch>=4&&grown,sit:1,t:t+i,cheer:o.cheer}); }); }); }
-
 const PLOT=[[-6.4,-7],[6.4,-7],[-6.4,5],[6.4,5]];
 function plot(l,p,i,ch,t,pop){ const o=PLOT[i],x0=o[0],z0=-PLAZA+o[1],N=TH[ch].night, s=function(x,z,k,yaw){ l.at(x0+x,.06,z0+z,yaw||0,k*pop); };
   s(0,0,1); l.box(0,0,0,8.4,.16,8.4,p.color); l.box(0,.1,0,7.8,.12,7.8,TH[ch].grass[0]);
@@ -130,5 +101,5 @@ const DIG=["111101101101111","010110010010111","111001111100111","11100101100111
 const DF=[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]]]; /* normal, right, up */
 function die(l,x,y,z,q,s,faces){ l.raw(x,y,z,s,s,s,q,"#ffffff",.3);
   DF.forEach(function(f,k){ const g=DIG[faces[k]]; for(let i=0;i<15;i++){ if(g[i]!=="1") continue; const a=(i%3-1)*.2,b=(2-Math.floor(i/3))*.155; const c=[0,1,2].map(function(t){ return (f[0][t]*.5+f[1][t]*a+f[2][t]*b)*s; }),w=NE.qr(q,c),d=[0,1,2].map(function(t){ return (Math.abs(f[0][t])*.06+Math.abs(f[1][t])*.201+Math.abs(f[2][t])*.156)*s; }); l.raw(x+w[0],y+w[1],z+w[2],d[0],d[1],d[2],q,k?"#6b6390":"#ff3f63",.25); } }); }
-return {ICON:ICON,PAL:PAL,get SPACES(){ return SPACES; },setLayout:function(list){ SPACES=list; GAP=list.length>9?5:10; },TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,person:person,car:car,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
+return {ICON:ICON,PAL:PAL,get SPACES(){ return SPACES; },setLayout:function(list){ SPACES=list; GAP=list.length>9?5:10; },TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
 })();

@@ -87,9 +87,9 @@ function Renderer(cv){
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]].forEach(function(x){ gl.texParameteri(gl.TEXTURE_2D,x[0],x[1]); });
   gl.bindFramebuffer(gl.FRAMEBUFFER,fb); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER,null);
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
-  let vp=null; this.gl=gl;
+  const self=this; let vp=null; this.gl=gl; this.bare=false; /* bare: draw only the moving list, for the little pictures in the picker */
   this.setStatic=function(list){ fill(stat,list,gl.STATIC_DRAW); };
-  function draw(){ [stat,dyn].forEach(function(l){ if(!l.n) return; gl.bindVertexArray(l.vao); gl.drawArraysInstanced(gl.TRIANGLES,0,36,l.n); }); }
+  function draw(){ (self.bare?[dyn]:[stat,dyn]).forEach(function(l){ if(!l.n) return; gl.bindVertexArray(l.vao); gl.drawArraysInstanced(gl.TRIANGLES,0,36,l.n); }); }
   this.render=function(list,cam,th,focus){
     fill(dyn,list,gl.DYNAMIC_DRAW);
     const dpr=Math.min(devicePixelRatio||1,2)*(this.q||1), W=Math.max(1,Math.round(cv.clientWidth*dpr)), H=Math.max(1,Math.round(cv.clientHeight*dpr)); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }

@@ -68,11 +68,16 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 .crowd{display:flex;flex-wrap:wrap;gap:7px;max-height:180px;overflow:auto}.crowd span{display:flex;gap:7px;align-items:center;background:var(--soft);border-radius:10px;padding:4px 10px;font-size:15px}.crowd i{background:var(--c)}.seat .x{width:38px;height:38px;padding:0;box-shadow:none;font-size:20px}
 .story{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 14px;font-size:14px}.story b{display:inline-block;min-width:22px}.rank em{font-style:normal;width:20px;text-align:right}.rank small{display:block;font-size:13px;font-weight:500}.rank .off{opacity:.65}.aw{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:15px}#ever{display:grid;gap:9px}
 @media(max-width:760px){#me .who>div{max-width:none;display:flex;gap:8px;align-items:baseline}#said{top:150px;font-size:15px}#feed{bottom:158px}.panel.card p{font-size:16px}.panel.card{gap:9px}.art .i{width:64px;height:64px}.start .go{padding:14px 34px}.art.sm{display:none}.panel.card{padding:12px 13px 15px}.panel.card .opts{gap:7px}.panel.card .opts button{padding:7px 8px}.panel.wide .pick small{font-size:12px;line-height:1.15}.panel.wide .pick{gap:7px}.panel.wide .pick button{padding:7px 6px}.panel.wide .pick .i{width:26px;height:26px}.chip small{font-size:12px}}
+.th{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;background:#e3f2ff;display:block}.shade.dress{place-items:center end;padding-right:3vw}.panel.dress{width:min(600px,100%);animation:none;gap:9px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0;flex:1 1 auto}.col{display:flex;flex-direction:column;min-height:0}.col h3{margin:0 0 5px;font-size:16px;font-weight:800;text-align:center}.tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:auto;align-content:start;background:var(--soft);border-radius:14px;padding:7px;max-height:min(400px,52dvh);overscroll-behavior:contain}.tiles button{padding:4px 4px 3px;border-radius:12px;box-shadow:none;border-color:transparent;font-size:12px;line-height:1.2;min-width:0;display:block}.tiles [aria-pressed=true]{border-color:var(--line);background:var(--sun)}
+.tip{font-size:13px;text-align:center}.row1{grid-template-columns:auto 1fr;align-items:center;gap:10px}#agetag{position:fixed;left:14px;top:14px;background:var(--cream);border:3px solid var(--line);border-radius:12px;padding:4px 14px;font-weight:800;z-index:11}
+.copy{display:flex;gap:8px}.copy .link{flex:1;min-width:0}.copy button{white-space:nowrap;padding:8px 12px}.crowd .th{width:34px;height:34px;border:2.5px solid var(--c)}.crowd small{opacity:.7}.crowd .rm{border:0;box-shadow:none;background:none;padding:2px 6px;font-size:20px;line-height:1}
+@media(max-width:760px){.shade.dress{place-items:end center;padding:10px}.panel.dress{max-height:66dvh;padding:11px 11px 13px;gap:7px}.panel.dress h2{font-size:19px}.cols{gap:6px}.tiles{grid-template-columns:1fr;max-height:none;padding:5px}.col{max-height:36dvh}.tiles .th{aspect-ratio:auto;height:52px;object-fit:contain}.panel.dress .fld input{padding:5px 10px}.col h3{font-size:14px;margin-bottom:3px}.panel.dress .btns button{padding:8px 6px;font-size:15px}.panel.dress .tip{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#roll,.panel,#banner,#big{animation:none}}
 </style>
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
 <div id="hud" hidden><div id="chips"></div><div id="chapwrap"><div id="chap"></div><div id="line"></div></div><div id="dock"><button type="button" id="roll" hidden>Roll</button><div id="me"></div></div></div>
-<div id="feed" aria-live="polite"></div><div id="said" hidden></div><div id="net" hidden>Reconnecting. Your game carries on.</div><div id="fx"></div><div id="banner" hidden></div>
+<div id="agetag" hidden></div><div id="feed" aria-live="polite"></div><div id="said" hidden></div><div id="net" hidden>Reconnecting. Your game carries on.</div><div id="fx"></div><div id="banner" hidden></div>
 <div id="title" hidden><div><h1>Ninety</h1><p class="sub">You get ninety years. Where will the time go?</p></div>
 <div class="start"><button type="button" id="resume" hidden>Continue</button><button type="button" class="go" id="online">Play together</button><div><button type="button" id="join">Join a room</button><button type="button" id="play">On this screen</button></div><div><button type="button" id="how">How to play</button><a href="./">All games</a></div><p class="ver"></p></div></div>
 <button type="button" id="gear" aria-label="Menu"><span></span></button>
@@ -82,10 +87,10 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-22T16:23:17Z";
+const BUILD = "2026-12-22T17:06:17Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
-["engine","life","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
+["engine","looks","life","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
 let stale = false, checkedAt = 0, triedAt = 0, staleKey = "";
 function busy(){ return !(window.NINETY && window.NINETY.idle()); } /* only ever reload on the title screen */
 function paintVer(){
