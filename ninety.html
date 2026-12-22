@@ -5,7 +5,7 @@
 <title>You Only Live Once</title>
 <meta name="robots" content="noindex">
 <meta property="og:title" content="You Only Live Once">
-<meta property="og:description" content="Drive through ninety years. Decide where the time goes.">
+<meta property="og:description" content="Ninety years. Live the life you'd choose again.">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--ink:#2e2750;--cream:#fffaf0;--line:#2e2750;--sun:#ffd23f;--pink:#ff5b7c;--soft:#f0e8d8}
@@ -86,7 +86,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
 <div id="hud" hidden><div id="chips"></div><div id="chapwrap"><div id="chap"></div><div id="line"></div></div><div id="dock"><button type="button" id="roll" hidden>Roll</button><div id="me"></div></div></div>
 <div id="agetag" hidden></div><div id="feed" aria-live="polite"></div><div id="said" hidden></div><div id="net" hidden>Reconnecting. Your game carries on.</div><div id="fx"></div><div id="banner" hidden></div>
-<div id="title" hidden><div><h1>You Only<br>Live Once</h1><p class="sub">You get ninety years. Where will the time go?</p></div>
+<div id="title" hidden><div><h1>You Only<br>Live Once</h1><p class="sub">Ninety years. Live the life you'd choose again.</p></div>
 <div class="start"><div><button type="button" id="resume" hidden>Continue</button><button type="button" id="drop" hidden aria-label="Remove this game">&times;</button></div><button type="button" class="go" id="online">Play together</button><div><button type="button" id="join">Join a room</button><button type="button" id="play">On this screen</button></div><div><button type="button" id="hall">Leaderboard</button><button type="button" id="how">How to play</button></div><div><a href="./">All games</a></div><p class="ver"></p></div></div>
 <button type="button" id="gear" aria-label="Menu"><span></span></button>
 <div id="shade" class="shade" hidden><div id="panel" class="panel" role="dialog" aria-modal="true"></div></div>
@@ -95,7 +95,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-22T20:25:22Z";
+const BUILD = "2026-12-22T20:41:36Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","looks","life","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
