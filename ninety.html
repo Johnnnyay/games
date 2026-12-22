@@ -62,7 +62,7 @@ h1,h2,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800;letter-spaci
 </style>
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
 <div id="hud" hidden><div id="chips"></div><div id="chapwrap"><div id="chap"></div><div id="line"></div></div><div id="dock"><button type="button" id="roll" hidden>Roll</button><div id="me"></div></div></div>
-<div id="fx"></div><div id="big" hidden></div><div id="banner" hidden></div>
+<div id="fx"></div><div id="banner" hidden></div>
 <div id="title" hidden><div><h1>Ninety</h1><p class="sub">You get ninety years. Where will the time go?</p></div>
 <div class="start"><button type="button" id="resume" hidden>Continue</button><button type="button" class="go" id="play">Play</button><div><button type="button" id="how">How to play</button><a href="./">All games</a></div><p class="ver"></p></div></div>
 <button type="button" id="gear" aria-label="Menu"><span></span></button>
@@ -72,7 +72,7 @@ h1,h2,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800;letter-spaci
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-22T07:00:12Z";
+const BUILD = "2026-12-22T15:24:29Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });

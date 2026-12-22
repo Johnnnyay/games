@@ -123,10 +123,10 @@ function plot(l,p,i,ch,t,pop){ const o=PLOT[i],x0=o[0],z0=-PLAZA+o[1],N=TH[ch].n
   for(let k=0;k<v.Giving;k++){ s(-3.5+(k%6)*.62,3.6-Math.floor(k/6)*.5,1); l.y=.25; l.box(0,0,0,.08,.35,.08,"#4a9f45"); l.box(0,.32,0,.28,.2,.28,["#ffb43a","#ff7f9f","#ffffff"][k%3]); }
   if(v.Adventure>=3){ const h=1.6+v.Adventure*.32+Math.sin(t*1.2+i)*.25; s(3.4,-.2,.8); l.y=h; const c="#2fc4c9"; l.box(0,0,0,.7,.5,.7,"#a8713f"); [-.3,.3].forEach(function(x){ l.box(x,.5,.3,.05,.8,.05,"#ffffff"); l.box(x,.5,-.3,.05,.8,.05,"#ffffff"); }); l.box(0,1.2,0,1,.4,1,c); l.box(0,1.6,0,1.8,1.2,1.8,"#ffffff"); l.box(0,1.9,0,1.9,.5,1.9,c); l.box(0,2.8,0,1.2,.4,1.2,c); }
 }
-/* die: value v ends on top */
-const TOPQ={1:[0,0,0,1],6:NE.qx(Math.PI),2:NE.qx(-Math.PI/2),5:NE.qx(Math.PI/2),3:NE.qz(Math.PI/2),4:NE.qz(-Math.PI/2)};
-const PIP={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,1],[-1,1],[1,-1]],5:[[-1,-1],[1,1],[-1,1],[1,-1],[0,0]],6:[[-1,-1],[1,1],[-1,1],[1,-1],[-1,0],[1,0]]};
-function die(l,x,y,z,q,s,col){ l.raw(x,y,z,s,s,s,q,"#ffffff",.12); const F={1:[0,1,0],6:[0,-1,0],2:[0,0,1],5:[0,0,-1],3:[1,0,0],4:[-1,0,0]};
-  for(let v=1;v<=6;v++){ const n=F[v],a=n[1]?[1,0,0]:[0,1,0],b=[n[1]*a[2]-n[2]*a[1],n[2]*a[0]-n[0]*a[2],n[0]*a[1]-n[1]*a[0]]; PIP[v].forEach(function(p){ const c=[0,1,2].map(function(i){ return (n[i]*.5+a[i]*p[0]*.26+b[i]*p[1]*.26)*s; }),w=NE.qr(q,c),d=[0,1,2].map(function(i){ return n[i]?.05*s:.18*s; }); l.raw(x+w[0],y+w[1],z+w[2],d[0],d[1],d[2],q,v===1?"#ff4f6e":col,0); }); } }
-return {ICON:ICON,PAL:PAL,SPACES:SPACES,TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,person:person,car:car,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,TOPQ:TOPQ,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
+/* the number block: seven numbers, 0 to 6. The face toward the driver (+z) is always the number rolled, so what you see is what you move. */
+const DIG=["111101101101111","010110010010111","111001111100111","111001011001111","101101111001001","111100111001111","111100111101111"];
+const DF=[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]]]; /* normal, right, up */
+function die(l,x,y,z,q,s,faces){ l.raw(x,y,z,s,s,s,q,"#ffffff",.3);
+  DF.forEach(function(f,k){ const g=DIG[faces[k]]; for(let i=0;i<15;i++){ if(g[i]!=="1") continue; const a=(i%3-1)*.2,b=(2-Math.floor(i/3))*.155; const c=[0,1,2].map(function(t){ return (f[0][t]*.5+f[1][t]*a+f[2][t]*b)*s; }),w=NE.qr(q,c),d=[0,1,2].map(function(t){ return (Math.abs(f[0][t])*.06+Math.abs(f[1][t])*.201+Math.abs(f[2][t])*.156)*s; }); l.raw(x+w[0],y+w[1],z+w[2],d[0],d[1],d[2],q,k?"#6b6390":"#ff3f63",.25); } }); }
+return {ICON:ICON,PAL:PAL,SPACES:SPACES,TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,person:person,car:car,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
 })();
