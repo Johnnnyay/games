@@ -3,7 +3,7 @@
 const NW = (function(){
 const L=NE.List, sh=NE.shade, STEP=5, END=94, PLAZA=112;
 const PAL={r:"#ff4f6e",w:"#ffffff",p:"#a368ff",y:"#ffd23f",o:"#f0a020",g:"#4cc35a",b:"#3aa7e8",n:"#8a5a3a",t:"#ffe0b0",k:"#3a3350",c:"#2fc4c9",m:"#ff9ec4",s:"#c9d3e0"};
-const ICON={
+const ICON={ Home:["...rr...","..rrrr..",".rrrrrr.","rrrrrrrr",".tttttt.",".tbttnt.",".ttttnt.",".ttttnt."],
  Love:[".rr..rr.","rwrrrrrr","rrrrrrrr","rrrrrrrr",".rrrrrr.","..rrrr..","...rr...","........"],
  Passion:["..pppppp","..pppppp","..p....p","..p....p","..p....p",".pp...pp","ppp..ppp",".p....p."],
  Adventure:["......y.","...w....","..www...","..ccc.w.",".cccccwc",".ccccccc","cccccccc","bbbbbbbb"],
