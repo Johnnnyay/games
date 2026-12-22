@@ -72,12 +72,15 @@ h1{font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:
 
 <script>
 /* The pre-commit hook in the pm-final clone rewrites this time on every commit that touches this file. */
-const BUILD = "2026-10-31T04:37:13Z";
+const BUILD = "2026-12-22T07:00:12Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 const $ = function(id){ return document.getElementById(id); };
 
 /* Newest first. To add a game: one entry here, a page next to this one. */
 const GAMES = [
+  { u: "ninety.html", art: "🚗", bg: "#A8325A", tag: "new",
+    en: { t: "Ninety", d: "Drive through ninety years in a little 3D car. Split your time between work, a business and the people and things you love, then see what you kept.", m: ["1 to 4 players", "One screen", "Phone or laptop"] },
+    zh: { t: "九十年", d: "开着小车，走完一辈子的九十年。时间给工作、事业，还是你爱的人和事？到终点看看留下了什么。游戏内为英文。", m: ["1 到 4 人", "共用一个屏幕", "手机或电脑"] } },
   { u: "undercover.html", art: "🕵️", bg: "#5B3391", tag: "new",
     en: { t: "Undercover", d: "Everyone gets a secret word on their phone. One player's word is slightly different. Give clues, vote, find the undercover.", m: ["4+ players", "Phones", "Zoom ready"] },
     zh: { t: "谁是卧底", d: "每人手机上一个秘密词，有一个人的词不太一样。轮流描述、投票，把卧底找出来。", m: ["4 人以上", "用手机", "Zoom 可用"] } },
