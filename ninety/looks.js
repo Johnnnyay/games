@@ -92,7 +92,7 @@ function car(l,p,ch,t,o){ const V=find(CARS,p.look.k), c=p.color,d=sh(c,.78),rol
   if(ch>3&&ch<9) ["#ff7f9f","#ffd23f","#7fd0ff"].forEach(function(k,i){ const x=(i-1)*.55,yy=2.6+Math.sin(t*1.6+i)*.12+(i===1?.4:0); l.box(x,y+.7,z-.1,.04,yy-.7,.04,"#ffffff"); l.box(x,y+yy,z-.1,.5,.58,.5,k); });
   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(a){ wheel(a[0]*(w/2+.06),a[1]*(z-.5),a[1]>0&&V.back?V.back:V.wheel||.42); });
   if(o.empty) return; const sx=l.x,sy=l.y,sz=l.z,ss=l.s,sq=l.q, seat=function(x,yy,zz,k,b){ const v=NE.qr(sq,[x*ss,yy*ss,zz*ss]); l.x=sx+v[0];l.y=sy+v[1];l.z=sz+v[2];l.s=ss*k; b.sit=1; b.t=t; b.cheer=o.cheer; b.moving=mv; body(l,b); l.x=sx;l.y=sy;l.z=sz;l.s=ss; };
-  const two=ch>0&&(p.love>=2||(p.pts&&p.pts.Love>=6)), bob=Math.abs(Math.sin(t*(mv?14:3)))*(mv?.05:.02), fam=mate(p.look,p.partner||"friend"+p.id);
+  const two=p.love===3, bob=Math.abs(Math.sin(t*(mv?14:3)))*(mv?.05:.02), fam=mate(p.look,p.partner||"friend"+p.id);
   seat(two?-.42:0,y+.55+bob,.05,.88,{look:p.look,color:c,stage:st});
   if(two) seat(.42,y+.55+bob*.8,.05,.84,{look:fam,color:p.love>=2?"#ffb43a":"#7fd0ff",stage:st});
   if(ch>0&&ch<4) for(let i=0;i<Math.min(2,p.kids||0);i++) seat(i?.42:-.42,y+.55+bob*1.4,.92,.7,{look:{c:i?fam.c:p.look.c,v:i?fam.v:p.look.v,o:i?"hoodie":"tee"},color:i?"#b98cff":"#5ecbb5",stage:ch>2?1:0}); }
