@@ -2,9 +2,9 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ninety</title>
+<title>You Only Live Once</title>
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Ninety">
+<meta property="og:title" content="You Only Live Once">
 <meta property="og:description" content="Drive through ninety years. Decide where the time goes.">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #3aa7e8;outline-offse
 .go{background:var(--sun);font-weight:800}.i{width:24px;height:24px;image-rendering:pixelated;vertical-align:-6px;flex:none}
 h1,h2,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(5vh,28px) 20px max(4vh,24px);pointer-events:none;text-align:center}
-#title>*{pointer-events:auto}#title h1{font-size:clamp(76px,17vw,176px);line-height:.9;font-weight:900;color:#fff;letter-spacing:-.04em;-webkit-text-stroke:0;text-shadow:0 5px 0 var(--line),4px 0 0 var(--line),-4px 0 0 var(--line),0 -4px 0 var(--line),4px 4px 0 var(--line),-4px 4px 0 var(--line),0 12px 0 rgba(46,39,80,.35)}
+#title>*{pointer-events:auto}#title h1{font-size:clamp(50px,11.5vw,132px);line-height:.95;font-weight:900;color:#fff;letter-spacing:-.04em;-webkit-text-stroke:0;text-shadow:0 5px 0 var(--line),4px 0 0 var(--line),-4px 0 0 var(--line),0 -4px 0 var(--line),4px 4px 0 var(--line),-4px 4px 0 var(--line),0 12px 0 rgba(46,39,80,.35)}
 #title .sub{font-size:clamp(18px,2.4vw,26px);color:#fff;font-weight:800;margin-top:20px;text-shadow:0 2px 0 var(--line),2px 0 0 var(--line),-2px 0 0 var(--line),0 -2px 0 var(--line)}
 .start{display:flex;flex-direction:column;gap:12px;align-items:center}.start .go{font-size:28px;padding:14px 54px;border-radius:20px}.start small{font-weight:600;opacity:.75;margin-left:6px}
 .start a{color:inherit;text-decoration:none;background:#fff;border:3px solid var(--line);border-radius:14px;padding:9px 16px;box-shadow:0 4px 0 var(--line)}.start div{display:flex;gap:10px;align-items:center}.ver{font-size:12px;color:#fff;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.65)}
@@ -73,12 +73,18 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 .tip{font-size:13px;text-align:center}.row1{grid-template-columns:auto 1fr;align-items:center;gap:10px}#agetag{position:fixed;left:14px;top:14px;background:var(--cream);border:3px solid var(--line);border-radius:12px;padding:4px 14px;font-weight:800;z-index:11}
 .copy{display:flex;gap:8px}.copy .link{flex:1;min-width:0}.copy button{white-space:nowrap;padding:8px 12px}.crowd .th{width:34px;height:34px;border:2.5px solid var(--c)}.crowd small{opacity:.7}.crowd .rm{border:0;box-shadow:none;background:none;padding:2px 6px;font-size:20px;line-height:1}
 @media(max-width:760px){.shade.dress{place-items:end center;padding:10px}.panel.dress{max-height:66dvh;padding:11px 11px 13px;gap:7px}.panel.dress h2{font-size:19px}.cols{gap:6px}.tiles{grid-template-columns:1fr;max-height:none;padding:5px}.col{max-height:36dvh}.tiles .th{aspect-ratio:auto;height:52px;object-fit:contain}.panel.dress .fld input{padding:5px 10px}.col h3{font-size:14px;margin-bottom:3px}.panel.dress .btns button{padding:8px 6px;font-size:15px}.panel.dress .tip{font-size:12px}.panel.setup{gap:9px}.crowd{gap:5px}.crowd span{font-size:14px;padding:2px 7px;gap:5px}.crowd .th{width:28px;height:28px}.crowd small{font-size:11px}.panel.setup .btns button{padding:9px 6px}}
+.pop.pay{font-size:16px;padding:2px 9px;border-width:2px;animation:pay 1.2s linear forwards}@keyframes pay{0%{opacity:0}10%,70%{opacity:1}100%{opacity:0;margin-top:-105px}}.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;background:#dff5dd;border-radius:10px;padding:5px 12px;font-size:14px;width:100%}.opts small{font-size:13px;font-weight:500;line-height:1.25}.panel.wide .jobs button{padding:9px 10px}
+.panel.brd{width:min(640px,100%);animation:none}.shade.brd{place-items:center end;padding-right:3vw}.mine{background:var(--soft);border-radius:14px;padding:9px 13px;display:grid;gap:5px;font-size:15px}.ups{display:flex;flex-wrap:wrap;margin:0 -2px}.mine .fx{font-size:14px}.mine .i{width:18px;height:18px}.ouch{color:#b3261e}
+.sort{display:flex;gap:7px;align-items:center;font-size:15px;font-weight:800}.sort span{margin-right:auto}.sort button{font-size:14px;padding:4px 11px;box-shadow:none}.sort [aria-pressed=true]{background:var(--sun)}
+.board{display:grid;gap:8px}.board section{border:3px solid var(--c);border-radius:15px;background:#fff;padding:8px 11px}.board .late{opacity:.7;border-style:dashed}.top{display:flex;gap:9px;align-items:center}.top em{font-style:normal;font-weight:900;font-size:20px;min-width:16px;text-align:center}.top .th{width:42px;height:42px;flex:none}.nm{flex:1;min-width:0;line-height:1.2}.nm b{font-size:17px}.nm small{display:block;font-size:13px}.top .n{text-align:center;line-height:1.1;min-width:52px;border-radius:9px;padding:3px 5px}.top .n b{display:block;font-size:17px;font-weight:900}.top .n small{font-size:11px}.board .best{background:#ffe27a}
+.five{display:flex;gap:4px;margin-top:6px}.five span{flex:1;text-align:center;font-weight:800;font-size:15px;background:var(--soft);border-radius:8px;padding:2px}.five .i{width:17px;height:17px;vertical-align:-3px;margin-right:4px}.board ul{list-style:none;margin:6px 0 0;padding:0;font-size:14px;font-weight:500;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px 14px}.board li b{display:inline-block;min-width:22px}.foot{position:sticky;bottom:-22px;background:var(--cream);padding:8px 0 22px;margin-bottom:-22px}
+@media(max-width:760px){.shade.brd{place-items:end center;padding:10px}.panel.brd{max-height:78dvh}.top{flex-wrap:wrap;gap:5px 8px}.top .nm{flex:1 1 calc(100% - 92px)}.top .n{flex:1 1 50px;background:var(--soft)}.sort{gap:5px;font-size:14px}.sort button{font-size:13px;padding:4px 8px;white-space:nowrap}.board .late .nm{flex:1}.foot{bottom:-18px;margin-bottom:-18px;padding-bottom:18px}.mine{font-size:14px}.leg{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#roll,.panel,#banner,#big{animation:none}}
 </style>
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
 <div id="hud" hidden><div id="chips"></div><div id="chapwrap"><div id="chap"></div><div id="line"></div></div><div id="dock"><button type="button" id="roll" hidden>Roll</button><div id="me"></div></div></div>
 <div id="agetag" hidden></div><div id="feed" aria-live="polite"></div><div id="said" hidden></div><div id="net" hidden>Reconnecting. Your game carries on.</div><div id="fx"></div><div id="banner" hidden></div>
-<div id="title" hidden><div><h1>Ninety</h1><p class="sub">You get ninety years. Where will the time go?</p></div>
+<div id="title" hidden><div><h1>You Only<br>Live Once</h1><p class="sub">You get ninety years. Where will the time go?</p></div>
 <div class="start"><button type="button" id="resume" hidden>Continue</button><button type="button" class="go" id="online">Play together</button><div><button type="button" id="join">Join a room</button><button type="button" id="play">On this screen</button></div><div><button type="button" id="how">How to play</button><a href="./">All games</a></div><p class="ver"></p></div></div>
 <button type="button" id="gear" aria-label="Menu"><span></span></button>
 <div id="shade" class="shade" hidden><div id="panel" class="panel" role="dialog" aria-modal="true"></div></div>
@@ -87,7 +93,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-22T17:19:44Z";
+const BUILD = "2026-12-22T18:26:42Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","looks","life","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
