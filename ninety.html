@@ -72,7 +72,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:0;flex:1 1 auto}.col{display:flex;flex-direction:column;min-height:0}.col h3{margin:0 0 5px;font-size:16px;font-weight:800;text-align:center}.tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:auto;align-content:start;background:var(--soft);border-radius:14px;padding:7px;max-height:min(400px,52dvh);overscroll-behavior:contain}.tiles button{padding:4px 4px 3px;border-radius:12px;box-shadow:none;border-color:transparent;font-size:12px;line-height:1.2;min-width:0;display:block}.tiles [aria-pressed=true]{border-color:var(--line);background:var(--sun)}
 .tip{font-size:13px;text-align:center}.row1{grid-template-columns:auto 1fr;align-items:center;gap:10px}#agetag{position:fixed;left:14px;top:14px;background:var(--cream);border:3px solid var(--line);border-radius:12px;padding:4px 14px;font-weight:800;z-index:11}
 .copy{display:flex;gap:8px}.copy .link{flex:1;min-width:0}.copy button{white-space:nowrap;padding:8px 12px}.crowd .th{width:34px;height:34px;border:2.5px solid var(--c)}.crowd small{opacity:.7}.crowd .rm{border:0;box-shadow:none;background:none;padding:2px 6px;font-size:20px;line-height:1}
-@media(max-width:760px){.shade.dress{place-items:end center;padding:10px}.panel.dress{max-height:66dvh;padding:11px 11px 13px;gap:7px}.panel.dress h2{font-size:19px}.cols{gap:6px}.tiles{grid-template-columns:1fr;max-height:none;padding:5px}.col{max-height:36dvh}.tiles .th{aspect-ratio:auto;height:52px;object-fit:contain}.panel.dress .fld input{padding:5px 10px}.col h3{font-size:14px;margin-bottom:3px}.panel.dress .btns button{padding:8px 6px;font-size:15px}.panel.dress .tip{font-size:12px}}
+@media(max-width:760px){.shade.dress{place-items:end center;padding:10px}.panel.dress{max-height:66dvh;padding:11px 11px 13px;gap:7px}.panel.dress h2{font-size:19px}.cols{gap:6px}.tiles{grid-template-columns:1fr;max-height:none;padding:5px}.col{max-height:36dvh}.tiles .th{aspect-ratio:auto;height:52px;object-fit:contain}.panel.dress .fld input{padding:5px 10px}.col h3{font-size:14px;margin-bottom:3px}.panel.dress .btns button{padding:8px 6px;font-size:15px}.panel.dress .tip{font-size:12px}.panel.setup{gap:9px}.crowd{gap:5px}.crowd span{font-size:14px;padding:2px 7px;gap:5px}.crowd .th{width:28px;height:28px}.crowd small{font-size:11px}.panel.setup .btns button{padding:9px 6px}}
 @media(prefers-reduced-motion:reduce){#roll,.panel,#banner,#big{animation:none}}
 </style>
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
@@ -87,7 +87,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-22T17:06:17Z";
+const BUILD = "2026-12-22T17:19:44Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","looks","life","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
