@@ -1241,7 +1241,7 @@ const D={
 "It can't be brought back.":"删了就找不回来了。",
 "You disappear from the room, and this life ends here.":"你会从房间里消失，这一生到此为止。",
 "Cancel":"取消",
-"Someone here already had your color, so you got the next free one.":"你的颜色已经有人用了，换成了下一个没人用的。",
+"Someone here already looks exactly like that, so you got a different color.":"这里已经有人跟你一模一样了，所以给你换了个颜色。",
 "Who's playing here?":"谁来玩？",
 "Person":"真人",
 "Computer":"电脑",

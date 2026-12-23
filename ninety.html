@@ -88,6 +88,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 #me{flex-direction:column;gap:5px;padding:8px 16px 9px}#me .who{max-width:100%;gap:8px}#me .who b{font-size:17px}#me .who small{overflow:hidden;text-overflow:ellipsis;min-width:0}.both{display:flex;align-items:center;gap:14px;min-width:0}.have{display:flex;flex-wrap:wrap;gap:4px 14px;border-left:3px solid var(--soft);padding-left:14px;max-width:360px}.re{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.re b{font-size:16px;font-weight:800}.re small{font-size:12px}.re.low{color:#a3341f}.re .i{width:22px;height:22px}
 .i{width:28px;height:28px}.fx.up{background:#dcf3d8!important}.fx.dn{background:#ffe0da!important}.art{background:var(--p,transparent);border-radius:18px;padding:9px 26px;line-height:0}.art.sm{background:none;padding:0}.art .i{width:84px;height:84px}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.two button{padding:9px 6px}
 @media(max-width:760px){#me{gap:4px;padding:6px 8px 7px}#me .who{align-self:center}#me .who b{font-size:15px}#me .who small{font-size:12px}.both{flex-direction:column;gap:5px;width:100%}.have{border-left:0;border-top:2px solid var(--soft);padding:5px 0 0;gap:2px 11px;justify-content:center;width:100%;max-width:none}.re b{font-size:14px}.re small{font-size:11px}.re .i,#me .st .i{width:20px;height:20px}.art .i{width:60px;height:60px}.menu,.two{gap:9px}}
+.tiles button:disabled{opacity:.35}
 /* language */
 .menu .ctl small{margin-left:6px}
 .lang{display:grid;grid-template-columns:1fr 1fr}.lang button{padding:9px 6px;font-size:16px}
@@ -112,7 +113,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-23T05:56:34Z";
+const BUILD = "2026-12-23T06:02:18Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","lang","looks","life","rules","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
