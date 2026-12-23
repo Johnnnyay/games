@@ -60,7 +60,7 @@ h1,h2,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800;letter-spaci
 @media(max-height:560px) and (min-width:761px){#me .st small{display:none}.art .i{width:52px;height:52px}#dock{gap:6px}}
 @media(min-width:1600px) and (min-height:900px){#chips,#chapwrap,#dock,#gear,#banner,.start{zoom:1.4}.panel{zoom:1.35;max-height:calc(74dvh - 24px)}.pop{font-size:27px}}
 button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-weight:800;opacity:1}.chip.away{opacity:.5}.chip small{font-size:13px}#chips.many{gap:3px}#chips.many .chip{padding:1px 8px;font-size:14px}
-.who small{display:block;font-size:13px;font-weight:600;line-height:1.2}.who>div{line-height:1.2}#me .who>div{max-width:210px;white-space:normal}
+.who small{display:block;font-size:13px;font-weight:600;line-height:1.2}.who>div{line-height:1.2}.opts button:disabled{opacity:1!important;background:#efeae0;border-color:#b9b2a6;box-shadow:none;transform:none}.opts button:disabled>*{opacity:.45}.opts button:disabled>.no{opacity:1;color:#a3341f;font-weight:700}#me .who>div{max-width:250px;white-space:normal}
 #said,#net{position:fixed;left:50%;top:112px;transform:translateX(-50%);background:var(--cream);border:3px solid var(--line);border-radius:14px;padding:8px 16px;display:flex;gap:9px;align-items:center;font-size:17px;max-width:calc(100vw - 24px);width:max-content;pointer-events:none;z-index:4}#said i,#feed i,.crowd i,.rank i{width:14px;height:14px;border-radius:4px;border:2px solid var(--line);flex:none}#net{top:auto;bottom:120px;background:#ffdcd6;font-size:14px}
 #feed{position:fixed;left:14px;bottom:130px;display:grid;gap:6px;pointer-events:none;z-index:3;max-width:min(330px,calc(100vw - 28px))}#feed div{background:var(--cream);border:2px solid var(--line);border-radius:12px;padding:5px 11px;font-size:14px;display:flex;gap:8px;align-items:center;animation:slide .3s}
 @media(min-width:760px) and (min-height:560px){.panel.homes{width:min(760px,96%)}.opts.homes{grid-template-columns:1fr 1fr}.opts.homes [data-v="-1"]{align-self:center}}.cols .col:first-child .tiles{grid-template-columns:repeat(3,1fr)}@media(max-width:760px){.cols{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.cols .col:first-child .tiles{grid-template-columns:1fr 1fr}#me .stats{flex-wrap:wrap}#me .st{flex:1 1 17%}#me .st.money{flex:1 1 28%;display:flex;gap:4px;align-items:center;order:2}#me .st.money small{font-size:11px}}.lot{align-self:center;background:#fff0c9;color:#6b4a12;border-radius:99px;padding:3px 14px;font-weight:800;font-size:14px}.odds{background:#dff0ff!important}.art.sm .i{width:52px;height:52px}.pick.two{grid-template-columns:1fr 1fr;width:100%}.pick [aria-pressed=true],.len [aria-pressed=true]{background:var(--sun)}.panel.wide{width:min(560px,100%)}.panel.wide .pick{width:100%}.back{margin:0;padding:8px 14px;list-style:none;background:var(--soft);border-radius:12px;width:100%;font-size:15px;text-align:left}
@@ -98,10 +98,10 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-23T03:37:45Z";
+const BUILD = "2026-12-23T04:31:11Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
-["engine","looks","life","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
+["engine","looks","life","rules","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
 let stale = false, checkedAt = 0, triedAt = 0, staleKey = "";
 function busy(){ return !(window.NINETY && window.NINETY.idle()); } /* only ever reload on the title screen */
 function paintVer(){

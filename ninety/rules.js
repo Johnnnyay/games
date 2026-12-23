@@ -1,0 +1,52 @@
+/* You Only Live Once: what a choice asks of you. Rules only: no events, no drawing, no screens.
+   Every option in life.js says what it GIVES. This file works out what it TAKES, and whether this person has it today.
+
+   What you have:  free hours a week, money, and your own Love, Passion, Adventure, Health, Giving.
+   What it takes:  worked out from the effects, so a new event needs no extra work:
+     - more life points take more free hours. A trip takes the most, a promise (hl) takes its hours every week
+     - money for fun has to be there. Bills, health and the big steps of a life can be borrowed for
+     - giving up Health takes some Health to give
+   To say it yourself, put ask:{...} in the option's extra:  t: free hours, ess: can be borrowed for, Health / Passion / Love / Adventure / Giving: at least this much */
+"use strict";
+const NR = (function(){
+const LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Giving"}, AREA=Object.keys(LET).map(function(k){ return LET[k]; });
+/* effects with the dice averaged in */
+const mean=function(o,k){ const f=o.fx||{}, w=o.win&&o.win[1]||{}, l=o.lose&&o.lose[1]||{}, q=o.odds==null?0:o.odds; return (f[k]||0)+q*(w[k]||0)+(o.odds==null?0:(1-q)*(l[k]||0)); };
+function need(o,icon){ const ask=o.ask||{}, n={t:0,m:Math.max(0,-((o.fx||{}).m||0)),ess:!!(ask.ess||o.after||icon==="bill"||icon==="Health"||icon==="Build"||icon==="Mentor"),pts:{}};
+  AREA.forEach(function(a){ if(ask[a]) n.pts[a]=ask[a]; });
+  if(ask.t!=null) n.t=ask.t; else if(!o.after){ let g=mean(o,"any"); Object.keys(LET).forEach(function(k){ g+=Math.max(0,mean(o,k)); }); const a=mean(o,"A"), h=(o.fx||{}).hl||0; n.t=Math.max(g<1.4?0:g<2.5?14:g<3.5?22:28,a>=2.5?34:a>=1.5?26:0,h?10+6*h:0); }
+  if(((o.fx||{}).H||0)<0) n.worn=1-o.fx.H; return n; }
+/* all the options of one event together. There's always a small way to say yes: the lightest one asks for no hours, unless it's a real trip or it says so itself */
+const LONG=24;
+function needs(opts,icon){ const l=opts.map(function(o){ return need(o,icon); }), min=Math.min.apply(null,l.map(function(n){ return n.t; })); if(l.length>1&&min>0&&min<LONG){ const i=l.findIndex(function(n,k){ return n.t===min&&!(opts[k].ask&&opts[k].ask.t!=null)&&!Object.keys(n.pts).length; }); if(i>=0) l[i].t=0; } return l; }
+/* s: what this person has. {ch, free, m, pay, pts, usd()} */
+const spare=function(s,ess){ return s.ch===1?s.m:ess?s.m+80:Math.max(0,s.m)+Math.max(.6,.06*Math.max(0,s.pay)); };
+function block(s,n){ // the first thing that's missing, in words, or ""
+  if(n.t>s.free) return {k:"time",t:"Needs "+n.t+" free hours a week. You have "+Math.round(s.free)+"."};
+  if(n.m>.001&&n.m>spare(s,n.ess)+.001) return {k:"money",t:"You need "+s.usd(n.m)+"."+(s.m<0?" You're in debt.":" You have "+s.usd(Math.max(0,s.m))+".")};
+  for(const a in n.pts) if(s.pts[a]<n.pts[a]) return {k:"points",t:"Needs "+n.pts[a]+" "+a+". You have "+s.pts[a]+"."};
+  if(n.worn&&s.ch>1&&s.pts.Health<n.worn) return {k:"worn",t:"You're too worn out. Needs "+n.worn+" Health."};
+  return null; }
+/* how likely an event is to come up for this person: what you never have time for stops being offered so often */
+const weight=function(s,opts,icon){ if(!opts.length) return 1; const l=needs(opts,icon).filter(function(n){ return !!block(s,n); }).length; return l===opts.length?.12:l?.6:1; };
+
+/* a business. b: an entry of NL.BIZ. Stage of life, a mentor and your free hours change what it costs, how fast it grows and what it pays */
+const COST={1:1,2:1,3:1.25,4:1.25}, GROW={1:.4,2:1,3:1,4:.8,5:.6,6:.4};
+const biz={
+  cost:function(b,ch,how){ return +(b.m*(COST[ch]||1.25)*(how==="self"?2:1)).toFixed(2); },
+  /* side: next to a job or school */
+  hours:function(b,side,lvl,how,help){ const late=lvl>=6, h=b.h[(side?0:2)+(late?1:0)]+(late&&how!=="mentor"?(side?3:10):0); return Math.max(3,h-(help?(side?5:14):0)); },
+  pay:function(b,lvl,how,ch,help){ return ch===1?lvl*lvl*.3*b.y:lvl*lvl*1.4*b.y*(help?.88:1)-(how==="self"?Math.min(8,b.m):0); },
+  grow:function(b,how,ch,free){ return (how==="mentor"?.14:.06)*b.g*(GROW[ch]||1)*(free<8?.6:1); },
+  /* s also has exp, tech */
+  block:function(s,b,how){ if(b.exp&&s.exp<b.exp) return {k:"skill",t:"Needs "+b.exp+" years in one job. You have "+s.exp+"."}; if(b.tech&&!s.tech) return {k:"skill",t:"You'd need to know how to build it."};
+    const c=biz.cost(b,s.ch,how), h=biz.hours(b,s.side,2,how); if(h>s.free) return {k:"time",t:"Needs "+h+" free hours a week. You have "+Math.round(s.free)+"."};
+    if(c>(s.ch===1?s.m:Math.max(0,s.m)+.1*Math.max(0,s.pay))+.001) return {k:"money",t:"You need "+s.usd(c)+"."+(s.m<0?" You're in debt.":" You have "+s.usd(Math.max(0,s.m))+".")};
+    return block(s,{t:0,m:0,pts:b.ask||{}}); },
+  /* what to put on the table: what fits you, and something that doesn't yet */
+  offer:function(s,list,how,mix){ const l=mix(list.filter(function(b){ return s.ch===1?b.young:!b.young; })), ok=l.filter(function(b){ return !biz.block(s,b,how); }), no=l.filter(function(b){ return ok.indexOf(b)<0; }); return ok.slice(0,no.length?2:3).concat(no).slice(0,3).sort(function(a,b){ return a.m-b.m; }); }
+};
+/* how easy it is to meet someone, when your week is full */
+const meet=function(free){ return free<10?.5:free<20?.8:1; };
+return {need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
+})();
