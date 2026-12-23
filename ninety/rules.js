@@ -61,7 +61,7 @@ const career={
   /* a year of work: Skill for you, Impact when the work helps people, Fame when you're high up in work that people see */
   hours:[-6,0,10],
   skill:function(push,h){ return [.11,.23,.42][push]+.003*Math.max(0,h-42); },
-  gives:function(j,rung){ const up=rung/(j.r.length-1); return {Impact:Math.max(0,j.good-.7)*(.04+.05*up)+.14*up*up,Fame:j.fame*.2*up*up}; },
+  gives:function(j,rung){ const up=rung/(j.r.length-1), g={Impact:Math.max(0,j.good-.7)*(.04+.05*up)+.14*up*up,Fame:j.fame*.2*up*up}; for(const k in j.gv) g[k]=(g[k]||0)+j.gv[k]; return g; },
   /* a new title gets noticed, the last one most of all */
   noticed:function(j,rung){ return rung===j.r.length-1?Math.min(5,1+Math.round(2*j.fame)):rung===j.r.length-2?Math.round(j.fame):0; },
   odds:TOPODDS,
@@ -83,7 +83,7 @@ const risks=function(s){ if(s.ch===1) return {childhood:.15}; const q=s.two?.75:
   home:.015*(s.kids+s.homes),                                           /* more to love, more to fix */
   mentor:s.mentor?-.03:0,
   ties:s.ties&&s.ties.length?NB.luck(s.ties):0}; };                      /* a good marriage steadies you, a bad one doesn't */
-const tide=function(s){ const r=risks(s); let b=0; for(const k in r) b+=r[k]; return Math.max(.12,Math.min(.72,b)); };
+const tide=function(s){ const r=risks(s); let b=0; for(const k in r) b+=r[k]; return Math.max(.05,Math.min(.32,b*.45)); }; /* most surprises are good ones. A bad life still gets more of the hard ones */
 const lean=function(s,icon,bad){ if(s.ch===1) return {w:1,why:""}; const q=s.two?.75:1;
   if(bad){ if(icon!=="Health") return {w:1,why:""}; const low=s.pts.Health<HPAR[s.ch]*q, full=s.ch<5&&s.free<18; return {w:low&&full?2.4:low||full?1.7:.5,why:full?"Weeks this full make it more likely":low?"Low Health makes it more likely":""}; }
   if(AREA.indexOf(icon)<0) return {w:1,why:""}; const r=s.pts[icon]/((icon==="Health"?HPAR:PAR)[s.ch]*q); return {w:Math.max(.5,Math.min(2.2,.4+.7*r)),why:r>1.15?{Love:"You made time for people",Passion:"You kept doing what you love",Adventure:"You're someone who says yes",Health:"You took care of yourself",Impact:"What you gave comes back"}[icon]:""}; };
