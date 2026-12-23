@@ -139,7 +139,7 @@ const mate=function(k,name){ let h=0; String(name).split("").forEach(function(x)
 
 /* one body. o: look, color, stage, sit, walk, cheer, moving, t */
 function body(l,o){ const k=o.look, C=find(CHARS,k.c), s=o.stage, F=WEAR[s], c=C.coats[k.v%C.coats.length], z=SIZE[s], S=l.s; l.s=S*z; const col=o.color, tor=F.torso||col, t=o.t||0, w=o.walk?Math.sin(t*11)*.7:0, sit=o.sit, limb=C.paws?c[1]:c[0];
-  if(C.box){ const y=sit?0:.3; if(!sit) [-.32,.32].forEach(function(x){ l.box(x,0,-.02,.28,.34,.3,c[0]); l.box(x,0,-.14,.32,.14,.42,c[0]); [-.07,.07].forEach(function(k){ l.box(x+k,.02,-.36,.03,.08,.02,c[1]); }); }); const top=C.head(l,y,s,c,t,o.cheer,col); candle(l,0,y+top,.12,s,col,t); l.s=S; return; }
+  if(C.box){ const y=sit?0:.3; if(!sit&&!C.noleg) [-.32,.32].forEach(function(x){ l.box(x,0,-.02,.28,.34,.3,c[0]); l.box(x,0,-.14,.32,.14,.42,c[0]); [-.07,.07].forEach(function(k){ l.box(x+k,.02,-.36,.03,.08,.02,c[1]); }); }); const top=C.head(l,y,s,c,t,o.cheer,col); candle(l,0,y+top,.12,s,col,t); l.s=S; return; }
   if(!sit){ const lg=F.legs&&!F.legc?F.legs:F.legc?col:"#4a5580"; l.limb(-.19,.42,0,.42,.27,.3,NE.qx(w),lg); l.limb(.19,.42,0,.42,.27,.3,NE.qx(-w),lg); }
   const b=sit?0:.4; l.box(0,b,0,.72,.62,.46,tor); F.draw(l,b,col,{t:t,moving:o.moving});
   const a=o.cheer?Math.PI-.4+Math.sin(t*9)*.3:(sit?-1.15:-w*.8), a2=o.cheer?a:(sit?-1.15:w*.8); [[-.45,a],[.45,a2]].forEach(function(m){ const q=NE.qx(m[1]); l.limb(m[0],b+.56,0,.36,.2,.24,q,sh(tor,.92)); const e=NE.qr(q,[0,-.36,0]); l.limb(m[0]+e[0],b+.56+e[1],e[2],.13,.21,.25,q,limb); });
@@ -150,13 +150,13 @@ function body(l,o){ const k=o.look, C=find(CHARS,k.c), s=o.stage, F=WEAR[s], c=C
 /* a car with its people. faces -z. small things change with every chapter of life */
 function car(l,p,ch,t,o){ const V=find(CARS,p.look.k), c=p.color,d=sh(c,.78),roll=o.roll||0, w=1.8,n=2.8,y=.36+(V.wheel?.14:0)+(V.up||0)+(V.air?Math.sin(t*2.4)*.05:0), st=stage(o.age), mv=o.moving;
   const wheel=function(x,z,r){ const q=NE.qx(roll), s=l.s,v=NE.qr(l.q,[x*s,r*s,z*s]); [0,Math.PI/4].forEach(function(a){ l.raw(l.x+v[0],l.y+v[1],l.z+v[2],.34*s,r*1.72*s,r*1.72*s,NE.qm(l.q,NE.qm(q,NE.qx(a))),"#3a3350",0); }); l.raw(l.x+v[0],l.y+v[1],l.z+v[2],.4*s,r*.8*s,r*.8*s,NE.qm(l.q,q),"#f1f4fa",0); };
-  V.draw(l,c,d,w,n,y,t,mv); if(!V.flat) l.box(0,y+.52,.1,w-.34,.06,n-1.2,"#5a4a5f"); const z=n/2;
+  V.draw(l,c,d,w,n,y,t,mv,o.cheer); if(!V.flat) l.box(0,y+.52,.1,w-.34,.06,n-1.2,"#5a4a5f"); const z=n/2;
   if(!V.under) [-w/2+.26,w/2-.26].forEach(function(x){ l.box(x,y+.12,z+(V.id==="pickup"?.17:.03),.32,.2,.08,"#ff5151",mv?.2:.8); if(V.id!=="racer") l.box(x,y+.12,-z-(V.id==="pickup"?.18:.03),.34,.24,.08,"#fff6c9",.8); });
   if(ch===0){ l.box(w/2-.12,y+.6,z-.1,.08,1.3,.08,"#ffffff"); l.box(w/2+.24,y+1.5,z-.1,.7,.42,.06,"#ffd23f"); }
   if(ch===1&&!V.wing&&!V.under){ [-.55,.55].forEach(function(x){ l.box(x,y+.7,z-.05,.12,.36,.2,d); }); l.box(0,y+1.02,z-.05,w+.2,.1,.4,d); }
   if(ch===2) [-.4,.35].forEach(function(x,i){ l.box(x,y+.8,z-.12,.7,.5,.4,i?"#e0a35a":"#5aa9d8"); }); if(ch===3) l.box(-.75,y+.6,z-.2,.22,1.9,.12,"#ffd23f");
   if(ch>3&&ch<9) ["#ff7f9f","#ffd23f","#7fd0ff"].forEach(function(k,i){ const x=(i-1)*.55,yy=2.6+Math.sin(t*1.6+i)*.12+(i===1?.4:0); l.box(x,y+.7,z-.1,.04,yy-.7,.04,"#ffffff"); l.box(x,y+yy,z-.1,.5,.58,.5,k); });
-  if(V.under) V.under(l,c,w,n,y,t,mv); else [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(a){ wheel(a[0]*(w/2+.06),a[1]*(z-.5),a[1]>0&&V.back?V.back:V.wheel||.42); });
+  if(V.under) V.under(l,c,w,n,y,t,mv,o.cheer); else [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(a){ wheel(a[0]*(w/2+.06),a[1]*(z-.5),a[1]>0&&V.back?V.back:V.wheel||.42); });
   if(o.empty) return; const sx=l.x,sy=l.y,sz=l.z,ss=l.s,sq=l.q, seat=function(x,yy,zz,k,b){ const v=NE.qr(sq,[x*ss,yy*ss,zz*ss]); l.x=sx+v[0];l.y=sy+v[1];l.z=sz+v[2];l.s=ss*k; b.sit=1; b.t=t; b.cheer=o.cheer; b.moving=mv; body(l,b); l.x=sx;l.y=sy;l.z=sz;l.s=ss; };
   const two=p.love===3, bob=Math.abs(Math.sin(t*(mv?14:3)))*(mv?.05:.02), fam=mate(p.look,p.partner), fit=Math.min(.8,.98/Math.max(find(CHARS,p.look.c).w,find(CHARS,fam.c).w));
   seat(two?-.47:0,y+.55+bob,.05,two?fit:.88,{look:p.look,color:c,stage:st});
