@@ -16,7 +16,8 @@ const LAY={full:[null,
  ["card","Love","card","grad","Mentor","coin","Work","Love","card","Passion","Health","coin","Mentor","Love","card","bill","Adventure","cake"],
  ["Work","Love","Health","Mentor","bill","coin","Passion","card","Love","Giving","Mentor","coin","card","Adventure","Love","bill","Work","cake"],
  ["Adventure","Love","Mentor","Work","Health","coin","Passion","card","bill","Giving","Love","coin","Work","card","Health","Love","card","cake"],
- ["Love","Health","Passion","card","Giving","coin","Adventure","Love","card","Health","Passion","coin","Giving","Love","card","Adventure","card","cake"]]};
+ ["Love","Health","Passion","card","Giving","coin","Adventure","Love","card","Health","Passion","coin","Giving","Love","card","Adventure","card","cake"],
+ ["Love","Adventure","card","Passion","Giving","Health","card","Love","coin","cake"]]}; /* the last one is the bonus stage, 90 to 100, for people who kept their Health up */
 const MAJORS={Business:"Money, markets and people",Science:"Code, data and how things work",Arts:"Design, words, film and music","Health & Teaching":"Looking after people"};
 /* Careers. c: pay by years of experience, in thousands of today's dollars. h: hours a week by years of experience.
    v: how much a year can swing, up or down. ppl: 0 desk, 1 team, 2 clients.
@@ -211,6 +212,26 @@ const EV=[null,
 ["coin","The will","You sit down with a pen and a cup of tea.",[["Give some now, and watch",{m:-20,G:2}],["Write it all down",{L:1}]]],
 ["coin","The coin jar","Seventy years of coins, on the kitchen table.",[["Count them with the little ones",{L:1,m:.4}],["Give the jar away",{G:1}]]],
 ["coin","A big sale in the garage","Everything you don't need, on the lawn.",[["Sell it all",{m:1.5,H:1}],["Take one thing, half price",{L:1,G:1}]]]
+],
+[ // 90 to 100, only if you kept your health
+["Love","The youngest one","A great-grandchild asks if you were ever small.",[["Show them the photo",{L:2}],["Show them on the swing",{A:1,L:1}]]],
+["Love","The last of the old group","Two of you left, and a lot to laugh about.",[["Call every evening",{L:2}],["Record all the stories",{L:1,G:1}]]],
+["Love","Sunday table","They built it longer, so everyone fits.",[["Sit in the middle",{L:2}],["Sit next to the newest person",{L:1,G:1}]]],
+["Love","Dancing in the kitchen","TA still leads. TA still gets it wrong.",[["One more song",{L:2}],["Teach the little ones the steps",{L:1,P:1}]],{if:home}],
+["Adventure","The sea at 6 AM","You haven't been in for eleven years.",[["All the way in",{},{odds:.6,win:["Cold, perfect, and you scream like a kid.",{A:3}],lose:["A wave wins. You laugh, and then you cough for a week.",{A:1,H:-1}]}],["Up to the knees",{A:1,L:1}]]],
+["Adventure","First time on a plane up front","They let you see the cockpit.",[["Pay for the whole family to come",{m:-12,A:1,L:2}],["Go with one old friend",{A:1,L:1}]]],
+["Adventure","A road you never took","It's been there the whole time, behind the bakery.",[["See where it ends",{A:2}],["Bring the neighbor's dog",{A:1,H:1}]]],
+["Passion","A room of your own work","The library hangs up seventy years of it.",[["Make one new thing for it",{P:2}],["Give a piece to everyone who comes",{G:2}]]],
+["Passion","Learning at ninety-something","Your teacher is twenty-two.",[["Do all the homework",{P:2}],["Trade lessons",{P:1,G:1}]]],
+["Giving","Your name on a door","A small school would like to use it.",[["Pay for the books too",{m:-30,G:3}],["Come and read to them",{G:1,L:1}]]],
+["Giving","The whole street asks you","How do you get to this age?",[["Tell them the truth",{G:2}],["Say it's the cake",{L:1,A:1}]]],
+["Health","The walking group","You're the oldest by nineteen years.",[["Set the pace",{H:2}],["Walk at the back and talk",{H:1,L:1}]]],
+["Health","The doctor is surprised","\"Whatever you're doing, keep doing it.\"",[["Keep doing it",{H:2}],["Celebrate with fries",{P:1,A:1}]]],
+["card","A reporter calls","They want one sentence about your life.",[["\"I'd do it again.\"",{P:1,L:1}],["Give them two hours",{G:2}]]],
+["card","The box in the attic","Letters you wrote and never sent.",[["Send them now",{L:2}],["Read them once, and smile",{P:1,H:1}]]],
+["card","A free afternoon","Sun on the porch, nothing to do.",[["Invite whoever walks by",{L:1,G:1}],["Not one thing",{H:1,P:1}]]],
+["coin","The money that's left","You won't need most of it.",[["Pay for someone's first year of college",{m:-25,G:3}],["Give everyone a little, in envelopes",{m:-10,L:2}],["Leave it in the will",{G:1}]]],
+["coin","Your first paycheck","Someone found it framed in the hall. They want to buy it.",[["Sell it",{m:2}],["Hang it back up",{P:1}]]]
 ]];
 /* what a business throws at you. odds come from how you're doing it: with a mentor or alone */
 const BZ=[
@@ -316,6 +337,17 @@ const HAP=[null,
 ["Giving","The bench","The street gets together and puts your name on one.",{G:2}],
 ["Adventure","A window seat","Someone gives you theirs. You see the whole coast.",{A:1}],
 ["Health","First to finish","The walking group makes you captain.",{H:1}]
+],
+[
+["Love","A new baby has your name","The first one in ninety years.",{L:2}],
+["Health","A slow winter","You mostly look at the snow. It's good snow.",{H:-1,P:1}],
+["Love","The whole family in one photo","The photographer has to stand in the road.",{L:2}],
+["Adventure","A comet","You saw it once before, as a kid. Almost nobody can say that.",{A:2}],
+["Passion","Someone hums it","A stranger on the bus, and it's yours.",{P:2}],
+["Giving","A card from a grown-up","You taught them to read.",{G:2}],
+["bill","The hearing aids","Now you can hear what they say about you.",{m:-4,L:1}],
+["Health","The stairs win","You move your bed down to the ground floor.",{H:-1,m:-3}],
+["card","A birthday parade","The fire truck comes too.",{L:1,A:1}]
 ]];
 /* Homes. v: price in thousands of today's dollars. A typical US home sold for $409,400 in November 2026 (National Association of Realtors).
    First-time buyers usually put 10% down (NAR 2025). A 30-year loan was 7.15% in December 2026 (Freddie Mac), which we count as 4.6% after inflation,

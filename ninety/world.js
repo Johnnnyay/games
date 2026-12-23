@@ -28,7 +28,8 @@ const TH=[
  {top:"#3f9ff0",fog:"#d8f1ff",sun:[.5,.85,.75],sunC:"#fff4d8",sunP:.64,amb:"#b8cbe4",amb2:"#b9b9b4",fogR:[45,95],grass:["#6fcf63","#63c257","#7edb70"],dirt:"#a3744b",road:"#8b93a5",edge:"#ffffff"},
  {top:"#5c9fe0",fog:"#ffdcae",sun:[-.6,.7,.7],sunC:"#ffd9a0",sunP:.66,amb:"#c2bcd4",amb2:"#c4ab98",fogR:[45,95],grass:["#e0b24f","#d8a645","#ecc062"],dirt:"#a8683f",road:"#c98f6a",edge:"#fff0d2"},
  {top:"#1c2a63",fog:"#8fa5e0",sun:[.45,.8,.5],sunC:"#cfdcff",sunP:.42,amb:"#97a6dc",amb2:"#97a0cf",fogR:[42,92],grass:["#f1f6ff","#e6eefc","#fafcff"],dirt:"#9fb0d6",road:"#a9b8de",edge:"#ffe9a8",stars:.9,night:1},
- {top:"#7fc3ff",fog:"#fff0d6",sun:[.2,.9,-.5],sunC:"#fff0c0",sunP:.55,amb:"#d3d6ea",amb2:"#c9bcc4",fogR:[40,90],grass:["#ffffff","#f6f9ff","#fdf6ff"],dirt:"#e4e9fb",road:"#ffe7a3",edge:"#ffffff"}];
+ {top:"#7fc3ff",fog:"#fff0d6",sun:[.2,.9,-.5],sunC:"#fff0c0",sunP:.55,amb:"#d3d6ea",amb2:"#c9bcc4",fogR:[40,90],grass:["#ffffff","#f6f9ff","#fdf6ff"],dirt:"#e4e9fb",road:"#ffe7a3",edge:"#ffffff"},
+ {top:"#ff9fb8",fog:"#ffe3b8",sun:[-.35,.5,-.8],sunC:"#ffdf9e",sunP:.62,amb:"#dcc6e0",amb2:"#e2c0b4",fogR:[45,95],grass:["#b7dd6b","#abd45f","#c6e67c"],dirt:"#b98263",road:"#f3d3a4",edge:"#fff6dc"}]; /* 6: the bonus stage, a long sunrise */
 const sm=function(a,b,x){ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 let ph=0;
 function road(u){ const w=1-sm(86,100,u), a=sm(-6,8,u)*w; return [ (5*Math.sin(u/12+ph)+1.6*Math.sin(u/6.1+ph*2))*a, (.9*Math.sin(u/9+ph)+.6*Math.sin(u/15))*a, -u ]; }
@@ -71,7 +72,7 @@ function build(ch){ // ch 0..5, on the spaces set by setLayout
   // scenery, both sides, never on the road
   const put=function(u,d,yaw,fn,s){ const p=road(u); l.at(p[0]+d,p[1]-.1+(Math.abs(d)>5?0:0),p[2],yaw||0,s||1); const hh=ground(ch,p[0]+d,u); l.y=hh; fn(l); };
   const face=function(d){ return d>0?-Math.PI/2:Math.PI/2; };
-  const kinds=["pink","green","green","palm","pine","cloud"][ch];
+  const kinds=["pink","green","green","palm","pine","cloud","pink"][ch];
   for(let u=-8;u<134;u+=2.6) [-1,1].forEach(function(s){ const plaza=u>95&&u<129, near=plaza?14.5:5.2, d=s*(near+R()*2), far=s*(near+5+R()*9); if(ch===3&&s>0&&!plaza){ if(R()<.45) put(u,s*(5.5+R()),R()*6,function(){ tree(l,R,"palm"); }); return; }
     const r=R();
     if(ch===0){ if(r<.4) put(u,d,R()*6,function(){ flowers(l,R); }); else if(r<.55) put(u,d,0,function(){ mush(l,R()<.5?"#ff6b6b":"#ff9d3c"); },.8); else if(r<.62) put(u,s*(near+2),face(s),function(){ swing(l); }); if(R()<.55) put(u,far,R()*6,function(){ tree(l,R,R()<.5?"pink":"green"); },1+R()*.5); if(R()<.17) put(u,s*(near+7),face(s),function(){ house(l,["#fff1d6","#ffe0e8","#dff3ff"][Math.floor(R()*3)],["#ff7f6b","#5aa9ff","#ff9ec4"][Math.floor(R()*3)],0); }); }
@@ -79,6 +80,7 @@ function build(ch){ // ch 0..5, on the spaces set by setLayout
     if(ch===2){ if(r<.3) put(u,d,R()*6,function(){ flowers(l,R); }); if(R()<.36) put(u,s*(near+5.5+R()*2),face(s),function(){ house(l,["#ffffff","#ffe9c9","#e0f0ff","#ffe1e1"][Math.floor(R()*4)],["#e8604c","#4f7fd0","#58a86b","#8a63c9"][Math.floor(R()*4)],0,R()<.5); }); else if(R()<.6) put(u,far,R()*6,function(){ tree(l,R,"green"); },1.1+R()*.4); }
     if(ch===3){ if(R()<.55) put(u,far,R()*6,function(){ tree(l,R,"autumn"); },1+R()*.5); if(r<.2) put(u,d,R()*6,function(){ rock(l,R,"#c9b8a8"); }); if(r>.88) put(u,s*(near+6),face(s),function(){ house(l,"#fff6e6","#3f8fb5",0); }); }
     if(ch===4){ if(R()<.6) put(u,far,R()*6,function(){ tree(l,R,"pine"); },1+R()*.5); if(r<.1) put(u,d,face(s)*.7,function(){ snowman(l); }); else if(r<.35) put(u,s*(plaza?14:4.3),0,function(){ lamp(l); }); if(r>.86) put(u,s*(near+6.5),face(s),function(){ house(l,"#b98a6a","#f4f8ff",1); }); }
+    if(ch===6){ if(r<.55) put(u,d,R()*6,function(){ flowers(l,R); }); if(R()<.5) put(u,far,R()*6,function(){ tree(l,R,"pink"); },1.1+R()*.6); if(R()<.16) put(u,s*(near+8),face(s),function(){ l.box(0,5+R()*3,0,1.1,.8,1.1,"#a8713f"); const y=l.y; l.y+=6.8*l.s; const c=["#ff7f9f","#ffd23f","#7fd0ff"][Math.floor(R()*3)]; [[2,.7],[3.2,1.1],[3.8,1.7],[3,1]].forEach(function(b,i){ l.box(0,[1,1.6,2.6,4.2][i],0,b[0],b[1],b[0],i%2?"#ffffff":c); }); l.y=y; }); }
     if(ch===5){ if(R()<.5) put(u,far,R()*6,function(){ tree(l,R,"cloud"); },1+R()*.6); else if(r<.4) put(u,d,0,function(){ l.box(0,0,0,.5,3+R()*2,.5,"#ffe9b0"); l.box(0,3.6,0,.9,.9,.9,"#fff6cf",1); }); } });
   if(ch===3){ l.at(15,-1.6,-60,0); rock(l,R,"#c9b8a8"); light(l); }
   if(ch===5){ l.at(0,0,-PLAZA-12); for(let i=0;i<9;i++) l.box(0,0,-i*1.1,8-i*.3,.4+i*.45,1.1,i%2?"#fff6df":"#ffe9b0"); [-4,4].forEach(function(x){ l.box(x,0,-9.5,1.2,11,1.2,"#ffffff"); }); l.box(0,11,-9.5,10,1.2,1.3,"#ffe08a",.4); l.box(0,4,-10,6.6,7,.3,"#fffbe6",1); }
@@ -101,5 +103,5 @@ const DIG=["111101101101111","010110010010111","111001111100111","11100101100111
 const DF=[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]]]; /* normal, right, up */
 function die(l,x,y,z,q,s,faces){ l.raw(x,y,z,s,s,s,q,"#ffffff",.3);
   DF.forEach(function(f,k){ const g=DIG[faces[k]]; for(let i=0;i<15;i++){ if(g[i]!=="1") continue; const a=(i%3-1)*.2,b=(2-Math.floor(i/3))*.155; const c=[0,1,2].map(function(t){ return (f[0][t]*.5+f[1][t]*a+f[2][t]*b)*s; }),w=NE.qr(q,c),d=[0,1,2].map(function(t){ return (Math.abs(f[0][t])*.06+Math.abs(f[1][t])*.201+Math.abs(f[2][t])*.156)*s; }); l.raw(x+w[0],y+w[1],z+w[2],d[0],d[1],d[2],q,k?"#6b6390":"#ff3f63",.25); } }); }
-return {ICON:ICON,PAL:PAL,get SPACES(){ return SPACES; },setLayout:function(list){ SPACES=list; GAP=list.length>9?5:10; },TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
+return {ICON:ICON,PAL:PAL,get SPACES(){ return SPACES; },setLayout:function(list){ SPACES=list; GAP=90/list.length; },TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
 })();
