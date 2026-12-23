@@ -6,7 +6,7 @@ const HOST="wss://diamond-hq.huangzheng0227.workers.dev/ninety-room/", ABC="ABCD
 let ws=null, me=null, on=null, tries=0, timer=0, beat=0, heard=0, want=false, last=null;
 const pick=function(s,n){ const a=new Uint32Array(n); crypto.getRandomValues(a); return Array.from(a,function(x){ return s[x%s.length]; }).join(""); };
 function open(){ clearTimeout(timer); let s; try{ s=ws=new WebSocket(HOST+me.code); }catch(e){ return again(); }
-  s.onopen=function(){ heard=Date.now(); s.send(JSON.stringify({t:"join",id:me.id,name:me.name,look:me.look,mode:me.mode,create:!!me.create})); };
+  s.onopen=function(){ heard=Date.now(); s.send(JSON.stringify({t:"join",id:me.id,name:me.name,look:me.look,mode:me.mode,create:!!me.create,world:me.world})); };
   s.onmessage=function(e){ if(s!==ws) return; heard=Date.now(); if(e.data==="pong") return; let d; try{ d=JSON.parse(e.data); }catch(x){ return; } if(d.t==="room"){ tries=0; me.create=false; if(last) s.send(last); } if(d.t==="no") want=false; on(d); };
   s.onclose=function(){ if(s===ws) again(); }; }
 function again(){ ws=null; if(!want) return; tries++; on({t:"lost",tries:tries}); timer=setTimeout(open,Math.min(8000,700*Math.pow(1.7,tries))); }

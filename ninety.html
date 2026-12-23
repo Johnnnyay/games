@@ -115,10 +115,10 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-23T20:37:01Z";
+const BUILD = "2026-12-23T23:08:12Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
-["engine","lang","looks","more","life","rules","ties","net","world","themes","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
+["engine","lang","looks","more","life","rules","ties","net","world","themes","ways","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
 let stale = false, checkedAt = 0, triedAt = 0, staleKey = "";
 function busy(){ return !(window.NINETY && window.NINETY.idle()); } /* only ever reload on the title screen */
 function paintVer(){
