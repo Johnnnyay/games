@@ -3,7 +3,7 @@
 
    What you have:  free hours a week, money, and your own Love, Passion, Adventure, Health, Impact.
    What it takes:  worked out from the effects, so a new event needs no extra work:
-     - more life points take more free hours. A trip takes the most, a promise (hl) takes its hours every week
+     - free hours, only when the thing itself takes hours: a trip, a promise (hl), or what HOURS in life.js says. Being kind, waiting for the rent or saying no takes none
      - money for fun has to be there. Bills, health and the big steps of a life can be borrowed for
      - giving up Health takes some Health to give
    To say it yourself, put ask:{...} in the option's extra:  t: free hours, ess: can be borrowed for, Health / Passion / Love / Adventure / Impact: at least this much */
@@ -14,7 +14,7 @@ const LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Impact",F:"Fame"}, A
 const mean=function(o,k){ const f=o.fx||{}, w=o.win&&o.win[1]||{}, l=o.lose&&o.lose[1]||{}, q=o.odds==null?0:o.odds; return (f[k]||0)+q*(w[k]||0)+(o.odds==null?0:(1-q)*(l[k]||0)); };
 function need(o,icon){ const ask=o.ask||{}, n={t:0,m:Math.max(0,-((o.fx||{}).m||0)),ess:!!(ask.ess||o.after||icon==="bill"||icon==="Health"||icon==="Build"||icon==="Mentor"),pts:{}};
   AREA.forEach(function(a){ if(ask[a]) n.pts[a]=ask[a]; });
-  if(ask.t!=null) n.t=ask.t; else if(!o.after){ let g=mean(o,"any"); Object.keys(LET).forEach(function(k){ g+=Math.max(0,mean(o,k)); }); const a=mean(o,"A"), h=(o.fx||{}).hl||0; n.t=Math.max(g<1.4?0:g<2.5?14:g<3.5?22:28,a>=2.5?34:a>=1.5?26:0,h?10+6*h:0); }
+  const a=(o.fx||{}).A||0, h=(o.fx||{}).hl||0; n.t=ask.t!=null?ask.t:o.after?0:Math.max(NL.HOURS[o.label]||0,h?4+4*h:0,icon!=="Health"&&a>=2.5?24:a>=1.5?16:0);
   if(((o.fx||{}).H||0)<0) n.worn=1-o.fx.H; return n; }
 /* all the options of one event together. There's always a small way to say yes: the lightest one asks for no hours, unless it's a real trip or it says so itself */
 const LONG=24;
@@ -57,14 +57,16 @@ const career={
   /* what happens now: null, "auto" (school is over), "up" (they ask you), "top" (all in), "not" (they picked someone else) */
   next:function(j,w){ const r=j.r[w.rung+1]; if(!r||w.exp<r[1]) return null; if(r[6]==="auto"||j.r[w.rung][6]==="auto") return "auto"; if(w.re<3) return null; if(career.last(j,w.rung+1)) return w.push===2&&w.skill>=r[5]?"top":null; return w.skill>=r[5]?"up":w.exp>=r[1]+3?"not":null; },
   /* where nearly everyone is after y years, and what it pays: the later steps aren't a promise */
-  normal:function(j,y){ let n=0; while(n+1<j.r.length-1&&y>=j.r[n+1][1]&&j.r[n+1][5]<9) n++; return {rung:n,pay:career.pay(j,n,y-j.r[n][1]),hours:j.r[n][4],t:j.r[n][0]}; },
+  normal:function(j,y){ let n=0; while(n+1<(j.star?2:j.r.length-1)&&y>=j.r[n+1][1]&&j.r[n+1][5]<9) n++; return {rung:n,pay:career.pay(j,n,y-j.r[n][1]),hours:j.r[n][4],t:j.r[n][0]}; },
   /* a year of work: Skill for you, Impact when the work helps people, Fame when you're high up in work that people see */
   hours:[-6,0,10],
   skill:function(push,h){ return [.11,.23,.42][push]+.003*Math.max(0,h-42); },
-  gives:function(j,rung){ const up=rung/(j.r.length-1); return {Impact:Math.max(0,j.good-.7)*(.04+.05*up),Fame:j.fame*.16*up*up}; },
+  gives:function(j,rung){ const up=rung/(j.r.length-1); return {Impact:Math.max(0,j.good-.7)*(.04+.05*up)+.14*up*up,Fame:j.fame*.2*up*up}; },
   /* a new title gets noticed, the last one most of all */
   noticed:function(j,rung){ return rung===j.r.length-1?Math.min(5,1+Math.round(2*j.fame)):rung===j.r.length-2?Math.round(j.fame):0; },
-  odds:TOPODDS };
+  odds:TOPODDS,
+  /* stars: a step up is an audition. top: the last step */
+  shot:function(j,top){ return j.star?(top?.25:.35):TOPODDS; } };
 /* Luck: the thing after every roll that nobody chose.
    tide: how likely it is to be a hard one. No stage has a number to hit. It's added up from the life this person has right now: what can go wrong, minus what protects them.
    A child is protected by the family. lean: which ones find you. Points in an area bring its good ones, low Health brings its bad ones. Says why, when there's a why */
@@ -85,7 +87,11 @@ const tide=function(s){ const r=risks(s); let b=0; for(const k in r) b+=r[k]; re
 const lean=function(s,icon,bad){ if(s.ch===1) return {w:1,why:""}; const q=s.two?.75:1;
   if(bad){ if(icon!=="Health") return {w:1,why:""}; const low=s.pts.Health<HPAR[s.ch]*q, full=s.ch<5&&s.free<18; return {w:low&&full?2.4:low||full?1.7:.5,why:full?"Weeks this full make it more likely":low?"Low Health makes it more likely":""}; }
   if(AREA.indexOf(icon)<0) return {w:1,why:""}; const r=s.pts[icon]/((icon==="Health"?HPAR:PAR)[s.ch]*q); return {w:Math.max(.5,Math.min(2.2,.4+.7*r)),why:r>1.15?{Love:"You made time for people",Passion:"You kept doing what you love",Adventure:"You're someone who says yes",Health:"You took care of yourself",Impact:"What you gave comes back"}[icon]:""}; };
+/* what the hours left over from work turn into, each year. Under 16 a week there is nothing left to give, and Love and Health slip */
+const spareTime=function(ch,free){ return free<16?(free-16)*.012:ch===1?free/150:(free-16)/85; };
+/* a full week: you do the same thing, with less of yourself. Every gain of 2 or more is 1 smaller. Shown on the choice before anyone takes it */
+const TIGHT=22, tired=function(fx){ const o=Object.assign({},fx); Object.keys(LET).forEach(function(k){ if(k!=="F"&&o[k]>1) o[k]--; }); return o; };
 /* how easy it is to meet someone, when your week is full */
 const meet=function(free){ return free<10?.5:free<20?.8:1; };
-return {career:career,hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
+return {TIGHT:TIGHT,tired:tired,spareTime:spareTime,career:career,hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
 })();

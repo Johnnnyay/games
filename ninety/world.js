@@ -102,7 +102,7 @@ function ground(ch,cx,u){ const p=road(u),d=Math.abs(cx-p[0]); let h=p[1]; if(u>
 const PLOT=[[-6.4,-7],[6.4,-7],[-6.4,5],[6.4,5]];
 function plot(l,p,i,ch,t,pop){ const o=PLOT[i],x0=o[0],z0=-PLAZA+o[1],N=TV.th[ch].night, s=function(x,z,k,yaw){ l.at(x0+x,.06,z0+z,yaw||0,k*pop); };
   s(0,0,1); l.box(0,0,0,8.4,.16,8.4,p.color); l.box(0,.1,0,7.8,.12,7.8,TV.th[ch].grass[0]);
-  const v={}; for(const k in p.pts) v[k]=Math.round(p.pts[k]*.6); // home grows with Love, shop with Business, tree with Health, balloon with Adventure, flowers with Impact, stage with Passion
+  const v={}; for(const k in p.pts) v[k]=Math.round(12*Math.pow(Math.min(1,p.pts[k]/50),.75)); // home grows with Love, shop with Business, tree with Health, balloon with Adventure, flowers with Impact, stage with Passion
   s(-2,-1.8,v.Love>=8?.92:v.Love>=4?.8:.6); l.y=.25; house(l,"#fff4e0",p.color,N,v.Love>=8); if(TV.home) TV.home(l,p.color,v.Love>=8,ch);
   if(p.biz>0){ s(2,-2,.9); l.y=.25; const f=Math.min(4,Math.ceil(p.biz/2.5)); for(let k=0;k<f;k++){ l.box(0,k*1.5,0,2.6,1.5,2.2,k%2?"#ffe9c9":"#fff6e6"); [-.75,0,.75].forEach(function(x){ if(k||x) l.box(x,k*1.5+.5,1.1,.5,.6,.08,N?"#ffe08a":"#8fd6ff",N?1:0); }); } for(let x=-2;x<=2;x++) l.box(x*.52,1.35,1.3,.52,.2,.7,x&1?"#ffffff":p.color); l.box(0,0,1.1,.6,1.1,.08,"#8a5a3a"); l.box(0,f*1.5,0,2.8,.25,2.4,p.color); l.box(0,f*1.5+.25,.6,1.4,.6,.2,"#ffd23f",.5); }
   s(-2.7,2.3,.35+v.Health*.075); l.y=.25; l.box(0,0,0,.5,1.5,.5,"#94633f"); l.box(0,1.3,0,2.3,1.2,2.3,"#5ecb5a"); l.box(0,2.4,0,1.5,.8,1.5,"#7ade6f"); if(v.Health>5) [[.9,1.6,1.16],[-.6,1.9,1.16],[.2,2.7,.76]].forEach(function(a){ l.box(a[0],a[1],a[2],.35,.35,.2,"#ff4f6e"); });
