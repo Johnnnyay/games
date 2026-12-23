@@ -262,6 +262,25 @@ const BIZ=[
  {id:"app",t:"Software company",s:"Software",m:14,h:[18,12,60,36],y:1.7,g:.8,top:10,v:.6,tech:1,n:"Nothing for a long time. Then maybe a lot."},
  {id:"cafe",t:"Cafe",s:"Cafe",m:40,h:[26,16,60,38],y:1.5,g:1.1,top:8,v:.2,ask:{Health:3},place:1,n:"Rent, coffee and 5 AM. Hard to do next to a job."}];
 /* small things that happen to people with no time left */
+/* Real marriage: the spouse's own events, for ties.js. us: their heart. ut: more time for them from now on. No TA in a title or a choice, so stories read well later */
+const working=function(p){ return p.ch<5&&(p.job||p.biz); }, older=function(p){ return p.ch>3; };
+const TIES={spouse:{ev:[
+["Us","Not your kind of Saturday","It's the thing TA loves, all day long, and you're invited.",[["Go, and ask questions",{us:3},{ask:{t:14}}],["Keep your Saturday",{us:-2,P:1}]]],
+["Us","Your anniversary","You remember at four in the afternoon.",[["A real dinner, and a letter",{us:3,m:-.4},{ask:{t:10}}],["Say you'll celebrate next week",{us:-2,H:1}]]],
+["Us","The dishes","Somebody always does them. TA has started counting.",[["Take over the kitchen",{us:3},{ask:{t:14}}],["Pay someone to clean",{us:2,m:-4}],["Say you'll do it later",{us:-2,P:1}]]],
+["Us","An offer in another city","TA got the job of a lifetime. It's a plane ride away.",[["Move, and start over there",{us:6,L:-1,raise:-1}],["Ask them to turn it down",{us:-4,L:1}]],{if:working}],
+["Us","The mother-in-law","TA's mother is sick, three hours from here.",[["Go together",{us:4,m:-2},{ask:{t:14,ess:1}}],["Stay and hold down the house",{us:-1,H:1}]]],
+["Us","The credit card bill","TA found it first.",[["Cancel the fun things",{us:3,P:-1}],["Say it's nothing",{P:1},{odds:.5,win:["It passes, this time.",{}],lose:["It wasn't nothing. Now there are two problems.",{us:-5}]}]]],
+["Us","One more email","TA stopped talking ten minutes ago. You just noticed.",[["Phone in the drawer, every night",{us:3,raise:-1}],["Finish the email",{us:-2,raise:1}]],{if:working}],
+["Us","The big idea","TA wants to try something of their own. It needs your savings.",[["Back it",{us:5,m:-12}],["Maybe next year",{us:-2}]]],
+["Us","An ordinary Tuesday","Nothing is wrong. You and TA just haven't really talked since spring.",[["Talk until midnight",{us:3,H:-1}],["Go to sleep",{us:-1,H:1}]]],
+["Us","Two tickets","TA left the tab open on your screen.",[["Go, just the two of you",{us:4,A:1,m:-5},{ask:{t:20}}],["A picnic in the park",{us:1}]]],
+["Us","The birthday","TA said \"nothing special\". You've heard that before.",[["Plan the whole day",{us:3,m:-1},{ask:{t:12}}],["A cake from the corner store",{us:-1}]]],
+["Us","Same kitchen, all day","You and TA are both home now. It's a small kitchen.",[["Find something to do together",{us:3},{ask:{t:20}}],["Each get a hobby",{us:-1,P:1}]],{if:function(p){ return p.ch>4; }}],
+["Us","The waiting room","TA is scared, and says it's nothing.",[["Go to every appointment",{us:4},{ask:{t:14}}],["Call after each one",{us:-1}]],{if:older}]
+],
+/* a fight says what it's about: the thing that hurt most lately */
+fight:{time:"\"We live in the same house and I never see you.\"",hours:"\"You married your job.\"",money:"\"Every letter is a bill, and I open them alone.\"",things:"\"When did you last do something because I love it?\""}}};
 const FULL=[
 ["Love","The friend who stopped asking","They used to call every Friday.",[["Call them now, from the car",{L:1}],["Next month, for sure",{L:-1,m:2}]]],
 ["card","Dinner at the desk","Third time this week.",[["Go home and cook",{H:1}],["Finish the work",{m:2,H:-1}]]],
@@ -410,5 +429,5 @@ const RC=[
 ["coin","Someone wants to buy it","They stand in the kitchen and name a number.",[["Sell it",{sellr:1}],["Keep it",{P:1}]]],
 ["coin","Short stays?","Travelers pay more than a tenant. They also lose the keys.",[["Try it for a year",{hl:1},{odds:.55,win:["Full all summer.",{mo:5}],lose:["Two good months and one party.",{mo:-2}]}],["One tenant, one lease",{H:1}]]]
 ];
-return {BIZ:BIZ,FULL:FULL,HAP:HAP,REN:REN,RC:RC,HOMES:HOMES,LETS:LETS,LAY:LAY,MAJORS:MAJORS,JOBS:JOBS,CAR:CAR,at:at,PPL:PPL,NAMES:NAMES,EV:EV,BZ:BZ,MEET:MEET,meetOdds:meetOdds,bizOdds:bizOdds};
+return {TIES:TIES,BIZ:BIZ,FULL:FULL,HAP:HAP,REN:REN,RC:RC,HOMES:HOMES,LETS:LETS,LAY:LAY,MAJORS:MAJORS,JOBS:JOBS,CAR:CAR,at:at,PPL:PPL,NAMES:NAMES,EV:EV,BZ:BZ,MEET:MEET,meetOdds:meetOdds,bizOdds:bizOdds};
 })();

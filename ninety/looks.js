@@ -162,6 +162,6 @@ function car(l,p,ch,t,o){ const V=find(CARS,p.look.k), c=p.color,d=sh(c,.78),rol
   seat(two?-.47:0,y+.55+bob,.05,two?fit:.88,{look:p.look,color:c,stage:st});
   if(two) seat(.47,y+.55+bob*.8,.05,fit*.97,{look:fam,color:"#ffb43a",stage:st}); }
 /* only someone you've made a home with rides beside you. Kids drive their own little cars behind you until they're 18 */
-function kids(p,age){ const out=[]; for(let i=0;i<Math.min(2,p.kids||0);i++){ const a=p.born&&p.born[i]!=null?age-p.born[i]:age<54?8-i*3:18; if(a>=18) continue; const fam=mate(p.look,p.partner||"kid"); out.push({i:i,age:Math.max(0,a),size:.42+Math.max(0,a)*.011,p:{id:p.id,love:0,kids:0,color:["#5ecbb5","#c4a1ff"][i],look:{c:i?fam.c:p.look.c,v:i?fam.v:p.look.v,k:["duck","buggy","tub","rocket"][(p.id+i*3)%4],o:"own"}}}); } return out; }
+function kids(p,age){ const out=[]; for(let i=0;i<Math.min(2,p.kids||0);i++){ const a=p.born&&p.born[i]!=null?age-p.born[i]:age<54?8-i*3:18; if(a>=18) continue; const fam=mate(p.look,p.kin&&p.kin[i]||p.partner||"kid"); out.push({i:i,age:Math.max(0,a),size:.42+Math.max(0,a)*.011,p:{id:p.id,love:0,kids:0,color:["#5ecbb5","#c4a1ff"][i],look:{c:i?fam.c:p.look.c,v:i?fam.v:p.look.v,k:["duck","buggy","tub","rocket"][(p.id+i*3)%4],o:"own"}}}); } return out; }
 return {CHARS:CHARS,CARS:CARS,stage:stage,read:read,write:write,random:random,body:body,car:car,kids:kids,find:find};
 })();

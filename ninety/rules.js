@@ -60,7 +60,8 @@ const risks=function(s){ if(s.ch===1) return {childhood:.15}; const q=s.two?.75:
   job:!work||!s.job?0:(s.exp<3?.04:0)+(s.swing>=.3?.04:0),              /* new people go first, and some work swings */
   business:!s.biz?0:s.alone?.07:.02,
   home:.015*(s.kids+s.homes),                                           /* more to love, more to fix */
-  mentor:s.mentor?-.03:0}; };
+  mentor:s.mentor?-.03:0,
+  ties:s.ties&&s.ties.length?NB.luck(s.ties):0}; };                      /* a good marriage steadies you, a bad one doesn't */
 const tide=function(s){ const r=risks(s); let b=0; for(const k in r) b+=r[k]; return Math.max(.12,Math.min(.72,b)); };
 const lean=function(s,icon,bad){ if(s.ch===1) return {w:1,why:""}; const q=s.two?.75:1;
   if(bad){ if(icon!=="Health") return {w:1,why:""}; const low=s.pts.Health<HPAR[s.ch]*q, full=s.ch<5&&s.free<18; return {w:low&&full?2.4:low||full?1.7:.5,why:full?"Weeks this full make it more likely":low?"Low Health makes it more likely":""}; }
