@@ -11,7 +11,7 @@ const ICON={Home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.tttttt
  Passion:"....O.....|....OO....|...OOO..O.|..OOOO.OO.|.OOOOOOOO.|OOOOyOOOOO|OOOyyyOOOO|OOyyYyyOOO|.OyyYYyOO.|..OyyyOO..".split("|"),
  Adventure:"..yyccyy..|.cyyccyyc.|ccyyccyycc|ccyyccyycc|ccyyccyycc|.cyyccyyc.|..yyccyy..|...n..n...|...nnnn...|...NNNN...".split("|"),
  Health:".gggggggg.|gggggggggg|ggggwwgggg|ggggwwgggg|ggwwwwwwgg|ggwwwwwwgg|ggggwwgggg|ggggwwgggg|GGGGGGGGGG|.GGGGGGGG.".split("|"),
- Impact:"..yy..yy..|.yooyyooy.|..yyyyyy..|ppppyypppp|ppppyypppp|PPPPooPPPP|.pppyyppp.|.pppyyppp.|.pppyyppp.|.PPPooPPP.".split("|"),
+ Impact:"....pp....|.pp.pp.pp.|.pp.pp.pp.|.pp.pp.pp.|.pp.pp.pp.|.pppppppp.|p.pppppppp|pppppppppP|.ppppppPP.|..PPPPPP..".split("|"),
  coin:"..yyyyyy..|.yYYYYYYo.|yYyyyyyyyo|yYyyooyyyo|yYyyooyyyo|yYyyooyyyo|yYyyooyyyo|yyyyyyyyyo|.yyyyyyoo.|..oooooo..".split("|"),
  bill:".wwwwwwww.|.weeeewww.|.wwwwwwww.|.weeewwew.|.wwwwwwww.|.weeewwew.|.wwwwwwww.|.wrrrrrrw.|.wwwwwwww.|.ww.ww.ww.".split("|"),
  card:".bbbbbbbb.|bbbwwwwbbb|bbwwbbwwbb|bbbbbbwwbb|bbbbbwwbbb|bbbbwwbbbb|bbbbbbbbbb|bbbbwwbbbb|BBBBwwBBBB|.BBBBBBBB.".split("|"),

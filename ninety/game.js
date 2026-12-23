@@ -4,7 +4,7 @@
 (function(){
 const $=function(id){ return document.getElementById(id); }, Q=new URLSearchParams(location.search), KEY="ninety-v4", ROOM="ninety-room-2", OPT="ninety-opt";
 let TEST=Q.has("test"); /* also on while a computer player's life is worked out ahead of a room game */
-const AREAS=["Love","Passion","Adventure","Health","Impact","Fame"], LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Impact",F:"Fame"}, COL={Fame:"#6a5be0",Love:"#ff4f6e",Passion:"#9a5cf5",Adventure:"#19a9b0",Health:"#36a946",Impact:"#e8950c",Us:"#ff7eb0",Work:"#8a5a3a",Build:"#e0483f",Mentor:"#ffd23f"};
+const AREAS=["Love","Passion","Adventure","Health","Impact","Fame"], LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Impact",F:"Fame"}, COL={Fame:"#d6a210",Love:"#ff4f6e",Passion:"#f0801f",Adventure:"#19a9b0",Health:"#36a946",Impact:"#8f52ee",Us:"#ff7eb0",Work:"#8a5a3a",Build:"#e0483f",Mentor:"#ffd23f"};
 const CHN=["","Roots","Foundations","The Busy Years","Second Wind","What Stays","Ten More Years"], CAP=20;
 /* 100 is for people who put Health first all their life: simulated, about 1 in 4 of them get there and 1 in 100 of everyone who never picks it. 20 is a full bar. Two dice mean fewer turns, so 16 is about as hard */
 const strong=function(){ return G&&G.dice===2?16:20; }, spaces=function(ch){ return NL.LAY.full[ch].length; }, endAge=function(ch){ return ch===6?100:ch*18; }, worldOf=function(ch){ return ch===6?6:ch-1; }, stageName=function(ch){ return (ch===6?"Bonus stage":"Stage "+ch+" of 5")+" · Ages "+(ch-1)*18+" to "+endAge(ch); };
