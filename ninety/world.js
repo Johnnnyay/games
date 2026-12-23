@@ -6,12 +6,12 @@ const PAL={r:"#ff4f6e",w:"#ffffff",p:"#a368ff",y:"#ffd23f",o:"#f0a020",g:"#4cc35
 /* ten by ten. On the page they also get a dark outline (ic in game.js) */
 const ICON={Home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.tttttttt.|.tbbttnnt.|.tbbttnnt.|.tttttnnt.|.tttttnnt.".split("|"),
  Love:".rrr..rrr.|rwwrrrrrrr|rwrrrrrrrr|rrrrrrrrrr|rrrrrrrrrR|.rrrrrrrR.|..rrrrrR..|...rrrR...|....rR....|..........".split("|"),
- Career:"rr.yyyy.bb|.rryyyybb.|..ryyyyb..|...yyyy...|..yyyyyy..|.yyYwwyyo.|.yyyywyyo.|.yyyywyyo.|..yywwwo..|...oooo...".split("|"),
+ Fame:"..yyyyyy..|yyywwyyoyy|y.ywwyyo.y|y.ywyyyo.y|yyyyyyyoyy|..yyyyyo..|...yyyo...|....yo....|...nnnn...|..NNNNNN..".split("|"),
  Us:".mm.mm....|mwmmmmm...|mmmmmrr.rr|.mmmrwrrrr|..mmrrrrrr|...mrrrrrr|....rrrrrR|.....rrrR.|......rR..|..........".split("|"),
  Passion:"....O.....|....OO....|...OOO..O.|..OOOO.OO.|.OOOOOOOO.|OOOOyOOOOO|OOOyyyOOOO|OOyyYyyOOO|.OyyYYyOO.|..OyyyOO..".split("|"),
  Adventure:"..yyccyy..|.cyyccyyc.|ccyyccyycc|ccyyccyycc|ccyyccyycc|.cyyccyyc.|..yyccyy..|...n..n...|...nnnn...|...NNNN...".split("|"),
  Health:".gggggggg.|gggggggggg|ggggwwgggg|ggggwwgggg|ggwwwwwwgg|ggwwwwwwgg|ggggwwgggg|ggggwwgggg|GGGGGGGGGG|.GGGGGGGG.".split("|"),
- Giving:"..yy..yy..|.yooyyooy.|..yyyyyy..|ppppyypppp|ppppyypppp|PPPPooPPPP|.pppyyppp.|.pppyyppp.|.pppyyppp.|.PPPooPPP.".split("|"),
+ Impact:"..yy..yy..|.yooyyooy.|..yyyyyy..|ppppyypppp|ppppyypppp|PPPPooPPPP|.pppyyppp.|.pppyyppp.|.pppyyppp.|.PPPooPPP.".split("|"),
  coin:"..yyyyyy..|.yYYYYYYo.|yYyyyyyyyo|yYyyooyyyo|yYyyooyyyo|yYyyooyyyo|yYyyooyyyo|yyyyyyyyyo|.yyyyyyoo.|..oooooo..".split("|"),
  bill:".wwwwwwww.|.weeeewww.|.wwwwwwww.|.weeewwew.|.wwwwwwww.|.weeewwew.|.wwwwwwww.|.wrrrrrrw.|.wwwwwwww.|.ww.ww.ww.".split("|"),
  card:".bbbbbbbb.|bbbwwwwbbb|bbwwbbwwbb|bbbbbbwwbb|bbbbbwwbbb|bbbbwwbbbb|bbbbbbbbbb|bbbbwwbbbb|BBBBwwBBBB|.BBBBBBBB.".split("|"),
@@ -24,7 +24,7 @@ const ICON={Home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.tttttt
  grad:"..........|....BB....|..BBBBBB..|BBBBwwBBBB|..BBBBBB.y|...bbbb..y|..bbbbbb.y|..bbbbbb.y|...bbbb..o|..........".split("|"),
  True:"..cccccc..|.cwwwwwwc.|cwwwwwwrwc|cwwwwrrwwc|cwwwbrrwwc|cwwbbrwwwc|cwwbbwwwwc|cwbwwwwwwc|.cwwwwwwc.|..cccccc..".split("|")};
 let SPACES=NL.LAY.full[1], GAP=5;
-const PADC={Love:"#ffc2cd",Us:"#ffd6e6",Career:"#cfe0ff",Passion:"#ffd3ad",Adventure:"#b4edef",Health:"#c4f0c0",Giving:"#dcc6ff",coin:"#fff0a8",bill:"#d5dbe8",card:"#bfe0ff",bell:"#ffd98a",cake:"#ffd0e4",star:"#fff3b8",Mentor:"#fff0a8",grad:"#cfe3ff",Work:"#ead2bd"};
+const PADC={Love:"#ffc2cd",Us:"#ffd6e6",Fame:"#d9d4ff",Passion:"#ffd3ad",Adventure:"#b4edef",Health:"#c4f0c0",Impact:"#dcc6ff",coin:"#fff0a8",bill:"#d5dbe8",card:"#bfe0ff",bell:"#ffd98a",cake:"#ffd0e4",star:"#fff3b8",Mentor:"#fff0a8",grad:"#cfe3ff",Work:"#ead2bd"};
 const TH=[
  {top:"#4fb4f5",fog:"#c9ecff",sun:[.5,.85,.8],sunC:"#fff2cf",sunP:.62,amb:"#b9cfe8",amb2:"#bdb8b0",fogR:[45,95],grass:["#7ed957","#74cf4e","#8be364"],dirt:"#b07a4a",road:"#e9c98f",edge:"#d3a866"},
  {top:"#463a8f",fog:"#ff9f8a",sun:[-.6,.5,-.62],sunC:"#ffb27a",sunP:.62,amb:"#c4b6ee",amb2:"#d6b2cc",fogR:[42,92],grass:["#6fae7a","#66a372","#79b985"],dirt:"#77617e",road:"#5b5670",edge:"#f4e3b0",stars:.5,night:1},
@@ -93,12 +93,12 @@ function ground(ch,cx,u){ const p=road(u),d=Math.abs(cx-p[0]); let h=p[1]; if(u>
 const PLOT=[[-6.4,-7],[6.4,-7],[-6.4,5],[6.4,5]];
 function plot(l,p,i,ch,t,pop){ const o=PLOT[i],x0=o[0],z0=-PLAZA+o[1],N=TH[ch].night, s=function(x,z,k,yaw){ l.at(x0+x,.06,z0+z,yaw||0,k*pop); };
   s(0,0,1); l.box(0,0,0,8.4,.16,8.4,p.color); l.box(0,.1,0,7.8,.12,7.8,TH[ch].grass[0]);
-  const v={}; for(const k in p.pts) v[k]=Math.round(p.pts[k]*.6); // home grows with Love, shop with Business, tree with Health, balloon with Adventure, flowers with Giving, stage with Passion
+  const v={}; for(const k in p.pts) v[k]=Math.round(p.pts[k]*.6); // home grows with Love, shop with Business, tree with Health, balloon with Adventure, flowers with Impact, stage with Passion
   s(-2,-1.8,v.Love>=8?.92:v.Love>=4?.8:.6); l.y=.25; house(l,"#fff4e0",p.color,N,v.Love>=8);
   if(p.biz>0){ s(2,-2,.9); l.y=.25; const f=Math.min(4,Math.ceil(p.biz/2.5)); for(let k=0;k<f;k++){ l.box(0,k*1.5,0,2.6,1.5,2.2,k%2?"#ffe9c9":"#fff6e6"); [-.75,0,.75].forEach(function(x){ if(k||x) l.box(x,k*1.5+.5,1.1,.5,.6,.08,N?"#ffe08a":"#8fd6ff",N?1:0); }); } for(let x=-2;x<=2;x++) l.box(x*.52,1.35,1.3,.52,.2,.7,x&1?"#ffffff":p.color); l.box(0,0,1.1,.6,1.1,.08,"#8a5a3a"); l.box(0,f*1.5,0,2.8,.25,2.4,p.color); l.box(0,f*1.5+.25,.6,1.4,.6,.2,"#ffd23f",.5); }
   s(-2.7,2.3,.35+v.Health*.075); l.y=.25; l.box(0,0,0,.5,1.5,.5,"#94633f"); l.box(0,1.3,0,2.3,1.2,2.3,"#5ecb5a"); l.box(0,2.4,0,1.5,.8,1.5,"#7ade6f"); if(v.Health>5) [[.9,1.6,1.16],[-.6,1.9,1.16],[.2,2.7,.76]].forEach(function(a){ l.box(a[0],a[1],a[2],.35,.35,.2,"#ff4f6e"); });
   s(1.9,1.9,.6+v.Passion*.04); l.y=.25; l.box(0,0,0,2.6,.35,2,"#b98cff"); l.box(0,.35,0,2.3,.08,1.7,"#e6d6ff"); for(let k=0;k<Math.floor(v.Passion/3);k++) l.box(-.95+k*.62,.4,-.7,.3,1+k*.25,.2,["#ff7f9f","#ffd23f","#7fd0ff","#8be364"][k],.35); l.box(-.5,1.1,.1,.06,.0,.06,"#ffffff"); const y=l.y; l.y=y+.5*l.s+Math.sin(t*2)*.06; l.s*=.9; icon(l,"Passion",.16,.2,.2);
-  for(let k=0;k<v.Giving;k++){ s(-3.5+(k%6)*.62,3.6-Math.floor(k/6)*.5,1); l.y=.25; l.box(0,0,0,.08,.35,.08,"#4a9f45"); l.box(0,.32,0,.28,.2,.28,["#ffb43a","#ff7f9f","#ffffff"][k%3]); }
+  for(let k=0;k<v.Impact;k++){ s(-3.5+(k%6)*.62,3.6-Math.floor(k/6)*.5,1); l.y=.25; l.box(0,0,0,.08,.35,.08,"#4a9f45"); l.box(0,.32,0,.28,.2,.28,["#ffb43a","#ff7f9f","#ffffff"][k%3]); }
   if(v.Adventure>=3){ const h=1.6+v.Adventure*.32+Math.sin(t*1.2+i)*.25; s(3.4,-.2,.8); l.y=h; const c="#2fc4c9"; l.box(0,0,0,.7,.5,.7,"#a8713f"); [-.3,.3].forEach(function(x){ l.box(x,.5,.3,.05,.8,.05,"#ffffff"); l.box(x,.5,-.3,.05,.8,.05,"#ffffff"); }); l.box(0,1.2,0,1,.4,1,c); l.box(0,1.6,0,1.8,1.2,1.8,"#ffffff"); l.box(0,1.9,0,1.9,.5,1.9,c); l.box(0,2.8,0,1.2,.4,1.2,c); }
 }
 /* the number block: seven numbers, 0 to 6. The face toward the driver (+z) is always the number rolled, so what you see is what you move. */

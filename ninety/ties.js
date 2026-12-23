@@ -15,13 +15,13 @@
    then call tieUp(p, "kid", name) in game.js where it begins, and give KINDS an `end` name that game.js knows in ENDS. */
 "use strict";
 const NB=(function(){
-const MAX=20, KINDS={}, LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Giving"}, clamp=function(v){ return Math.max(0,Math.min(MAX,v)); };
+const MAX=20, KINDS={}, LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Impact"}, clamp=function(v){ return Math.max(0,Math.min(MAX,v)); };
 const add=function(k){ KINDS[k.id]=k; return k; }, kind=function(t){ return KINDS[t.k]; };
 
 add({id:"spouse", icon:"Us", fx:"us", more:"ut",       /* fx: the name events use for this heart. more: "give more time from now on" */
   start:11, low:7, end:3, rest:2,                      /* below low you fight. At end it's over, if you've been warned. rest: years between fights */
   hours:[4,9,15], level:["A little","Real time","A lot"], note:["It fades fast","It fades slowly","It almost holds by itself"],
-  likes:["Passion","Adventure","Health","Giving"],
+  likes:["Passion","Adventure","Health","Impact"],
   /* Tuned by simulation: people who pay attention divorce about 1 time in 30, average ones 1 in 3, careless ones nearly always, after about 12 years.
      s: {two: playing with two dice, h: hours of work, debt, kids: little ones at home, vals: what you said matters most} */
   year:function(t,s){ return {time:[-.75,-.42,-.12][t.lv], hours:-.025*Math.max(0,s.h-50), money:s.debt?-.3:0, kids:-.2*s.kids, shared:.06*s.vals.filter(function(a){ return t.likes.indexOf(a)>=0; }).length}; },
