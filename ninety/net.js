@@ -14,6 +14,7 @@ return {code:function(){ return pick(ABC,5); }, id:function(){ return pick("abcd
   join:function(o,fn){ this.leave(); me=o; on=fn; want=true; tries=0; last=null; open(); beat=setInterval(function(){ if(!ws||ws.readyState!==1) return; if(Date.now()-heard>45000){ const s=ws; ws=null; try{ s.close(); }catch(e){} again(); return; } ws.send("ping"); },15000); },
   send:function(o){ const t=JSON.stringify(o); if(o.t==="st") last=t; if(ws&&ws.readyState===1) ws.send(t); },
   quit:function(o){ try{ const s=new WebSocket(HOST+o.code); s.onopen=function(){ s.send(JSON.stringify({t:"join",id:o.id,name:o.name})); s.send('{"t":"bye"}'); }; setTimeout(function(){ s.close(); },5000); }catch(e){} },
+  wear:function(s){ if(me) me.look=s; }, /* the room already knows */
   look:function(s){ if(me) me.look=s; this.send({t:"look",look:s}); },
   leave:function(){ want=false; clearTimeout(timer); clearInterval(beat); last=null; const s=ws; ws=null; if(s) try{ s.close(); }catch(e){} }};
 })();

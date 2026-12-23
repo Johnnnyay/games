@@ -1,7 +1,7 @@
 /* You Only Live Once: who you are and what you drive. Original designs, all boxes.
    To add one, add an entry to CHARS or CARS. The picker, the rooms and the road pick it up by themselves.
    Nobody picks clothes: everyone wears the same thing at the same stage of life (WEAR), in their own color.
-   A look travels as text, "panda.0.racer.own": character, color set, car. The last word is left over from when clothes were picked. Never rename or reuse an id. An unknown one falls back to the first.
+   A look travels as text, "panda.0.racer.own.3": character, fur, ride, a word left over from when clothes were picked, and the number of your color (none means the color of your seat). Never rename or reuse an id. An unknown one falls back to the first.
    Life stages: 0 baby (0 to 5), 1 kid (to 17), 2 young (to 35), 3 grown (to 53), 4 older (to 71), 5 old. Every head gets the stage and can change with it. */
 "use strict";
 const NK = (function(){
@@ -20,20 +20,28 @@ const candle=function(l,x,y,z,s,col,t){ const h=[.42,.36,.3,.24,.17,.1][s]; l.bo
 /* people. coat = [skin, hair] */
 const SKIN=[["#ffdcbc","#2f4a78"],["#f3c39a","#d94a35"],["#c98d63","#e8b11c"],["#8d5a3c","#b9a3e3"],["#ffe2c8","#5d8a4a"]];
 const hairOf=function(c,s){ return s===5?"#eef1f7":s===4?sh(c[1],1.22):c[1]; };
-/* Mop: his hair covers his eyes. It lifts when he's happy. In the end it all moves to his lip */
-const mop=function(l,y,s,c,t,joy){ const sk=c[0],hr=hairOf(c,s),up=joy?.26:.2*habit(t,0); l.box(0,y,0,1.06,.94,.96,sk); [-.58,.58].forEach(function(x){ l.box(x,y+.3,.05,.12,.24,.22,sh(sk,.94)); }); if(s===0||s===5||up>.05) eyes(l,y,s); cheeks(l,y); l.box(0,y+.16,-.54,.26,.2,.16,sh(sk,.86));
-  if(s===0){ l.box(0,y+.92,0,.16,.22,.16,hr); l.box(.1,y+1.1,0,.2,.1,.16,hr); dummy(l,y-.04); return .94; } if(s<5){ l.box(.02,y+.06,-.49,.36,.05,.04,INK); l.box(.1,y,-.5,.1,.09,.04,"#ffffff"); }
+/* Mop: a bowl cut over his eyes as a kid. It lifts when he's happy. At 18 he gets a real haircut and you finally see them:
+   messy and swept up, then a neat side part, then combed back and thinner. In the end it all moves to his lip */
+const mop=function(l,y,s,c,t,joy){ const sk=c[0],hr=hairOf(c,s),hi=sh(hr,1.14),lo=sh(hr,.84),up=s!==1?0:joy?.26:.2*habit(t,0); l.box(0,y,0,1.06,.94,.96,sk); [-.58,.58].forEach(function(x){ l.box(x,y+.3,.05,.12,.24,.22,sh(sk,.94)); }); if(s!==1||up>.05) eyes(l,y,s); cheeks(l,y); l.box(0,y+.16,-.54,s>1?.22:.26,s>1?.17:.2,.16,sh(sk,.86));
+  if(s===0){ l.box(0,y+.92,0,.16,.22,.16,hr); l.box(.1,y+1.1,0,.2,.1,.16,hr); dummy(l,y-.04); return .94; } if(s<5){ l.box(.02,y+.06,-.49,.36,.05,.04,INK); if(s<3) l.box(.1,y,-.5,.1,.09,.04,"#ffffff"); }
   if(s===5){ [-.27,.27].forEach(function(x){ l.box(x,y+.6,-.52,.34,.13,.12,hr); }); [-.2,.2].forEach(function(x){ l.box(x,y+.03,-.56,.36,.16,.16,hr); l.box(x*2.1,y-.05,-.54,.14,.16,.14,hr); }); [-.6,.6].forEach(function(x){ l.box(x,y+.36,.16,.2,.36,.5,hr); }); return .94; }
-  if(s>2) [-.17,.17].forEach(function(x){ l.box(x,y+.06,-.56,.3,.1,.12,hr); });
-  const h=y+up; l.box(0,h+.62,.02,1.3,.46,1.2,hr); l.box(0,h+1.04,.02,1.04,.18,.96,sh(hr,1.08)); l.box(0,h+.14,.38,1.24,.6,.44,hr); [-.6,.6].forEach(function(x){ l.box(x,h+.24,.02,.14,.5,.9,hr); }); for(let i=0;i<5;i++) l.box((i-2)*.245,h+[.34,.27,.33,.25,.36][i],-.56,.235,.46,.14,i%2?sh(hr,1.1):hr); l.box(.16,h+1.2,.2,.12,.2,.12,hr); return 1.22+up; };
-/* Swish: calm, pretty, and always in her own breeze, even indoors. The flower in her hair is a bud when she's born and opens a little more every stage of life */
+  if(s===1){ const h=y+up; l.box(0,h+.62,.02,1.3,.46,1.2,hr); l.box(0,h+1.04,.02,1.04,.18,.96,sh(hr,1.08)); l.box(0,h+.14,.38,1.24,.6,.44,hr); [-.6,.6].forEach(function(x){ l.box(x,h+.24,.02,.14,.5,.9,hr); }); for(let i=0;i<5;i++) l.box((i-2)*.245,h+[.34,.27,.33,.25,.36][i],-.56,.235,.46,.14,i%2?sh(hr,1.1):hr); l.box(.16,h+1.2,.2,.12,.2,.12,hr); return 1.22+up; }
+  /* short sides, and brows now that you can see them */
+  [-.55,.55].forEach(function(x){ l.box(x,y+.48,.12,.1,.44,.72,lo); l.box(x*.96,y+.34,-.2,.08,.2,.12,lo); }); l.box(0,y+.26,.49,1.06,.66,.12,lo); [-.26,.26].forEach(function(x){ l.box(x,y+.6,-.49,.25,.06,.05,lo); });
+  if(s===2){ const b=joy?.05:0; l.box(0,y+.9,.03,1.16,.16,1.06,hr); [[-.46,.12],[-.23,.2],[0,.28],[.23,.34],[.46,.24]].forEach(function(a,i){ l.box(a[0],y+1.04,-.36,.235,a[1]+b,.36,i%2?hi:hr); l.box(a[0],y+1.04,.06,.235,a[1]*.8+b,.5,i%2?hr:hi); }); [[-.47,.3],[-.27,.24],[-.07,.16],[.13,.1]].forEach(function(a,i){ l.box(a[0],y+1.04-a[1],-.53,.19,a[1],.13,i%2?hi:hr); }); return 1.26; }
+  if(s===3){ l.box(0,y+.9,.03,1.14,.12,1.04,hr); l.box(.13,y+1,-.02,.86,.17,1.02,hr); l.box(.19,y+1.15,-.06,.62,.07,.8,hi); l.box(-.44,y+1,.02,.24,.08,.96,lo); [[.04,.08],[.24,.13],[.44,.2]].forEach(function(a,i){ l.box(a[0],y+1.04-a[1],-.52,.2,a[1],.1,i%2?hi:hr); }); return 1.2; }
+  l.box(0,y+.88,.2,1.1,.14,.72,hr); l.box(0,y+1,.26,.86,.08,.56,hi); l.box(0,y+.9,-.22,.5,.09,.3,hr); [-.55,.55].forEach(function(x){ l.box(x,y+.5,.02,.11,.3,.42,"#e3e4ea"); }); [-.17,.17].forEach(function(x){ l.box(x,y+.09,-.56,.3,.1,.12,hr); }); return 1.06; };
+/* Swish: calm, pretty, and always in her own breeze, even indoors. The flower in her hair is a bud when she's born and opens a little more every stage of life.
+   Pigtails as a kid, long and loose at 18, a shoulder cut parted on the side at 36, pinned up from 54 */
 const lily=function(l,y,s,c,t,joy){ const sk=c[0],hr=hairOf(c,s),hi=sh(hr,s===5?.93:1.28),G=.16+.16*habit(t,1)+(joy?.14:0); l.box(0,y,0,1.06,.94,.96,sk);
   [-.25,.25].forEach(function(x){ const m=x<0?-1:1; if(joy||blink(t)){ l.box(x,y+.32,-.49,.2,.05,.05,INK); l.box(x-m*.11,y+.28,-.49,.05,.05,.05,INK); l.box(x+m*.11,y+.28,-.49,.05,.05,.05,INK); } else { l.box(x,y+.23,-.49,.19,.29,.05,INK); l.box(x-.035,y+.39,-.52,.08,.09,.03,"#ffffff",.6); l.box(x+.045,y+.27,-.52,.05,.05,.03,"#cfc6ea",.4); l.box(x+m*.13,y+.4,-.49,.07,.045,.05,INK); } }); cheeks(l,y);
   if(s===0) dummy(l,y); else { if(joy) l.box(0,y+.06,-.49,.18,.1,.04,"#e0637a"); else { l.box(0,y+.08,-.49,.12,.045,.04,"#d9566b"); [-.08,.08].forEach(function(x){ l.box(x,y+.115,-.49,.045,.045,.04,"#d9566b"); }); } [-.57,.57].forEach(function(x){ l.box(x,y+.06,-.2,.09,.1,.1,"#fffaf0",.25); }); }
-  l.box(0,y+.66,.02,1.16,.44,1.08,hr); l.box(0,y+1.08,.04,.94,.1,.86,hr); if(s>0){ l.box(0,y+.1,.38,1.12,.64,.34,hr); [-.56,.56].forEach(function(x){ l.box(x,y+.3,.12,.12,.44,.7,hr); }); }
-  [[-.48,.56],[-.33,.46],[-.17,.38],[0,.31],[.17,.26],[.33,.33],[.48,.5]].forEach(function(a,i){ l.box(a[0],y+1.02-a[1],-.53,.175,a[1],.12,i===2||i===5?hi:hr); }); /* swept to one side */
-  if(s>0&&s<4) [-.53,.53].forEach(function(x,i){ const q=NE.qx(-Math.max(0,Math.sin(t*2.1+i))*G*.6); l.limb(x,y+.74,-.4,s===1?.62:.86,.13,.15,q,i?hi:hr); });
-  if(s>0&&s<4){ const len=[0,.17,.25,.27][s]; [-.4,-.13,.13,.4].forEach(function(x,k){ let p=[x,y+.3,s===1?.62:.42]; for(let i=0;i<4;i++){ const q=NE.qm(NE.qz(Math.sin(t*1.5-i*.7+k*.3)*G*.45),NE.qx(-(.1+G*(i+.6)*.75+Math.sin(t*2.3-i*.9+k*.5)*G*.6*i))),d=NE.qr(q,[0,-len,0]); l.limb(p[0],p[1],p[2],len+.05,.285-i*.02,.24-i*.03,q,k%2?hi:hr); p=[p[0]+d[0],p[1]+d[1],p[2]+d[2]]; } }); }
+  if(s<3) l.box(0,y+.66,.02,1.16,.44,1.08,hr); else { l.box(0,y+.9,.02,1.16,.2,1.08,hr); l.box(0,y+.5,.2,1.16,.42,.74,hr); } l.box(0,y+1.08,.04,.94,.1,.86,hr); if(s>0){ l.box(0,y+(s===1?.3:.1),.38,1.12,s===1?.44:.64,.34,hr); [-.56,.56].forEach(function(x){ l.box(x,y+.3,.12,.12,.44,.7,hr); }); }
+  (s===1?[[-.48,.42],[-.33,.38],[-.17,.4],[0,.37],[.17,.4],[.33,.38],[.48,.42]]:s>2?[[-.48,.52],[-.33,.36],[-.17,.26],[0,.19],[.17,.13],[.33,.14],[.48,.34]]:[[-.48,.56],[-.33,.46],[-.17,.38],[0,.31],[.17,.26],[.33,.33],[.48,.5]]).forEach(function(a,i){ l.box(a[0],y+1.02-a[1],-.53,.175,a[1],.12,i===2||i===5?hi:hr); }); /* swept to one side, straight as a kid */
+  if(s===1) [-1,1].forEach(function(m,k){ l.box(m*.64,y+.74,-.08,.16,.24,.24,"#ff8fab"); let p=[m*.7,y+.9,-.08]; for(let i=0;i<3;i++){ const q=NE.qm(NE.qz(m*(1.15-i*.5+G*.5+Math.sin(t*2.1-i*.8+k)*G*.5)),NE.qx(-(G*(i+.4)*.4))),d=NE.qr(q,[0,-.21,0]); l.limb(p[0],p[1],p[2],.27,[.26,.34,.22][i],[.26,.32,.22][i],q,i===1?hi:hr); p=[p[0]+d[0],p[1]+d[1],p[2]+d[2]]; } });
+  if(s===3){ [-.57,.57].forEach(function(x,i){ const q=NE.qm(NE.qz((x<0?-1:1)*.06),NE.qx(-Math.max(0,Math.sin(t*1.7+i))*G*.35)); l.limb(x,y+.92,-.14,.98,.17,.66,q,hr); l.box(x*1.12,y-.14,-.16,.24,.17,.62,hi); }); [-.4,-.13,.13,.4].forEach(function(x,k){ const q=NE.qx(-(.05+Math.max(0,Math.sin(t*1.6+k*.5))*G*.5)); l.limb(x,y+.4,.46,.5,.285,.3,q,k%2?hi:hr); }); }
+  if(s===2) [-.53,.53].forEach(function(x,i){ const q=NE.qx(-Math.max(0,Math.sin(t*2.1+i))*G*.6); l.limb(x,y+.74,-.4,i?.86:.8,.13,.15,q,i?hi:hr); });
+  if(s===2){ const len=.26; [-.4,-.13,.13,.4].forEach(function(x,k){ let p=[x,y+.3,.42]; for(let i=0;i<4;i++){ const q=NE.qm(NE.qz(Math.sin(t*1.5-i*.7+k*.3)*G*.45),NE.qx(-(.1+G*(i+.6)*.75+Math.sin(t*2.3-i*.9+k*.5)*G*.6*i))),d=NE.qr(q,[0,-len,0]); l.limb(p[0],p[1],p[2],len+.05,.285-i*.02,.24-i*.03,q,k%2?hi:hr); p=[p[0]+d[0],p[1]+d[1],p[2]+d[2]]; } }); }
   if(s>3){ l.box(0,y+.36,.66,.6,.5,.36,hr); l.box(0,y+.44,.74,.42,.34,.3,hi); l.limb(.42,y+1.0,.7,.95,.06,.06,NE.qz(-.95),"#ffd23f"); }
   const n=[.07,.09,.12,.14,.16,.18][s],pc=["#c9e7a0","#ffd3e0","#ffffff","#ffffff","#fff0f5","#ffe3ec"][s],fx=.5,fy=y+.76,fz=-.56; if(s>1) l.box(fx+n*1.3,fy-n*.9,fz+.03,n*1.5,n*.7,.06,"#7cc46a"); l.box(fx,fy,fz-.05,n*.8,n*.8,.08,s?"#ffd23f":pc); [[1,0],[-1,0],[0,1],[0,-1]].slice(0,s?4:0).forEach(function(a){ l.box(fx+a[0]*n*.85,fy+a[1]*n*.85,fz-.02,n,n,.07,pc); }); return 1.18; };
 /* Crumb: the original bear Johnny likes. Leave his face alone. His cheeks fill up when he's happy. coat = [fur, ears, muzzle] */
@@ -59,16 +67,25 @@ const monday=function(l,y,s,c,t,joy){ const dk=s===5?"#a9a5b8":s===4?sh(c[1],1.7
   [-.27,.27].forEach(function(x){ const m=x<0?-1:1; l.box(x,y+.26,-.5,.34,.34,.05,dk); l.box(x+m*.06,y+.18,-.5,.28,.2,.05,dk); if(joy||nap||blink(t)){ l.box(x,y+(joy?.42:.34),-.54,.2,.05,.03,"#ffffff"); [-.1,.1].forEach(function(k){ l.box(x+k,y+.38,-.54,.05,.05,.03,"#ffffff"); }); } else { l.box(x,y+.25,-.53,.19,.28,.03,INK); l.box(x-.03,y+.4,-.55,.09,.1,.03,"#ffffff",.6); } });
   l.box(0,y+.2,-.55,.17,.1,.1,INK); if(s===0) dummy(l,y-.04); else if(joy) l.box(0,y+.04,-.52,.16,.11,.04,"#a83246"); else [-.08,0,.08].forEach(function(x){ l.box(x,y+(x?.1:.06),-.52,.08,.05,.04,INK); }); cheeks(l,y-.04);
   if(nap&&u>.4){ const b=u>4?.36:.1+(1-Math.cos((u-.4)*2.62))*.09+(u-.4)*.03; l.box(-.12,y+.2-b*.6,-.6-b/2,b,b,b,"#a9defa",.35); l.box(-.12-b*.22,y+.2-b*.6+b*.62,-.62-b,b*.25,b*.25,.03,"#ffffff",1); } return 1.02; };
-/* Nope: a cat who lives in a cardboard box and isn't coming out. He ducks down and watches you through the hand hole. Good news brings him up. The box gets as old as he does. coat = [fur, dark fur, muzzle, eyes] */
-const nope=function(l,y,s,c,t,joy){ const f=c[0],dk=c[1],mz=s>3?"#ffffff":c[2],e=c[3],d=joy||s===0?0:habit(t+3.5,4),h=y+.42+(joy?.2+Math.abs(Math.sin(t*7))*.06:0)-.52*d,side=Math.sin(t*.9)>.2?-1:1,B=["#efc78d","#e2b273","#d9a566","#cf9a5b","#c08c50","#b07e47"][s],b2=sh(B,.8),tape=sh(B,1.17);
+/* Nope: a cat who lives in a cardboard box and isn't coming out. The box IS his body: no torso, no arms. Two paws hold the edge (or wave), and two feet stick out underneath when he has to stand.
+   He ducks down and watches you through the hand hole. Good news brings him up. The box gets as old as he does, and wears what everyone else wears at that age, in your color. coat = [fur, dark fur, muzzle, eyes]. y is the bottom of the box */
+const nope=function(l,y,s,c,t,joy,col){ const T=.84,f=c[0],dk=c[1],mz=s>3?"#ffffff":c[2],e=c[3],d=joy||s===0?0:habit(t+3.5,4),h=y+T-.1+(joy?.16+Math.abs(Math.sin(t*7))*.06:0)-.62*d,side=Math.sin(t*.9)>.2?-1:1,B=["#efc78d","#e2b273","#d9a566","#cf9a5b","#c08c50","#b07e47"][s],b2=sh(B,.8),z=-.585;
   l.box(0,h,.02,1.1,.82,.86,f); l.box(0,h+.78,.02,.92,.1,.72,f); [-.36,.36].forEach(function(x){ const m=x<0?-1:1; l.box(x,h+.82,.02,.38,.16,.26,dk); l.box(x+m*.04,h+.96,.02,.26,.14,.22,dk); l.box(x+m*.08,h+1.08,.02,.13,.11,.18,dk); l.box(x,h+.84,-.12,.18,.14,.04,"#ff9fb0"); [.4,.58].forEach(function(k){ l.box(m*.55,h+k,.05,.05,.08,.4,dk); }); }); [-.16,0,.16].forEach(function(x){ l.box(x,h+(x?.68:.62),-.42,.08,x?.16:.22,.04,dk); });
   [-.26,.26].forEach(function(x){ const m=x<0?-1:1; if(joy||blink(t)){ l.box(x,h+.44,-.42,.24,.06,.05,joy?e:INK); [-.12,.12].forEach(function(k){ l.box(x+k,h+.39,-.42,.06,.06,.05,joy?e:INK); }); } else { l.box(x,h+.27,-.42,.32,.32,.04,e,.25); l.box(x+side*.06,h+.27,-.45,.13,.3,.03,INK); l.box(x+side*.06-.05,h+.46,-.47,.07,.08,.02,"#ffffff",.6); l.box(x,h+.53,-.45,.36,.08,.06,s===5?"#ffffff":dk); } [0,.09].forEach(function(k){ l.box(m*.56,h+.14+k,-.44,.26,.025,.025,"#ffffff"); }); });
   l.box(0,h+.02,-.43,.4,.2,.08,mz); l.box(0,h+.17,-.48,.13,.09,.05,"#ff7f9f"); if(s===0) dummy(l,h+.02); else if(joy) l.box(0,h+.05,-.48,.16,.09,.03,"#a83246");
-  for(let i=0;i<5;i++) l.box(.64+Math.sin(t*2.2-i*.6)*.035*i-(i>3?.09:0),y+.36+i*.17-.2*d,.4,.15,.2,.15,i>3?mz:dk);
-  l.box(0,y-.04,0,1.44,.54,1.16,B); l.box(0,y+.485,0,1.32,.03,1.04,b2); [-.7,.7].forEach(function(x){ l.box(x,y+.42,0,.07,.13,1.18,b2); l.limb(x,y+.54,0,.3,.05,1.08,NE.qz(x<0?-1.0:1.0),B); }); [-.57,.57].forEach(function(z){ l.box(0,y+.42,z,1.44,.13,.07,b2); }); l.box(0,y-.05,.585,1.44,.09,.02,tape);
-  l.box(0,y+.17-.03*d,-.585,.34+.32*d,.05+.17*d,.03,"#3a2a2c"); if(d>.6&&!blink(t)) [-.17,.17].forEach(function(x){ l.box(x,y+.17,-.6,.2,.16,.03,e,.45); l.box(x+side*.04,y+.17,-.62,.07,.16,.02,INK); }); if(d<.5) [-.44,.44].forEach(function(x){ l.box(x,y+.36-d*.3,-.6,.27,.23,.17,f); [-.06,.06].forEach(function(k){ l.box(x+k,y+.36-d*.3,-.69,.03,.1,.02,dk); }); });
-  [[-.46,0,.08,.3],[-.36,.13,.08,.1],[-.28,.05,.08,.1],[-.18,0,.08,.3],[.1,0,.08,.3],[.3,0,.08,.3],[.2,0,.14,.08],[.2,.22,.14,.08]].forEach(function(a){ l.box(a[0]+.08,y+.09+a[1],.595,a[2],a[3],.03,"#4a3330"); }); /* NO, in marker, for whoever is behind him */
-  if(s===1) [[-.56,.3,"#ff5b7c"],[.54,.06,"#3aa7e8"]].forEach(function(a){ l.box(a[0],y+a[1],-.59,.16,.06,.02,a[2]); l.box(a[0],y+a[1]-.05,-.59,.06,.16,.02,a[2]); }); if(s===3) l.box(-.55,y+.04,-.59,.2,.15,.02,"#ffffff"); if(s>3){ l.box(.53,y,-.59,.26,.15,.02,"#a9adbd"); l.box(-.725,y+.1,.1,.03,.2,.3,"#a9adbd"); } if(s===5){ l.box(-.52,y+.02,-.595,.24,.2,.03,"#e8697d"); [-.06,.06].forEach(function(k){ l.box(-.52+k,y+.08,-.615,.05,.05,.02,"#ffffff"); }); }
+  for(let i=0;i<5;i++) l.box(.6+Math.sin(t*2.2-i*.6)*.035*i-(i>3?.09:0),y+T-.14+i*.17-.2*d,.4,.15,.2,.15,i>3?mz:dk);
+  l.box(0,y,0,1.44,T,1.16,B); l.box(0,y+T-.005,0,1.32,.03,1.04,b2); [-.7,.7].forEach(function(x){ l.box(x,y+T-.08,0,.07,.13,1.18,b2); l.limb(x,y+T+.04,0,.3,.05,1.08,NE.qz(x<0?-1.0:1.0),B); }); [-.57,.57].forEach(function(k){ l.box(0,y+T-.08,k,1.44,.13,.07,b2); });
+  l.box(0,y+.03,0,1.47,.09,1.19,col); l.box(0,y+.12,.585,.16,T-.2,.02,col); /* tape, in your color */
+  l.box(0,y+.2-.02*d,z,.34+.32*d,.05+.17*d,.03,"#3a2a2c"); if(d>.6&&!blink(t)) [-.17,.17].forEach(function(x){ l.box(x,y+.21,z-.015,.2,.15,.03,e,.45); l.box(x+side*.04,y+.21,z-.035,.07,.15,.02,INK); });
+  if(joy) [-.62,.62].forEach(function(x,i){ const q=NE.qz(Math.PI+(x<0?1:-1)*(.35+Math.sin(t*9+i)*.25)); l.limb(x,y+T-.05,-.38,.62,.2,.2,q,f); const v=NE.qr(q,[0,-.62,0]); l.box(x+v[0],y+T-.09+v[1],-.38+v[2],.27,.23,.24,f); });
+  else if(d<.5) [-.46,.46].forEach(function(x){ l.box(x,y+T-.13-d*.3,z-.015,.27,.23,.17,f); [-.06,.06].forEach(function(k){ l.box(x+k,y+T-.13-d*.3,z-.105,.03,.1,.02,dk); }); });
+  [[-.46,0,.08,.3],[-.36,.13,.08,.1],[-.28,.05,.08,.1],[-.18,0,.08,.3],[.1,0,.08,.3],[.3,0,.08,.3],[.2,0,.14,.08],[.2,.22,.14,.08]].forEach(function(a){ l.box(a[0]+.08,y+.3+a[1],.605,a[2],a[3],.03,"#4a3330"); }); /* NO, in marker, for whoever is behind him */
+  if(s===0){ [[-.5,.42],[.5,.42]].forEach(function(a){ l.box(a[0],y+a[1],z,.05,.2,.02,"#7a5230"); l.box(a[0],y+a[1]+.15,z,.17,.05,.02,"#7a5230"); l.box(a[0],y+a[1]+.2,z,.09,.05,.02,"#7a5230"); }); } /* this side up */
+  if(s===1) [-.44,.44].forEach(function(x){ l.box(x,y+.12,z,.12,T-.22,.025,"#4a5580"); l.box(x,y+.34,z-.02,.17,.1,.02,"#ffd23f"); });
+  if(s===2){ l.box(0,y+T-.24,z,.62,.14,.025,sh(col,.86)); [-.1,.1].forEach(function(x){ l.box(x,y+T-.42,z-.015,.05,.24,.025,"#ffffff"); }); }
+  if(s===3){ [-.12,.12].forEach(function(x){ l.box(x,y+T-.2,z-.01,.2,.12,.03,"#ffffff"); }); l.box(0,y+T-.21,z-.03,.14,.11,.03,col); l.box(0,y+T-.48,z-.02,.11,.28,.03,col); }
+  if(s===4){ l.box(0,y+T-.5,z,.44,.26,.025,"#3f6fb5"); l.box(0,y+T-.29,z-.015,.48,.05,.025,"#ffd23f"); l.box(.55,y+.16,z,.24,.14,.02,"#a9adbd"); }
+  if(s===5){ [.62,.46,.31].forEach(function(k){ l.box(0,y+k,z-.01,.08,.07,.03,"#ffd23f"); }); l.box(-.5,y+.2,z,.26,.22,.03,"#e8697d"); [-.06,.06].forEach(function(k){ l.box(-.5+k,y+.27,z-.02,.05,.05,.02,"#ffffff"); }); l.box(.53,y+.16,z,.26,.15,.02,"#a9adbd"); l.box(-.725,y+.3,.1,.03,.2,.3,"#a9adbd"); }
   return h-y+.88; };
 /* Flop: a bunny whose ears grow faster than she does. When she's happy, they fly */
 const flop=function(l,y,s,c,t,joy){ const f=c[0],e=joy?.8+Math.sin(t*13)*.2:habit(t,5)*(.8+Math.sin(t*11)*.2),L=[.18,.26,.36,.42,.47,.52][s]; l.box(0,y,0,1.1,.94,1,f); l.box(0,y+.86,0,.9,.16,.82,f);
@@ -82,11 +99,11 @@ const toast=function(l,y,s,c,t,joy){ const e=joy?.7+Math.abs(Math.sin(t*7))*.4:h
   l.box(0,y+.16,-.5,.44,.08+(joy?.05:0),.04,INK); if(s===0) dummy(l,y+.02); else [[-.12,.05],[.08,.06]].forEach(function(q){ l.box(q[0],y+.16,-.52,q[1],q[1],.03,br); }); for(let i=0;i<5;i++) l.box(.3-i*.12,y+.1-[0,.1,.14,.1,0][i],.56,.13,.06,.06,"#3a3350"); l.box(-.32,y+.06,.57,.18,.14,.1,"#3a3350"); return .95; };
 /* w is how wide the head is, so two of them fit in one car.  */
 const CHARS=[
- {id:"boy",name:"Mop",bio:"Nobody has seen his eyes since he was five.",coats:SKIN,head:mop,skin:0,w:1.3},
+ {id:"boy",name:"Mop",bio:"Want to see his eyes? Wait until he's 18.",coats:SKIN,head:mop,skin:0,w:1.3},
  {id:"girl",name:"Swish",bio:"Walks in her own breeze, even indoors.",coats:[["#ffe0c8","#3a2a35"],["#f7cba6","#7a4630"],["#c98d63","#2b2030"],["#8d5a3c","#241c2c"],["#ffe6d2","#d99a4e"]],head:lily,skin:0,w:1.16},
  {id:"bear",name:"Crumb",bio:"Saves things for later. In his cheeks.",coats:[["#a8713f","#8a5a30","#e8c79a"],["#f4f7fb","#dfe6ef","#ffffff"],["#5a4538","#46352a","#c9a27a"]],head:crumb,w:1.12,tail:"pom"},
  {id:"panda",name:"Monday",bio:"Asleep before you finish the sentence.",coats:[["#ffffff","#2f2b3d"],["#fff1e0","#a85a3a"]],head:monday,paws:1,w:1.16,tail:"pom"},
- {id:"cat",name:"Nope",bio:"Lives in a box. Not coming out.",coats:[["#5a5573","#37324f","#a8a2c4","#c4f04a"],["#fff6ea","#e08a4a","#ffffff","#7fd0ff"],["#f7a64a","#d9731f","#fff1dc","#fff04a"]],head:nope,w:1.52},
+ {id:"cat",name:"Nope",bio:"Lives in a box. Not coming out.",coats:[["#5a5573","#37324f","#a8a2c4","#c4f04a"],["#fff6ea","#e08a4a","#ffffff","#7fd0ff"],["#f7a64a","#d9731f","#fff1dc","#fff04a"]],head:nope,box:1,w:1.52},
  {id:"bunny",name:"Flop",bio:"Her ears grow faster than she does. When she's happy, they fly.",coats:[["#fff4e4","#ffffff","#ffab91"],["#d9b48f","#fff3e2","#ffc3a8"],["#ffc9dc","#ffffff","#ff8fb3"]],head:flop,w:1.1,tail:"pom"},
  {id:"frog",name:"Boggle",bio:"There's a fly on his nose. He'll notice soon.",coats:[["#6cc94f"],["#4fb7c9"],["#f2c94c"]],head:boggle,w:1.12},
  {id:"croc",name:"Gulp",bio:"The bird does his teeth. They've been friends for years.",coats:[["#3fa56b","#2b7d4e","#e6efb4"],["#8d7fdb","#6758b8","#ffe0a0"],["#f0935a","#c96a35","#ffe9c4"]],head:gulp,w:1.08,tail:"croc"},
@@ -114,14 +131,15 @@ const CARS=[
    [[1.5,1.24,.5],[1.24,1.5,.5],[1.36,1.36,.62]].forEach(function(a){ l.box(0,y+.62-a[1]/2,n/2-.2,a[0],a[1],a[2],c); }); [[0,.44,.84,.13],[0,-.36,.84,.13],[.42,.04,.13,.8],[-.42,-.1,.13,.54],[-.12,.16,.5,.13],[.1,.02,.13,.3]].forEach(function(a){ l.box(a[0],y+.62+a[1]-a[3]/2,n/2+.12,a[2],a[3],.05,d); }); }}
 ];
 const find=function(list,id){ return list.filter(function(x){ return x.id===id; })[0]||list[0]; };
-const write=function(k){ return [k.c,k.v,k.k,k.o].join("."); };
-const read=function(s){ const a=String(s||"").split("."),c=find(CHARS,a[0]); return {c:c.id,v:(Math.abs(parseInt(a[1],10))||0)%c.coats.length,k:find(CARS,a[2]).id,o:"own"}; };
-const random=function(){ const r=function(l){ return l[Math.floor(Math.random()*l.length)]; }, c=r(CHARS); return {c:c.id,v:Math.floor(Math.random()*c.coats.length),k:r(CARS).id,o:"own"}; };
+const write=function(k){ return [k.c,k.v,k.k,k.o].concat(k.h>=0?[k.h]:[]).join("."); };
+const read=function(s){ const a=String(s||"").split("."),c=find(CHARS,a[0]); return {c:c.id,v:(Math.abs(parseInt(a[1],10))||0)%c.coats.length,k:find(CARS,a[2]).id,o:"own",h:/^\d$|^1[01]$/.test(a[4]||"")?+a[4]:-1}; };
+const random=function(){ const r=function(l){ return l[Math.floor(Math.random()*l.length)]; }, c=r(CHARS); return {c:c.id,v:Math.floor(Math.random()*c.coats.length),k:r(CARS).id,o:"own",h:-1}; };
 /* the one you love and your kids: the same kind as you, each a little different */
 const mate=function(k,name){ let h=0; String(name).split("").forEach(function(x){ h+=x.charCodeAt(0); }); const p=k.c==="boy"||k.c==="girl", c=p?(h%2?"boy":"girl"):k.c; return {c:c,v:(k.v+1+(p?h%4:0))%find(CHARS,c).coats.length,k:k.k,o:"own"}; };
 
 /* one body. o: look, color, stage, sit, walk, cheer, moving, t */
 function body(l,o){ const k=o.look, C=find(CHARS,k.c), s=o.stage, F=WEAR[s], c=C.coats[k.v%C.coats.length], z=SIZE[s], S=l.s; l.s=S*z; const col=o.color, tor=F.torso||col, t=o.t||0, w=o.walk?Math.sin(t*11)*.7:0, sit=o.sit, limb=C.paws?c[1]:c[0];
+  if(C.box){ const y=sit?0:.3; if(!sit) [-.32,.32].forEach(function(x){ l.box(x,0,-.02,.28,.34,.3,c[0]); l.box(x,0,-.14,.32,.14,.42,c[0]); [-.07,.07].forEach(function(k){ l.box(x+k,.02,-.36,.03,.08,.02,c[1]); }); }); const top=C.head(l,y,s,c,t,o.cheer,col); candle(l,0,y+top,.12,s,col,t); l.s=S; return; }
   if(!sit){ const lg=F.legs&&!F.legc?F.legs:F.legc?col:"#4a5580"; l.limb(-.19,.42,0,.42,.27,.3,NE.qx(w),lg); l.limb(.19,.42,0,.42,.27,.3,NE.qx(-w),lg); }
   const b=sit?0:.4; l.box(0,b,0,.72,.62,.46,tor); F.draw(l,b,col,{t:t,moving:o.moving});
   const a=o.cheer?Math.PI-.4+Math.sin(t*9)*.3:(sit?-1.15:-w*.8), a2=o.cheer?a:(sit?-1.15:w*.8); [[-.45,a],[.45,a2]].forEach(function(m){ const q=NE.qx(m[1]); l.limb(m[0],b+.56,0,.36,.2,.24,q,sh(tor,.92)); const e=NE.qr(q,[0,-.36,0]); l.limb(m[0]+e[0],b+.56+e[1],e[2],.13,.21,.25,q,limb); });
