@@ -47,16 +47,25 @@ const biz={
   offer:function(s,list,how,mix){ const l=mix(list.filter(function(b){ return s.ch===1?b.young:!b.young; })), ok=l.filter(function(b){ return !biz.block(s,b,how); }), no=l.filter(function(b){ return ok.indexOf(b)<0; }); return ok.slice(0,no.length?2:3).concat(no).slice(0,3).sort(function(a,b){ return a.m-b.m; }); }
 };
 /* Luck: the thing after every roll that nobody chose.
-   tide: how likely it is to be a hard one. Childhood is protected. From 18 to 36 an ordinary life gets about half and half, and how you live moves it.
-   The base is above .5 because game.js never lets three hard ones come in a row, which takes some away
-   lean: which ones find you. Points in an area bring its good ones, low Health brings its bad ones. Says why, when there's a why */
-const BASE=[0,.15,.6,.5,.45,.4,.3], HPAR=[0,2,2.5,3.5,5,7,9], PAR=[0,2,5,8,11,14,15], ONE=function(x){ return Math.max(-1,Math.min(1,x)); };
+   tide: how likely it is to be a hard one. No stage has a number to hit. It's added up from the life this person has right now: what can go wrong, minus what protects them.
+   A child is protected by the family. lean: which ones find you. Points in an area bring its good ones, low Health brings its bad ones. Says why, when there's a why */
+const HPAR=[0,2,2.5,3.5,5,7,9], PAR=[0,2,5,8,11,14,15], ONE=function(x){ return Math.max(-1,Math.min(1,x)); };
 const hard=function(fx){ return ["L","P","A","H","G","m","raise","pw","mo","mp","hv","rv","rr"].some(function(k){ return fx[k]<0; }); };
-const tide=function(s){ let b=BASE[s.ch]; if(s.ch===1) return b; const q=s.two?.75:1, hp=HPAR[s.ch]*q, pp=2*PAR[s.ch]*q; b-=.13*ONE((s.pts.Health-hp)/hp); b-=.06*ONE((s.pts.Love+s.pts.Giving-pp)/pp*1.5); if(s.ch<5) b+=s.free<14?.13:s.free<22?.07:s.free>36?-.04:0; b+=s.m<0?.06:s.m>Math.max(10,s.pay*.5)?-.05:0; if(s.mentor) b-=.03; return Math.max(.2,Math.min(.75,b)); };
+const risks=function(s){ if(s.ch===1) return {childhood:.15}; const q=s.two?.75:1, hp=HPAR[s.ch]*q, pp=2*PAR[s.ch]*q, work=s.ch<5; return {
+  life:.42,                                                             /* things happen to everyone */
+  body:-.13*ONE((s.pts.Health-hp)/hp),                                  /* tired bodies break, strong ones don't */
+  hours:!work?0:s.free<14?.13:s.free<22?.07:s.free>36?-.04:0,           /* no slack in the week */
+  money:s.m<0?.07:s.m>Math.max(10,s.pay*.5)?-.05:.02,                   /* savings turn a disaster into a bill */
+  people:-.06*ONE((s.pts.Love+s.pts.Giving-pp)/pp*1.5),                 /* someone picks up the phone */
+  job:!work||!s.job?0:(s.exp<3?.04:0)+(s.swing>=.3?.04:0),              /* new people go first, and some work swings */
+  business:!s.biz?0:s.alone?.07:.02,
+  home:.015*(s.kids+s.homes),                                           /* more to love, more to fix */
+  mentor:s.mentor?-.03:0}; };
+const tide=function(s){ const r=risks(s); let b=0; for(const k in r) b+=r[k]; return Math.max(.12,Math.min(.72,b)); };
 const lean=function(s,icon,bad){ if(s.ch===1) return {w:1,why:""}; const q=s.two?.75:1;
   if(bad){ if(icon!=="Health") return {w:1,why:""}; const low=s.pts.Health<HPAR[s.ch]*q, full=s.ch<5&&s.free<18; return {w:low&&full?2.4:low||full?1.7:.5,why:full?"Weeks this full make it more likely":low?"Low Health makes it more likely":""}; }
   if(AREA.indexOf(icon)<0) return {w:1,why:""}; const r=s.pts[icon]/((icon==="Health"?HPAR:PAR)[s.ch]*q); return {w:Math.max(.5,Math.min(2.2,.4+.7*r)),why:r>1.15?{Love:"You made time for people",Passion:"You kept doing what you love",Adventure:"You're someone who says yes",Health:"You took care of yourself",Giving:"What you gave comes back"}[icon]:""}; };
 /* how easy it is to meet someone, when your week is full */
 const meet=function(free){ return free<10?.5:free<20?.8:1; };
-return {hard:hard,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
+return {hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
 })();
