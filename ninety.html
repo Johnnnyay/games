@@ -88,6 +88,11 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 #me{flex-direction:column;gap:5px;padding:8px 16px 9px}#me .who{max-width:100%;gap:8px}#me .who b{font-size:17px}#me .who small{overflow:hidden;text-overflow:ellipsis;min-width:0}.both{display:flex;align-items:center;gap:14px;min-width:0}.have{display:flex;flex-wrap:wrap;gap:4px 14px;border-left:3px solid var(--soft);padding-left:14px;max-width:360px}.re{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.re b{font-size:16px;font-weight:800}.re small{font-size:12px}.re.low{color:#a3341f}.re .i{width:22px;height:22px}
 .i{width:28px;height:28px}.fx.up{background:#dcf3d8!important}.fx.dn{background:#ffe0da!important}.art{background:var(--p,transparent);border-radius:18px;padding:9px 26px;line-height:0}.art.sm{background:none;padding:0}.art .i{width:84px;height:84px}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.two button{padding:9px 6px}
 @media(max-width:760px){#me{gap:4px;padding:6px 8px 7px}#me .who{align-self:center}#me .who b{font-size:15px}#me .who small{font-size:12px}.both{flex-direction:column;gap:5px;width:100%}.have{border-left:0;border-top:2px solid var(--soft);padding:5px 0 0;gap:2px 11px;justify-content:center;width:100%;max-width:none}.re b{font-size:14px}.re small{font-size:11px}.re .i,#me .st .i{width:20px;height:20px}.art .i{width:60px;height:60px}.menu,.two{gap:9px}}
+/* open rooms */
+.panel.rms{width:min(520px,100%)}.rms h3{margin:4px 0 -4px;font-size:17px}.rms .copy .go{padding:8px 20px}.rms #cd{font-size:18px;font-weight:800}.rms #cd::placeholder{letter-spacing:0;text-transform:none;font-weight:600}.rooms{display:grid;gap:9px;overflow:auto;min-height:0;padding:2px 2px 6px}.rooms p{margin:0}.rooms button[data-c]{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px}.rooms span{flex:1;min-width:0}.rooms b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rooms small{display:block;font-size:13px;font-weight:600;line-height:1.3}.rooms em{font-style:normal;font-size:13px;font-weight:700;opacity:.7;white-space:nowrap}.rooms em.on{opacity:1;background:#dcf3d8;border-radius:9px;padding:2px 8px}#rt{font-size:16px}
+/* the life card, and the comparison on a phone */
+.lcard{display:grid;gap:9px}.lcard img{width:100%;border-radius:18px;display:block}@media(min-width:761px){.lcard img{width:auto;max-width:100%;max-height:max(330px,calc(100dvh - 330px));margin:0 auto}}.lcard img[hidden]{display:none}.lcard p{margin:0;font-size:15px}.shade.end .panel.end{width:min(500px,100%)}.lcard .slim{margin:0;width:auto}@media(max-width:760px){.shade.end .panel.end{max-height:calc(100dvh - 24px)}.panel.end{gap:8px}.panel.end h2{font-size:19px}.panel.end>.ask{font-size:14px}.panel.end .btns button{padding:9px 8px}}
+.cmp.ph .hd,.cmp.ph .rw>b{display:none}.cmp.ph .rw{grid-template-columns:40px minmax(0,1fr) 50px;min-height:42px}.cmp.ph .who2{grid-row:1/3;display:block}.cmp.ph .who2 small{display:block}.cmp.ph .more{padding-left:11px}.cmp.ph .five{margin:0 0 5px}
 @media(prefers-reduced-motion:reduce){#roll,.panel,#banner,#big{animation:none}}
 </style>
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
@@ -102,7 +107,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-23T05:07:28Z";
+const BUILD = "2026-12-23T05:21:08Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","looks","life","rules","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });

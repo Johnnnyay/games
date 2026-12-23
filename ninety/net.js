@@ -21,7 +21,7 @@ return {code:function(){ return pick(ABC,5); }, id:function(){ return pick("abcd
 const NHALL=(function(){ const URL="https://diamond-hq.huangzheng0227.workers.dev/ninety-hall", K="ninety-mine";
 const mine=function(){ try{ return JSON.parse(localStorage.getItem(K))||{}; }catch(e){ return {}; } }, keep=function(m){ try{ localStorage.setItem(K,JSON.stringify(m)); }catch(e){} };
 const call=async function(o,q){ const r=await fetch(URL+(q||""),o?{method:"POST",body:JSON.stringify(o)}:{cache:"no-store"}); if(!r.ok) throw new Error(r.status); return r.json(); };
-return {mine:mine, list:function(){ return call(null,"?mine="+Object.keys(mine()).slice(-40).join(",")); },
+return {mine:mine, rooms:function(){ return call(null,"?rooms=1"); }, list:function(){ return call(null,"?mine="+Object.keys(mine()).slice(-40).join(",")); },
   add:async function(e){ const key=NNET.id(), r=await call({op:"add",key:key,e:e}), m=mine(); m[r.id]=key; keep(m); return r; },
   edit:function(id,name,note){ return call({op:"edit",id:id,key:mine()[id],name:name,note:note}); },
   del:async function(id){ await call({op:"del",id:id,key:mine()[id]}); const m=mine(); delete m[id]; keep(m); }};
