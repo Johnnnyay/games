@@ -9,7 +9,7 @@
    To say it yourself, put ask:{...} in the option's extra:  t: free hours, ess: can be borrowed for, Health / Passion / Love / Adventure / Giving: at least this much */
 "use strict";
 const NR = (function(){
-const LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Giving"}, AREA=Object.keys(LET).map(function(k){ return LET[k]; });
+const LET={L:"Love",P:"Passion",A:"Adventure",H:"Health",G:"Giving",C:"Career"}, AREA=Object.keys(LET).map(function(k){ return LET[k]; });
 /* effects with the dice averaged in */
 const mean=function(o,k){ const f=o.fx||{}, w=o.win&&o.win[1]||{}, l=o.lose&&o.lose[1]||{}, q=o.odds==null?0:o.odds; return (f[k]||0)+q*(w[k]||0)+(o.odds==null?0:(1-q)*(l[k]||0)); };
 function need(o,icon){ const ask=o.ask||{}, n={t:0,m:Math.max(0,-((o.fx||{}).m||0)),ess:!!(ask.ess||o.after||icon==="bill"||icon==="Health"||icon==="Build"||icon==="Mentor"),pts:{}};
@@ -46,6 +46,20 @@ const biz={
   /* what to put on the table: what fits you, and something that doesn't yet */
   offer:function(s,list,how,mix){ const l=mix(list.filter(function(b){ return s.ch===1?b.young:!b.young; })), ok=l.filter(function(b){ return !biz.block(s,b,how); }), no=l.filter(function(b){ return ok.indexOf(b)<0; }); return ok.slice(0,no.length?2:3).concat(no).slice(0,3).sort(function(a,b){ return a.m-b.m; }); }
 };
+/* A career. The ladders are in life.js (CAR). j: the job, w: where someone is on it: {rung, re: years on this step, exp: years in the job, career: their Career, all: Career matters most to them}
+   A step comes up when you've put in the years and have the Career for it. The last one also wants you all in, and it's a gamble */
+const TOPODDS=.45;
+const career={
+  step:function(j,n){ return j.r[Math.max(0,Math.min(j.r.length-1,n))]; },
+  pay:function(j,rung,re){ const r=career.step(j,rung); return r[2]+(r[3]-r[2])*Math.min(1,re/8); },
+  last:function(j,n){ return n===j.r.length-1; },
+  /* what happens now: null, "auto" (school is over), "up" (they ask you), "top" (all in), "not" (they picked someone else) */
+  next:function(j,w){ const r=j.r[w.rung+1]; if(!r||w.exp<r[1]) return null; if(r[6]==="auto"||j.r[w.rung][6]==="auto") return "auto"; if(w.re<3) return null; if(career.last(j,w.rung+1)) return w.all&&w.career>=r[5]?"top":null; return w.career>=r[5]?"up":w.exp>=r[1]+3?"not":null; },
+  /* where nearly everyone is after y years, and what it pays: the later steps aren't a promise */
+  normal:function(j,y){ let n=0; while(n+1<j.r.length-1&&y>=j.r[n+1][1]&&j.r[n+1][5]<9) n++; return {rung:n,pay:career.pay(j,n,y-j.r[n][1]),hours:j.r[n][4],t:j.r[n][0]}; },
+  /* a year of work turns into Career: more when it matters most to you, and when the work helps people */
+  grow:function(j,s){ return (.09+(s.all?.15:0)+.003*Math.max(0,s.h-42))*(.6+.4*j.good); },
+  odds:TOPODDS };
 /* Luck: the thing after every roll that nobody chose.
    tide: how likely it is to be a hard one. No stage has a number to hit. It's added up from the life this person has right now: what can go wrong, minus what protects them.
    A child is protected by the family. lean: which ones find you. Points in an area bring its good ones, low Health brings its bad ones. Says why, when there's a why */
@@ -57,7 +71,7 @@ const risks=function(s){ if(s.ch===1) return {childhood:.15}; const q=s.two?.75:
   hours:!work?0:s.free<14?.13:s.free<22?.07:s.free>36?-.04:0,           /* no slack in the week */
   money:s.m<0?.07:s.m>Math.max(10,s.pay*.5)?-.05:.02,                   /* savings turn a disaster into a bill */
   people:-.06*ONE((s.pts.Love+s.pts.Giving-pp)/pp*1.5),                 /* someone picks up the phone */
-  job:!work||!s.job?0:(s.exp<3?.04:0)+(s.swing>=.3?.04:0),              /* new people go first, and some work swings */
+  job:!work||!s.job?0:(s.exp<3?.04:0)+(s.swing>=.25?.04:0)+.03*(s.job.cut-1)+.03*(s.job.hurt-1),              /* new people go first, and some work swings */
   business:!s.biz?0:s.alone?.07:.02,
   home:.015*(s.kids+s.homes),                                           /* more to love, more to fix */
   mentor:s.mentor?-.03:0,
@@ -68,5 +82,5 @@ const lean=function(s,icon,bad){ if(s.ch===1) return {w:1,why:""}; const q=s.two
   if(AREA.indexOf(icon)<0) return {w:1,why:""}; const r=s.pts[icon]/((icon==="Health"?HPAR:PAR)[s.ch]*q); return {w:Math.max(.5,Math.min(2.2,.4+.7*r)),why:r>1.15?{Love:"You made time for people",Passion:"You kept doing what you love",Adventure:"You're someone who says yes",Health:"You took care of yourself",Giving:"What you gave comes back"}[icon]:""}; };
 /* how easy it is to meet someone, when your week is full */
 const meet=function(free){ return free<10?.5:free<20?.8:1; };
-return {hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
+return {career:career,hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
 })();

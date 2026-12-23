@@ -1,8 +1,8 @@
 /* You Only Live Once: what can happen in a life. Jobs, majors, events and the odds. Content only, no drawing.
    Event: [icon, title, text, choices or one result, options]
    Choice: [label, effects, extra]   extra: odds + win/lose [text, effects], set (remember it), say (a line for the end)
-   Effects: L P A H G = Love Passion Adventure Health Giving, m money in thousands of today's dollars, biz business level, any pick an area,
-            hl a promise of 4 hours a week until the next stage, raise 7% pay, kid, newjob pick a new job, school finish a degree
+   Effects: L P A H G C = Love Passion Adventure Health Giving Career, m money in thousands of today's dollars, biz business level, any pick an area,
+            hl a promise of 4 hours a week until the next stage, raise 7% pay, up the next step in your career, kid, newjob pick a new job, school finish a degree
             less gives back hours of work a week
    ask: what an option needs from you, when rules.js should not work it out by itself
    Options: if(p) only when true, need: a remembered choice (these come up more often)
@@ -21,42 +21,46 @@ const LAY={full:[null,
  ["Love","Health","Passion","card","Giving","coin","Adventure","Love","card","Health","Passion","coin","Giving","Love","card","Adventure","card","cake"],
  ["Love","Adventure","card","Passion","Giving","Health","card","Love","coin","cake"]]}; /* the last one is the bonus stage, 90 to 100, for people who kept their Health up */
 const MAJORS={Business:"Money, markets and people",Science:"Code, data and how things work",Arts:"Design, words, film and music","Health & Teaching":"Looking after people"};
-/* Careers. c: pay by years of experience, in thousands of today's dollars. h: hours a week by years of experience.
-   v: how much a year can swing, up or down. ppl: 0 desk, 1 team, 2 clients.
-   Pay runs from the lowest 10% to the highest 10% of US earners in that job: BLS Occupational Outlook Handbook, May 2025
-   (software, accountant, nurse, teacher, chef, lawyer, doctor, police, truck, physical therapist, engineer, shop, hair) and
-   BLS wage tables, May 2023 (insurance, designer, trainer, analyst, film editor, barista; electrician's top is May 2025).
-   Real estate starts from the National Association of Realtors 2026 profile: $8,000 in the first two years, $88,500 after 16.
-   Hours, training costs and how fast pay climbs are our own estimates, for the game. */
-const C=function(id,t,c,h,v,ppl,n){ return {id:id,t:t,c:c,h:h,v:v,ppl:ppl,n:n}; };
+/* Careers are ladders. Each step: [title, years of work before anyone asks you, pay when you get there, pay 8 years later, hours a week, Career you need]
+   Pay is in thousands of today's dollars. A step with "auto" is school or training: it comes by itself. The last step is for people who are all in:
+   it needs Career as one of the two things that matter most to you, and some luck. How promotions work is in rules.js (career)
+   v: how much a year can swing. ppl: 0 desk, 1 team, 2 clients. good: how much of the work helps people directly, 1 is normal.
+   cut: how exposed you are to layoffs, hurt: how likely the work is to injure you, 1 is normal for both.
+   Pay comes from the US Bureau of Labor Statistics, Occupational Outlook Handbook, May 2025. The first steps run from the lowest 10% to about the middle of the job itself.
+   The later steps use the page for that kind of manager, median to highest 10%: computer and information systems managers 175 (298), financial managers 167 (323),
+   engineering managers 171 (263), health services managers 124 (224), principals 106 (168), food service managers 69 (108), construction managers 115 (189),
+   sales managers 148 (291), art directors 115 (213), chief executives 214 (508).
+   Real estate starts from the National Association of Realtors 2026 profile. Hours: full-time workers average 42 a week, managers a bit more (BLS, 2025), chief executives 62.5 (Harvard, 2018).
+   The years at each step, the hours of each job, good, cut and hurt are our own estimates, for the game. Injuries follow the order BLS gives by industry: transport, health care, construction, then offices */
+const C=function(id,t,v,ppl,good,cut,hurt,n,r){ return {id:id,t:t,v:v,ppl:ppl,good:good,cut:cut,hurt:hurt,n:n,r:r}; };
 const CAR={
- barista:C("barista","Barista",[[0,24],[8,32],[20,37]],[[0,32],[5,38]],.03,2,"Easy to start. The pay doesn't move much."),
- shop:C("shop","Shop assistant",[[0,27],[10,36],[20,48]],[[0,36],[8,42]],.04,2,"Easy to start, slow to grow."),
- hair:C("hair","Hairdresser",[[0,27],[8,42],[20,71]],[[0,38],[10,42]],.15,2,"Your regulars are your raise."),
- trainer:C("trainer","Fitness trainer",[[0,27],[8,50],[20,81]],[[0,30],[6,42]],.2,2,"You get paid by the client."),
- truck:C("truck","Truck driver",[[0,42],[8,59],[20,79]],[[0,60]],.05,0,"Good pay early, long weeks, far from home."),
- electric:C("electric","Electrician",[[0,38],[4,55],[10,72],[22,108]],[[0,42],[8,45]],.06,1,"You're paid while you learn, and it keeps climbing."),
- chef:C("chef","Chef",[[0,34],[8,58],[20,98]],[[0,55],[12,58]],.08,1,"Nights, weekends and holidays."),
- police:C("police","Police officer",[[0,50],[10,80],[20,118]],[[0,44]],.05,2,"Steady, with raises you can count on."),
- estate:C("estate","Real estate agent",[[0,8],[2,20],[6,48],[16,92],[26,124]],[[0,22],[2,38],[6,58],[20,48]],.5,2,"Almost nothing at first. Big years and empty ones."),
- insure:C("insure","Insurance agent",[[0,30],[4,45],[10,72],[22,134]],[[0,26],[2,45],[6,56],[18,42]],.32,2,"Slow start. Old clients keep paying you later."),
- account:C("account","Accountant",[[0,58],[10,92],[22,144]],[[0,48],[15,46]],.05,0,"Steady. Spring is brutal."),
- analyst:C("analyst","Financial analyst",[[0,64],[8,108],[20,174]],[[0,60],[12,52]],.12,1,"Well paid, and they know where you are at 9 PM."),
- software:C("software","Software engineer",[[0,100],[5,145],[11,182],[30,196]],[[0,50]],.05,0,"A fast start. After ten years it levels off."),
- engineer:C("engineer","Mechanical engineer",[[0,74],[10,108],[24,162]],[[0,44]],.05,1,"Steady climb, normal weeks."),
- design:C("design","Graphic designer",[[0,38],[8,60],[20,100]],[[0,42]],.1,0,"You make things all day. The pay takes time."),
- film:C("film","Film editor",[[0,39],[8,70],[20,150]],[[0,50],[10,54]],.3,0,"Project to project. A few make it big."),
- teacher:C("teacher","Teacher",[[0,48],[12,68],[25,102]],[[0,46],[5,42]],.02,2,"Modest pay, summers off."),
- nurse:C("nurse","Nurse",[[0,70],[8,98],[20,136]],[[0,40],[10,38]],.05,2,"Good pay from the first day. Night shifts too."),
- physio:C("physio","Physical therapist",[[0,77],[10,104],[20,134]],[[0,42]],.05,2,"Good pay early, normal weeks."),
- doctor:C("doctor","Doctor",[[0,-50],[3.9,-50],[4,66],[7.9,66],[8,230],[16,290],[28,420]],[[0,62],[4,74],[8,55],[20,50]],.04,2,"Four years of med school, four of training. Then the big pay."),
- lawyer:C("lawyer","Lawyer",[[0,-45],[2.9,-45],[3,84],[10,165],[24,340]],[[0,52],[3,62],[14,56]],.12,2,"Three more years of school, then long weeks and a high ceiling.")};
-const JOBS={none:["barista","shop","hair","trainer","truck","electric","chef","police","estate","insure"],Business:["account","analyst","insure","estate","lawyer"],Science:["software","engineer","analyst","software"],Arts:["design","film","teacher","lawyer"],"Health & Teaching":["nurse","teacher","physio","doctor"]};
+ barista:C("barista","Barista",.03,2,1,1,1.2,"Easy to start. Running the store is where the pay is.",[["Barista",0,24,32,34,0],["Shift lead",3,34,40,40,1],["Store manager",8,54,66,48,4],["District manager",15,84,102,52,11],["Regional director",22,125,150,57,16]]),
+ shop:C("shop","Shop assistant",.04,2,1,1.2,1.1,"Easy to start. The ladder is longer than it looks.",[["Shop assistant",0,27,33,37,0],["Shift lead",3,36,43,40,1],["Store manager",8,58,72,49,4],["District manager",15,92,115,53,11],["Head of retail",23,165,205,59,16]]),
+ hair:C("hair","Hairdresser",.15,2,1.1,.5,.9,"Your regulars are your raise.",[["Hairdresser",0,27,38,38,0],["Senior stylist",5,46,56,42,1],["Color specialist",11,64,74,43,4],["Salon director",18,84,98,48,11],["Salon owner",24,120,145,55,16]]),
+ trainer:C("trainer","Fitness trainer",.2,2,1.2,.7,1.1,"You get paid by the client.",[["Fitness trainer",0,27,42,32,0],["Senior trainer",5,48,58,40,1],["Head trainer",11,66,76,45,4],["Fitness director",18,90,106,49,11],["Gym owner",24,130,160,57,16]]),
+ truck:C("truck","Truck driver",.05,0,1,.8,2,"Good pay early, long weeks, far from home.",[["Truck driver",0,42,54,58,0],["Lead driver",6,60,72,56,1],["Dispatcher",13,74,86,50,4],["Fleet manager",19,98,118,52,11],["Head of logistics",25,165,200,58,16]]),
+ electric:C("electric","Electrician",.06,1,1.1,.7,1.4,"You're paid while you learn, and it keeps climbing.",[["Apprentice electrician",0,38,48,42,0,"auto"],["Electrician",4,56,72,43,0],["Foreman",11,84,98,47,1],["Construction manager",18,116,138,51,9],["Contractor",24,180,220,58,16]]),
+ chef:C("chef","Chef",.08,1,1,1.1,1.5,"Nights, weekends and holidays.",[["Line cook",0,34,42,50,0],["Sous chef",5,50,60,55,1],["Head chef",11,74,86,60,4],["Executive chef",18,100,120,60,11],["Chef and owner",24,150,185,65,16]]),
+ police:C("police","Police officer",.05,2,1.4,.3,1.8,"Steady, with raises you can count on.",[["Police officer",0,50,68,44,0],["Detective",7,82,96,47,1],["Sergeant",13,104,118,48,4],["Captain",20,134,150,51,11],["Chief of police",26,175,205,57,16]]),
+ estate:C("estate","Real estate agent",.4,2,1,.6,.7,"Almost nothing at first. Big years and empty ones.",[["Real estate agent",0,8,50,46,0],["Senior agent",7,62,84,52,1],["Team lead",14,100,122,52,4],["Broker",20,140,165,53,11],["Agency owner",26,220,270,60,16]]),
+ insure:C("insure","Insurance agent",.28,2,1,.7,.7,"Slow start. Old clients keep paying you later.",[["Insurance agent",0,30,58,48,0],["Senior agent",7,68,86,50,1],["Sales manager",13,112,135,51,4],["Agency director",20,155,185,53,11],["Agency owner",26,240,290,60,16]]),
+ account:C("account","Accountant",.05,0,1,.8,.5,"Steady. Spring is brutal.",[["Accountant",0,58,74,46,0],["Senior accountant",5,84,98,48,1],["Accounting manager",11,116,132,50,4],["Controller",18,155,185,53,11],["Partner",24,270,340,61,16]]),
+ analyst:C("analyst","Financial analyst",.1,1,1,1.2,.5,"Long days early. The finance floor goes a long way up.",[["Financial analyst",0,64,82,52,0],["Senior analyst",4,95,112,52,1],["Finance manager",9,138,160,53,4],["Director of finance",15,185,212,55,11],["VP of treasury",21,235,270,57,15],["CFO",27,370,460,63,16]]),
+ software:C("software","Software engineer",.05,0,1,1.5,.5,"A fast start. Later it's more meetings, more pay and more nights.",[["Software engineer",0,90,130,43,0],["Senior engineer",8,152,170,47,1],["Tech lead",15,190,208,52,4],["Director of engineering",21,240,275,56,11],["CTO",27,360,440,63,16]]),
+ engineer:C("engineer","Mechanical engineer",.05,1,1,.9,.8,"Steady climb, normal weeks, until you run the team.",[["Mechanical engineer",0,72,92,43,0],["Senior engineer",7,106,122,45,1],["Engineering manager",14,152,172,50,4],["Director of engineering",20,200,228,54,11],["VP of engineering",26,280,330,60,16]]),
+ design:C("design","Graphic designer",.1,0,1,1.3,.5,"You make things all day. The pay takes time.",[["Graphic designer",0,38,54,42,0],["Senior designer",6,64,78,44,1],["Art director",12,104,122,49,4],["Creative director",19,155,180,54,11],["Agency founder",25,240,300,61,16]]),
+ film:C("film","Film editor",.25,0,1,1.3,.6,"Project to project. A few make it big.",[["Assistant editor",0,39,52,50,0],["Film editor",5,66,80,51,1],["Lead editor",12,98,120,54,4],["Post-production director",19,145,170,56,11],["Film director",25,260,340,63,16]]),
+ teacher:C("teacher","Teacher",.02,2,1.7,.4,.7,"Modest pay, summers off, and someone remembers you for life.",[["Teacher",0,48,60,46,0],["Senior teacher",8,66,76,45,1],["Head of department",14,86,96,49,4],["Principal",20,118,134,56,11],["Superintendent",26,175,210,61,16]]),
+ nurse:C("nurse","Nurse",.05,2,1.7,.3,1.5,"Good pay from the first day. Night shifts too.",[["Nurse",0,70,86,41,0],["Charge nurse",6,94,106,44,1],["Nurse manager",12,122,138,49,4],["Director of nursing",19,162,185,54,11],["Chief nursing officer",25,225,265,60,16]]),
+ physio:C("physio","Physical therapist",.05,2,1.5,.4,1,"Good pay early, normal weeks.",[["Physical therapist",0,77,94,42,0],["Senior therapist",7,102,114,43,1],["Clinic manager",13,124,138,48,4],["Clinic director",20,155,175,51,11],["Clinic owner",26,215,260,58,16]]),
+ doctor:C("doctor","Doctor",.04,2,1.8,.3,.8,"Four years of med school, four of training. Then the big pay, and still long weeks.",[["Medical student",0,-50,-50,62,0,"auto"],["Resident doctor",4,64,72,72,0,"auto"],["Doctor",8,235,270,54,0],["Senior doctor",16,295,325,55,1],["Head of department",23,375,420,60,4],["Chief medical officer",29,460,520,64,16]]),
+ lawyer:C("lawyer","Lawyer",.1,2,1.1,1,.5,"Three more years of school, then long weeks and a high ceiling.",[["Law student",0,-45,-45,52,0,"auto"],["Associate",3,92,140,60,0],["Senior associate",9,168,195,61,1],["Counsel",15,215,245,56,4],["Partner",20,320,390,61,11],["Managing partner",27,460,540,65,16]])};
+const JOBS={none:["barista","shop","hair","trainer","truck","electric","chef","police","estate","insure"],Business:["account","analyst","insure","estate","lawyer"],Science:["software","engineer","analyst","account"],Arts:["design","film","teacher","lawyer"],"Health & Teaching":["nurse","teacher","physio","doctor"]};
 const at=function(l,y){ if(y<=l[0][0]) return l[0][1]; for(let i=1;i<l.length;i++) if(y<=l[i][0]){ const a=l[i-1],b=l[i]; return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]); } return l[l.length-1][1]; };
 const PPL=["Mostly at a desk","Works with a team","Meets people all day"];
 /* who you might meet: names everyone knows from cartoons and games, and no real player has. Just the names. Nobody who is a kid in their own story, except Nemo, whom Johnny asked for */
 const NAMES=["Nemo","Dory","Simba","Nala","Shrek","Mulan","Baymax","Totoro","Snoopy","Garfield","Tigger","Goofy","Popeye","Scooby","SpongeBob","Squidward","Goku","Sonic","Pac-Man","Megamind","Gru","Pumbaa","WALL-E","Aladdin","Rapunzel","Daffy","Tweety","Johnny Bravo","Doraemon","Zorro"];
-const job=function(p){ return p.job; }, home=function(p){ return p.love===3; }, kid=function(p){ return p.kids>0; }, solo=function(p){ return p.love<2; }, swings=function(p){ return p.job&&p.job.v>=.3; }, is=function(){ const l=[].slice.call(arguments); return function(p){ return p.job&&l.indexOf(p.job.id)>=0; }; };
+const job=function(p){ return p.job; }, risky=function(p){ return p.job&&p.job.hurt>=1.2; }, up=function(n){ return function(p){ return p.job&&p.rung>=n; }; }, topped=function(p){ return p.job&&p.rung>=p.job.r.length-2; }, home=function(p){ return p.love===3; }, kid=function(p){ return p.kids>0; }, solo=function(p){ return p.love<2; }, swings=function(p){ return p.job&&p.job.v>=.3; }, is=function(){ const l=[].slice.call(arguments); return function(p){ return p.job&&l.indexOf(p.job.id)>=0; }; };
 const owns=function(p){ return !!p.home; }, rents0=function(p){ return !p.home; };
 const EV=[null,
 [ // 0 to 18
@@ -73,7 +77,7 @@ const EV=[null,
 ["Health","The bike","Your first real bike. No more training wheels.",[["Down the big hill",{A:1},{odds:.6,win:["Fastest kid on the street.",{H:2}],lose:["A scar with a good story.",{H:-1,L:1}]}],["Around the block with your friends",{H:1,L:1}]]],
 ["Giving","Grandma's garden","Your grandmother could use some help this year.",[["Go every weekend, miss some parties",{G:2,L:-1},{set:"garden"}],["Go when you can",{L:1}]]],
 ["Adventure","The exchange program","Three weeks with a family in another country.",[["Go",{A:2},{set:"exchange"}],["Host a student instead",{L:1,G:1}]]],
-["card","Lemonade stand","You made $4 and drank most of the stock.",[["Do it again, with a better sign",{P:1}],["Give it away on a hot day",{G:1}]]],
+["card","Lemonade stand","You made $4 and drank most of the stock.",[["Do it again, with a better sign",{C:1}],["Give it away on a hot day",{G:1}]]],
 ["Love","Moving day","Your family moves to a new town.",[["Write to your old friends",{L:2}],["Knock on every new door",{A:1,G:1}]]],
 ["Passion","A teacher who notices","A teacher says you're really good at this.",[["Join the after-school club",{P:2,H:-1}],["Say thanks, keep it a hobby",{P:1}]]],
 ["card","First paycheck","Your first real pay, in your hand.",[["Save it for something you've always wanted",{m:0.4,P:1}],["Treat your parents to dinner",{L:2}]]],
@@ -83,6 +87,7 @@ const EV=[null,
 ["card","First crush","They're at the next locker.",[["Write a note",{},{odds:.5,win:["They write back.",{L:2}],lose:["They laugh, kindly.",{}]}],["Keep it a secret",{P:1}]]],
 ["card","The library card","You can take ten books home.",[["Travel books",{A:1}],["How-to books",{P:1}]]],
 ["coin","Birthday money","Fifty dollars in a card from your aunt.",[["Save it for the school trip",{A:2}],["Presents for your cousins",{G:1,L:1}],["Art supplies",{P:2}]]],
+["card","The school project","Five people, one poster, and it's due tomorrow.",[["Take charge",{C:2,L:-1}],["Make sure everyone gets a part",{C:1,L:1}]]],
 ["coin","The paper round","Every morning, before school, rain too.",[["Take it for a year",{m:.9,H:1}],["Stay up reading, and sleep in",{H:1,P:1}]]],
 ["coin","The neighbor's dog","They'll pay you to walk him. He's bigger than you.",[["Walk him every day",{m:.3,H:1}],["Do it for nothing",{G:1,H:1}]]],
 ["coin","The dinner table","Your parents talk about money, quietly, and stop when you come in.",[["Ask them about it",{L:1,P:1}],["Offer to help",{G:1,L:1}]]]
@@ -91,9 +96,11 @@ const EV=[null,
 ["Love","Roommates","Four people, one bathroom.",[["Family dinner every Tuesday",{L:2,m:-0.5}],["Headphones and a door sign",{P:1}]]],
 ["Work","Layoffs","Your company is letting people go.",[["Take the package and find something new",{m:12,newjob:1}],["Take a pay cut and stay",{raise:-1,L:1}]],{if:job}],
 ["Work","The better offer","More money, and they'd like you to answer at midnight.",[["Take it",{m:6,L:-1,H:-1}],["Pass",{L:1}]],{if:job}],
-["Work","The hard client","They've made two people cry this month.",[["Take them on",{},{odds:.55,win:["You win them over. Your boss notices.",{raise:1}],lose:["A long month.",{H:-1}]}],["Let someone else",{H:1}]],{if:function(p){ return p.job&&p.job.ppl===2; }}],
+["Work","The hard client","They've made two people cry this month.",[["Take them on",{},{odds:.55,win:["You win them over. Your boss notices.",{raise:1,C:2}],lose:["A long month.",{H:-1}]}],["Let someone else",{H:1}]],{if:function(p){ return p.job&&p.job.ppl===2; }}],
+["Work","Your first big mistake","It has your name on it, and it's Friday.",[["Stay until it's right",{C:2,H:-1}],["Say so on Monday, and learn",{C:1}]],{if:job}],
+["Work","A course nobody pays for","Every Thursday night, for a year.",[["Sign up",{C:3,m:-2,hl:1}],["Read the book instead",{C:1}]],{if:job}],
 ["Work","The basement office","You haven't talked to anyone since Monday.",[["Join the lunch group",{L:1}],["Enjoy the quiet, learn something",{P:1}]],{if:function(p){ return p.job&&p.job.ppl===0; }}],
-["Work","Your project gets picked","They want you to present it on Friday.",[["Present it yourself",{},{odds:.6,win:["You get the raise.",{raise:1}],lose:["Your slides froze. You survived.",{P:1}]}],["Share the stage with your team",{L:1,G:1}]],{if:job}],
+["Work","Your project gets picked","They want you to present it on Friday.",[["Present it yourself",{},{odds:.6,win:["You get the raise.",{raise:1,C:2}],lose:["Your slides froze. You survived.",{C:1}]}],["Share the stage with your team",{L:1,G:1}]],{if:job}],
 ["Adventure","One-way ticket","A month somewhere you can't speak the language.",[["Go",{m:-4,A:3}],["Not this year",{H:1}]]],
 ["Adventure","The exchange family","The family you stayed with at 15 invites you back.",[["Go",{m:-2,A:2,L:1}],["Invite them here",{L:2,m:-1.5}]],{need:"exchange"}],
 ["Giving","Moving day, again","A friend asks for help every Saturday this month.",[["Help",{G:1,L:1,H:-1},{set:"helped"}],["Send pizza",{m:-0.1,L:1}]]],
@@ -113,13 +120,13 @@ const EV=[null,
 ["Love","The long table","You host dinner. Everybody stays too late.",[["Make it monthly",{L:2,m:-1},{ask:{Love:4}}],["Once is enough",{L:1}]]],
 ["card","Long days on your feet","You talk to a hundred people a day and know everyone's name.",[["Ask them what they do",{L:1,any:1}],["Save your voice",{H:2}]],{if:function(p){ return p.job&&p.job.ppl===2; }}],
 ["Giving","A little brother or sister","A youth program needs people for two hours a week.",[["Sign up",{G:2,hl:1},{set:"youth"}],["Donate",{G:1,m:-0.5}]]],
-["coin","The raise talk","You've practiced it in the shower.",[["Ask for it",{},{odds:.6,win:["They say yes.",{raise:1}],lose:["Not this year. Ask again.",{P:1}]}],["Wait until they notice",{L:1}]],{if:job}],
+["coin","The raise talk","You've practiced it in the shower.",[["Ask for it",{},{odds:.6,win:["They say yes.",{raise:1,C:1}],lose:["Not this year. Ask again.",{P:1}]}],["Wait until they notice",{L:1}]],{if:job}],
 ["coin","A weekend job","Saturdays, cash, for a year.",[["Take it",{m:8,hl:1,H:-1}],["Keep your weekends",{L:1,H:1}]]],
 ["coin","The hot tip","A friend made a lot of money in a month. You could put in $5,000.",[["Put it in",{},{odds:.35,win:["It goes up five times. You get out in time.",{m:20}],lose:["It's gone, and so is the friend's advice.",{m:-5}]}],["Put it in an index fund instead",{m:3}]]],
 ["coin","Tax refund","A letter from the government, and it's good news.",[["Save it",{m:2}],["Fly somewhere",{A:1}],["Pay for everyone's dinner",{L:1}]]],
-["Work","The big deal","The best client you've ever had wants an answer this month. It'll take every night.",[["Go all in",{hl:1},{odds:.5,win:["They sign!",{m:18}],lose:["They go with someone else.",{H:-1}]}],["Keep it a normal month",{L:1}]],{if:swings}],
-["Work","The dry spell","Four months without a sale.",[["Keep calling",{},{odds:.55,win:["Three deals in one week.",{m:12,raise:1}],lose:["Five months.",{m:-4,H:-1}]}],["Find something steadier",{newjob:1}]],{if:swings}],
-["Work","2 AM","Something broke, and you're the one who gets the call.",[["Fix it",{raise:1,H:-1}],["Teach the others so it isn't always you",{G:1,L:1}]],{if:is("software","analyst","nurse","doctor","electric")}],
+["Work","The big deal","The best client you've ever had wants an answer this month. It'll take every night.",[["Go all in",{hl:1},{odds:.5,win:["They sign!",{m:18,C:2}],lose:["They go with someone else.",{H:-1}]}],["Keep it a normal month",{L:1}]],{if:swings}],
+["Work","The dry spell","Four months without a sale.",[["Keep calling",{},{odds:.55,win:["Three deals in one week.",{m:12,raise:1,C:2}],lose:["Five months.",{m:-4,H:-1}]}],["Find something steadier",{newjob:1}]],{if:swings}],
+["Work","2 AM","Something broke, and you're the one who gets the call.",[["Fix it",{raise:1,C:1,H:-1}],["Teach the others so it isn't always you",{G:1,L:1}]],{if:is("software","analyst","nurse","doctor","electric")}],
 ["Work","Saturday night, again","Your friends are at a party. You're at work.",[["It's a good crew here",{L:1,m:1}],["Swap shifts and go",{L:2,m:-.3}]],{if:is("chef","barista","nurse","hair","police","truck")}]
 ],
 [ // 36 to 54
@@ -129,10 +136,10 @@ const EV=[null,
 ["Love","Your people","You've got a key to three friends' homes.",[["Start a yearly trip",{L:2,A:1,m:-1.5},{ask:{t:26,Love:6}}],["Be the one they call",{L:1,G:1}]],{if:solo}],
 ["Love","The anniversary","Your parents' big party is far away, in your busiest week.",[["Go",{m:-3,L:2},{ask:{t:24}}],["Send flowers, finish the project",{m:3,P:1}]]],
 ["Love","A hospital visit","A parent needs a small operation. It goes well.",[["Stay the whole month",{L:2,m:-6},{ask:{t:32,ess:1}}],["Visit on weekends",{L:1}]]],
-["Work","The promotion","A bigger title in another city.",[["Take it",{raise:2,m:10,L:-1,H:-1}],["Stay",{L:1}]],{if:job}],
+["Work","The other office","They need someone to open it, in another city.",[["Go and build it",{C:3,m:10,L:-1,H:-1}],["Stay",{L:1}]],{if:job}],
 ["Work","Sunday emails","They come at 9 PM.",[["Answer them",{m:5,H:-1}],["Stop answering",{},{odds:.65,win:["Nothing happens. Nothing at all.",{H:1,L:1}],lose:["You miss the bonus.",{m:-5,H:1}]}]],{if:job}],
-["Work","Under new owners","Your company is sold. New owners, new plans.",[["Look for something new",{newjob:1,m:8}],["Wait and see",{},{odds:.5,win:["They like you.",{raise:1}],lose:["Your team is cut in half.",{raise:-1}]}]],{if:job}],
-["Work","The young one on your team","They remind you of you.",[["Teach them",{G:2},{set:"taught"}],["Give them the hard work",{m:5}]],{if:job}],
+["Work","Under new owners","Your company is sold. New owners, new plans.",[["Look for something new",{newjob:1,m:8}],["Wait and see",{},{odds:.5,win:["They like you.",{raise:1,C:1}],lose:["Your team is cut in half.",{raise:-1}]}]],{if:job}],
+["Work","The young one on your team","They remind you of you.",[["Teach them",{G:1,C:1},{set:"taught"}],["Give them the hard work",{m:5}]],{if:job}],
 ["Health","Annual checkup","The doctor looks at the chart, then at you.",[["Start running",{H:2,L:-1}],["Fix your sleep",{H:1}],["Come back next year",{P:1}]]],
 ["Health","The back","You bent down to tie a shoe.",[["Physical therapy",{H:3,m:-3},{ask:{t:8}}],["Rest a week with a pile of books",{H:1,P:1,m:-0.5}],["Ignore it, the trip is on Friday",{A:2,H:-1}]]],
 ["bill","Car trouble","Of course it's the week before the trip.",{m:-2.5}],
@@ -148,18 +155,21 @@ const EV=[null,
 ["card","An idea that won't leave","You've thought about it for ten years. Alone it costs about twice as much, with no one ahead of you.",[["See what it would take",{start:"self"}],["Not with these bills",{L:1}]],{if:function(p){ return !p.biz&&p.m>=15; }}],
 ["card","Three years","You run into an old friend and realize you haven't called anyone in three years.",[["Call one person a day",{L:2,hl:1}],["Like all their photos",{L:1}]]],
 ["card","Finally, a hobby","Someone hands you a paddle, a brush or an oven mitt.",[["Get good at it",{P:1,H:1}],["Get everyone to do it with you",{P:1,H:1,L:1,m:-1.5}]]],
-["coin","The yearly review","They like you. They'd like you even more on two more projects.",[["Say yes to both",{raise:2,hl:1,H:-1}],["Say yes to one",{raise:1}],["Say you're full",{L:1,H:1}]],{if:job}],
+["coin","The yearly review","They like you. They'd like you even more on two more projects.",[["Say yes to both",{raise:1,C:3,hl:1,H:-1}],["Say yes to one",{raise:1,C:1}],["Say you're full",{L:1,H:1}]],{if:job}],
 ["coin","The savings plan","You finally sit down and look at the numbers.",[["Put it where you can't touch it",{m:12}],["Spend some of it on the people you love",{m:-5,L:2}]]],
 ["coin","Someone offers to buy your car","It's old, it's ugly, and they really want it.",[["Sell it",{m:6}],["Give it to your cousin",{G:1,L:1}]]],
 ["coin","Work less?","You could go down to four days a week, for less money.",[["Do it",{raise:-2,less:8,H:1}],["Keep the pay",{m:4}]],{if:job}],
-["Work","The big deal","A client worth a whole year of work. It'll take every weekend this summer.",[["Go all in",{hl:1,L:-1},{odds:.55,win:["They sign!",{m:45}],lose:["They go with someone else.",{H:-1}]}],["Let it go",{L:1}]],{if:swings}],
+["Work","The big deal","A client worth a whole year of work. It'll take every weekend this summer.",[["Go all in",{hl:1,L:-1},{odds:.55,win:["They sign!",{m:45,C:2}],lose:["They go with someone else.",{H:-1}]}],["Let it go",{L:1}]],{if:swings}],
 ["Work","Old clients","People you helped ten years ago send you their kids.",[["Take care of them",{m:15,G:1}],["Pass them to someone new",{G:2}]],{if:function(p){ return swings(p)&&p.exp>8; }}],
-["Work","The kid in the back row","One of them writes to you, years later.",[["Write back",{L:1,G:1}],["Read it to the new teachers",{G:2}]],{if:is("teacher","trainer","police","nurse")}],
-["Work","The same salary","Third year in a row. You've reached the top of the ladder.",[["Change companies",{newjob:1}],["Enjoy being good at it",{P:1,H:1}],["Learn to lead",{raise:2,hl:1,H:-1}]],{if:is("software","barista","shop","truck")}]
+["Work","The kid in the back row","One of them writes to you, years later.",[["Write back",{L:1,C:1}],["Read it to the new people",{G:1,C:1}]],{if:is("teacher","trainer","police","nurse")}],
+["Work","The same desk","Third year in a row. The next step isn't open to everyone.",[["Change companies",{newjob:1}],["Enjoy being good at it",{P:1,H:1}],["Become the one they can't replace",{C:3,hl:1,H:-1}]],{if:topped}],
+["Work","The letter from a stranger","Something you did at work helped them more than you'll ever know.",[["Pin it above your desk",{C:2}],["Read it out to the whole team",{L:1,C:1}]],{if:job}],
+["Work","The easy way","It would save a month, and nobody would notice. The people who use it would, later.",[["Do it right, and be late",{C:2,raise:-1}],["Ship it",{raise:1,G:-1}]],{if:job}]
 ],
 [ // 54 to 72
-["Work","Early retirement","They offer you a deal to leave.",[["Take the money",{m:60,quit:1}],["One more big project",{raise:1,H:-1}]],{if:job}],
-["Work","The new system","Everything you know how to do has a new button.",[["Learn it",{raise:1}],["Teach what the button can't do",{G:1,P:1}]],{if:job}],
+["Work","Early retirement","They offer you a deal to leave.",[["Take the money",{m:60,quit:1}],["One more big project",{C:3,H:-1}]],{if:job}],
+["Work","The new system","Everything you know how to do has a new button.",[["Learn it",{raise:1,C:1}],["Teach what the button can't do",{G:1,C:1}]],{if:job}],
+["Work","The name on the door","It's yours for a few more years. Someone younger is ready now.",[["Teach them everything",{C:1,G:1}],["Finish what you started",{C:2,L:-1}]],{if:up(2)}],
 ["Work","The speech","They ask you to say a few words to the new people.",[["Tell the truth",{G:2}],["Keep it short and make them laugh",{L:2}]],{if:job}],
 ["Love","The big house","Too many rooms now.",[["Sell it and move closer to the people you love",{sellh:1,L:2}],["Keep it for the holidays",{L:1}]],{if:owns}],
 ["Love","They visit","The kids come home with laundry and news.",[["Drop everything",{L:2}],["Teach them the recipe",{L:1,G:1}]],{if:kid}],
@@ -315,8 +325,9 @@ const HAP=[null,
 ["Adventure","The night outside","A tent in the yard, a flashlight, and something that was probably a cat.",{A:2}]
 ],
 [
-["Work","Laid off","It's a video call and it lasts six minutes. The next job takes four months to find.",{pw:-4,H:-1},{if:job}],
-["Work","Your boss quits","Someone has to run the team on Monday. They all look at you.",{raise:1},{if:job}],
+["Work","Laid off","It's a video call and it lasts six minutes. The next job takes four months to find.",{pw:-4,H:-1},{if:job,by:"cut"}],
+["Work","Your boss quits","Someone has to run the team on Monday. They all look at you.",{raise:1,C:1},{if:job}],
+["Health","Hurt at work","It takes one second, and then six weeks at home.",{H:-1,pw:-1},{if:risky,by:"hurt"}],
 ["Work","Nobody's hiring","The whole country has a bad year. No raises.",{raise:-1},{if:job}],
 ["coin","A bonus","The company had a good year, and for once they share it.",{pw:1.5},{if:job}],
 ["Health","Appendix","It's out by midnight.",{m:-3,H:-1}],
@@ -335,8 +346,10 @@ const HAP=[null,
 ["Passion","Someone remembers","A stranger stops you. They still think about the thing you made.",{P:2}]
 ],
 [
-["Work","Laid off, with bills","Eleven years, one meeting. It takes half a year to find the next one.",{pw:-6,H:-1},{if:job}],
+["Work","Laid off, with bills","Eleven years, one meeting. It takes half a year to find the next one.",{pw:-6,H:-1},{if:job,by:"cut"}],
 ["Work","A very good year","The bonus is bigger than your first salary felt.",{pw:3},{if:job}],
+["Health","Hurt at work, again","You were being careful this time.",{H:-1,pw:-1},{if:risky,by:"hurt"}],
+["Work","Your name comes up","Two companies call in the same week. Yours finds out, and says thank you properly.",{raise:1,C:1},{if:up(1)}],
 ["Work","Reorganized","New chart, new boss, same work, less pay.",{raise:-1},{if:job}],
 ["bill","The storm","A tree lands on the roof. Everyone's fine. The roof isn't.",{m:-7},{if:own}],
 ["coin","The new train station","It opens at the end of your street. Everyone's home is worth more, yours too.",{hv:12},{if:own}],
@@ -355,7 +368,7 @@ const HAP=[null,
 ],
 [
 ["Love","They hand you someone very small","You're a grandparent.",{L:2},{if:grown(24)}],
-["Work","Pushed out","They call it a new direction. You're 50-something, and it takes a while.",{pw:-7,H:-1},{if:job}],
+["Work","Pushed out","They call it a new direction. You're 50-something, and it takes a while.",{pw:-7,H:-1},{if:job,by:"cut"}],
 ["coin","The market falls","You read the number once and close the laptop.",{mp:-14},{if:function(p){ return p.m>40; }}],
 ["coin","The market has a great year","You did nothing. It worked.",{mp:11},{if:function(p){ return p.m>40; }}],
 ["Health","The scare","A tight chest on a Tuesday. You're home by Friday, with a list.",{H:-2,m:-5}],
@@ -369,7 +382,8 @@ const HAP=[null,
 ["Health","The scan is clear","The doctor smiles before saying anything.",{H:1,L:1}],
 ["Adventure","The radio quiz","You knew the answer. You win a week in the sun.",{A:2}],
 ["Passion","The old recording","Someone finds a tape of you at nineteen. You were good.",{P:2}],
-["Work","The skill nobody else has","The system crashes, and only you remember how it works.",{raise:1,P:1},{if:job}]
+["Work","It still works","Something you made at work twenty years ago is still helping people. Someone tells you at a bus stop.",{C:2},{if:function(p){ return p.exp>15; }}],
+["Work","The skill nobody else has","The system crashes, and only you remember how it works.",{raise:1,C:1},{if:job}]
 ],
 [
 ["Health","The fall","One step you've taken ten thousand times.",{H:-1,m:-3}],

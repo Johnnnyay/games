@@ -6,6 +6,7 @@ const PAL={r:"#ff4f6e",w:"#ffffff",p:"#a368ff",y:"#ffd23f",o:"#f0a020",g:"#4cc35
 /* ten by ten. On the page they also get a dark outline (ic in game.js) */
 const ICON={Home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.tttttttt.|.tbbttnnt.|.tbbttnnt.|.tttttnnt.|.tttttnnt.".split("|"),
  Love:".rrr..rrr.|rwwrrrrrrr|rwrrrrrrrr|rrrrrrrrrr|rrrrrrrrrR|.rrrrrrrR.|..rrrrrR..|...rrrR...|....rR....|..........".split("|"),
+ Career:"rr.yyyy.bb|.rryyyybb.|..ryyyyb..|...yyyy...|..yyyyyy..|.yyYwwyyo.|.yyyywyyo.|.yyyywyyo.|..yywwwo..|...oooo...".split("|"),
  Us:".mm.mm....|mwmmmmm...|mmmmmrr.rr|.mmmrwrrrr|..mmrrrrrr|...mrrrrrr|....rrrrrR|.....rrrR.|......rR..|..........".split("|"),
  Passion:"....O.....|....OO....|...OOO..O.|..OOOO.OO.|.OOOOOOOO.|OOOOyOOOOO|OOOyyyOOOO|OOyyYyyOOO|.OyyYYyOO.|..OyyyOO..".split("|"),
  Adventure:"..yyccyy..|.cyyccyyc.|ccyyccyycc|ccyyccyycc|ccyyccyycc|.cyyccyyc.|..yyccyy..|...n..n...|...nnnn...|...NNNN...".split("|"),
@@ -23,7 +24,7 @@ const ICON={Home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.tttttt
  grad:"..........|....BB....|..BBBBBB..|BBBBwwBBBB|..BBBBBB.y|...bbbb..y|..bbbbbb.y|..bbbbbb.y|...bbbb..o|..........".split("|"),
  True:"..cccccc..|.cwwwwwwc.|cwwwwwwrwc|cwwwwrrwwc|cwwwbrrwwc|cwwbbrwwwc|cwwbbwwwwc|cwbwwwwwwc|.cwwwwwwc.|..cccccc..".split("|")};
 let SPACES=NL.LAY.full[1], GAP=5;
-const PADC={Love:"#ffc2cd",Us:"#ffd6e6",Passion:"#ffd3ad",Adventure:"#b4edef",Health:"#c4f0c0",Giving:"#dcc6ff",coin:"#fff0a8",bill:"#d5dbe8",card:"#bfe0ff",bell:"#ffd98a",cake:"#ffd0e4",star:"#fff3b8",Mentor:"#fff0a8",grad:"#cfe3ff",Work:"#ead2bd"};
+const PADC={Love:"#ffc2cd",Us:"#ffd6e6",Career:"#cfe0ff",Passion:"#ffd3ad",Adventure:"#b4edef",Health:"#c4f0c0",Giving:"#dcc6ff",coin:"#fff0a8",bill:"#d5dbe8",card:"#bfe0ff",bell:"#ffd98a",cake:"#ffd0e4",star:"#fff3b8",Mentor:"#fff0a8",grad:"#cfe3ff",Work:"#ead2bd"};
 const TH=[
  {top:"#4fb4f5",fog:"#c9ecff",sun:[.5,.85,.8],sunC:"#fff2cf",sunP:.62,amb:"#b9cfe8",amb2:"#bdb8b0",fogR:[45,95],grass:["#7ed957","#74cf4e","#8be364"],dirt:"#b07a4a",road:"#e9c98f",edge:"#d3a866"},
  {top:"#463a8f",fog:"#ff9f8a",sun:[-.6,.5,-.62],sunC:"#ffb27a",sunP:.62,amb:"#c4b6ee",amb2:"#d6b2cc",fogR:[42,92],grass:["#6fae7a","#66a372","#79b985"],dirt:"#77617e",road:"#5b5670",edge:"#f4e3b0",stars:.5,night:1},
