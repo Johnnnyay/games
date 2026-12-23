@@ -2,26 +2,27 @@
 "use strict";
 const NW = (function(){
 const L=NE.List, sh=NE.shade, STEP=5, END=94, PLAZA=112;
-const PAL={r:"#ff4f6e",w:"#ffffff",p:"#a368ff",y:"#ffd23f",o:"#f0a020",g:"#4cc35a",b:"#3aa7e8",n:"#8a5a3a",t:"#ffe0b0",k:"#3a3350",c:"#2fc4c9",m:"#ff9ec4",s:"#c9d3e0"};
-const ICON={ Home:["...rr...","..rrrr..",".rrrrrr.","rrrrrrrr",".tttttt.",".tbttnt.",".ttttnt.",".ttttnt."],
- Love:[".rr..rr.","rwrrrrrr","rrrrrrrr","rrrrrrrr",".rrrrrr.","..rrrr..","...rr...","........"],
- Passion:["..pppppp","..pppppp","..p....p","..p....p","..p....p",".pp...pp","ppp..ppp",".p....p."],
- Adventure:["......y.","...w....","..www...","..ccc.w.",".cccccwc",".ccccccc","cccccccc","bbbbbbbb"],
- Health:["....n...","...gg...",".gggggg.","ggwggggg","gggggggg","gggggggg",".gggggg.","..g..g.."],
- Giving:[".oo..oo.","..oooo..","yyyooyyy","yyyooyyy","oooooooo","yyyooyyy","yyyooyyy","yyyooyyy"],
- coin:["..yyyy..",".yyyyyy.","yywyyoyy","yywyyoyy","yywyyoyy","yywyyoyy",".yyyyyy.","..yyyy.."],
- bill:["wwwwww..","wkkkkw..","wwwwwwr.","wkkkwrrr","wwwwwwr.","wkkkkw..","wwwwww..","........"],
- card:["bbbbbbb.","bwwwwwb.","bwyyywb.","bwyyywb.","bwyyywb.","bwwwwwb.","bbbbbbb.","........"],
- bell:["...yy...","..yyyy..","..ywyy..","..ywyy..",".yyyyyy.","yyyyyyyy","...oo...","........"],
- cake:["..r..r..","..y..y..",".mmmmmm.",".wmwmwm.","tttttttt","trtrtrtr","tttttttt","ssssssss"],
- star:["...yy...","...yy...","yyyyyyyy",".yyyyyy.","..yyyy..",".yyyyyy.",".yy..yy.","........"],
- Work:["...nn...","..n..n..","nnnnnnnn","nnnnnnnn","kkkyykkk","nnnnnnnn","nnnnnnnn","........"],
- Build:["rwrwrwrw","rwrwrwrw",".wrwrwr.",".tttttt.",".tbbtnt.",".tbbtnt.",".ttttnt.","........"],
- Mentor:["..yyyy..",".yywwyy.",".ywyyyy.",".yyyyyy.","..yyyy..","..ssss..","..ssss..","...ss..."],
- grad:["...kk...",".kkkkkk.","kkkkkkkk",".kkkkkk.","..bbbb.y","..bbbb.y",".......y","........"],
- True:["...ww...","..wccw..",".wccccw.","wccccccw",".wccccw.","..wccw..","...ww...","........"]};
+const PAL={r:"#ff4f6e",w:"#ffffff",p:"#a368ff",y:"#ffd23f",o:"#f0a020",g:"#4cc35a",b:"#3aa7e8",n:"#8a5a3a",t:"#ffe0b0",k:"#3a3350",c:"#2fc4c9",m:"#ff9ec4",s:"#c9d3e0",R:"#c92b4c",O:"#ff7f2a",Y:"#fff3a6",G:"#2f9444",P:"#7d45d6",B:"#2467b8",N:"#5f3b25",e:"#8b93a5"};
+/* ten by ten. On the page they also get a dark outline (ic in game.js) */
+const ICON={Home:"....rr....|...rrrr...|..rrrrrr..|.rrrrrrrr.|rrrrrrrrrr|.tttttttt.|.tbbttnnt.|.tbbttnnt.|.tttttnnt.|.tttttnnt.".split("|"),
+ Love:".rrr..rrr.|rwwrrrrrrr|rwrrrrrrrr|rrrrrrrrrr|rrrrrrrrrR|.rrrrrrrR.|..rrrrrR..|...rrrR...|....rR....|..........".split("|"),
+ Passion:"....O.....|....OO....|...OOO..O.|..OOOO.OO.|.OOOOOOOO.|OOOOyOOOOO|OOOyyyOOOO|OOyyYyyOOO|.OyyYYyOO.|..OyyyOO..".split("|"),
+ Adventure:"..yyccyy..|.cyyccyyc.|ccyyccyycc|ccyyccyycc|ccyyccyycc|.cyyccyyc.|..yyccyy..|...n..n...|...nnnn...|...NNNN...".split("|"),
+ Health:".gggggggg.|gggggggggg|ggggwwgggg|ggggwwgggg|ggwwwwwwgg|ggwwwwwwgg|ggggwwgggg|ggggwwgggg|GGGGGGGGGG|.GGGGGGGG.".split("|"),
+ Giving:"..yy..yy..|.yooyyooy.|..yyyyyy..|ppppyypppp|ppppyypppp|PPPPooPPPP|.pppyyppp.|.pppyyppp.|.pppyyppp.|.PPPooPPP.".split("|"),
+ coin:"..yyyyyy..|.yYYYYYYo.|yYyyyyyyyo|yYyyooyyyo|yYyyooyyyo|yYyyooyyyo|yYyyooyyyo|yyyyyyyyyo|.yyyyyyoo.|..oooooo..".split("|"),
+ bill:".wwwwwwww.|.weeeewww.|.wwwwwwww.|.weeewwew.|.wwwwwwww.|.weeewwew.|.wwwwwwww.|.wrrrrrrw.|.wwwwwwww.|.ww.ww.ww.".split("|"),
+ card:".bbbbbbbb.|bbbwwwwbbb|bbwwbbwwbb|bbbbbbwwbb|bbbbbwwbbb|bbbbwwbbbb|bbbbbbbbbb|bbbbwwbbbb|BBBBwwBBBB|.BBBBBBBB.".split("|"),
+ bell:"rr.bbbb.rr|r.bwwwwb.r|.bwwkwwwb.|bwwwkwwwwb|bwwwkwwwwb|bwwwkkkwwb|bwwwwwwwwb|.bwwwwwwb.|..bbbbbb..|.bb....bb.".split("|"),
+ cake:"....r.....|....y.....|....w.....|.mmmmmmmm.|mmmmmmmmmm|mwmmwmmwmm|tttttttttt|trttrttrtt|tttttttttt|ssssssssss".split("|"),
+ star:"....yy....|....yy....|...yyyy...|yyyyyyyyyy|.yyyyyyyo.|..yyyyyo..|..yyyyyo..|.yyyooyyo.|.yyo..yyo.|.y......o.".split("|"),
+ Work:"...NNNN...|...N..N...|nnnnnnnnnn|nnnnnnnnnn|nnnnyynnnn|NNNNyyNNNN|nnnnnnnnnn|nnnnnnnnnn|nnnnnnnnnn|NNNNNNNNNN".split("|"),
+ Build:"rrwwrrwwrr|rrwwrrwwrr|rrwwrrwwrr|.tttttttt.|.tttttttt.|.tbbbtnnt.|.tbbbtnnt.|.tbbbtnnt.|.tttttnnt.|.tttttnnt.".split("|"),
+ Mentor:"..wwwwww..|.wwwwwwww.|.wttttttw.|.tkkttkkt.|.tkkttkkt.|.tttttttt.|.wwttttww.|..wwwwww..|.bbwwwwbb.|bbbbwwbbbb".split("|"),
+ grad:"..........|....BB....|..BBBBBB..|BBBBwwBBBB|..BBBBBB.y|...bbbb..y|..bbbbbb.y|..bbbbbb.y|...bbbb..o|..........".split("|"),
+ True:"..cccccc..|.cwwwwwwc.|cwwwwwwrwc|cwwwwrrwwc|cwwwbrrwwc|cwwbbrwwwc|cwwbbwwwwc|cwbwwwwwwc|.cwwwwwwc.|..cccccc..".split("|")};
 let SPACES=NL.LAY.full[1], GAP=5;
-const PADC={Love:"#ffc2cd",Passion:"#dcc6ff",Adventure:"#b4edef",Health:"#c4f0c0",Giving:"#ffe6a8",coin:"#fff0a8",bill:"#d5dbe8",card:"#bfe0ff",bell:"#ffd98a",cake:"#ffd0e4",star:"#fff3b8",Mentor:"#fff0a8",grad:"#cfe3ff",Work:"#ead2bd"};
+const PADC={Love:"#ffc2cd",Passion:"#ffd3ad",Adventure:"#b4edef",Health:"#c4f0c0",Giving:"#dcc6ff",coin:"#fff0a8",bill:"#d5dbe8",card:"#bfe0ff",bell:"#ffd98a",cake:"#ffd0e4",star:"#fff3b8",Mentor:"#fff0a8",grad:"#cfe3ff",Work:"#ead2bd"};
 const TH=[
  {top:"#4fb4f5",fog:"#c9ecff",sun:[.5,.85,.8],sunC:"#fff2cf",sunP:.62,amb:"#b9cfe8",amb2:"#bdb8b0",fogR:[45,95],grass:["#7ed957","#74cf4e","#8be364"],dirt:"#b07a4a",road:"#e9c98f",edge:"#d3a866"},
  {top:"#463a8f",fog:"#ff9f8a",sun:[-.6,.5,-.62],sunC:"#ffb27a",sunP:.62,amb:"#c4b6ee",amb2:"#d6b2cc",fogR:[42,92],grass:["#6fae7a","#66a372","#79b985"],dirt:"#77617e",road:"#5b5670",edge:"#f4e3b0",stars:.5,night:1},
@@ -39,8 +40,8 @@ const spaceU=function(k){ return k<=0?-3:4+k*GAP; };
 function side(u,d){ const p=road(u),h=heading(u); return [p[0]+Math.cos(h)*d,p[1],p[2]-Math.sin(h)*d]; }
 function rng(seed){ let s=seed>>>0; return function(){ s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
 
-function icon(l,name,px,depth,glow){ const m=ICON[name]; for(let r=0;r<8;r++)for(let c=0;c<8;){ const k=m[r][c]; if(k==="."){ c++; continue; } let e=c; while(e<8&&m[r][e]===k) e++; l.box((c+(e-c)/2-4)*px,(7-r)*px,0,(e-c)*px,px,depth,PAL[k],glow); c=e; } }
-function flat(l,name,px){ const m=ICON[name]; for(let r=0;r<8;r++)for(let c=0;c<8;){ const k=m[r][c]; if(k==="."){ c++; continue; } let e=c; while(e<8&&m[r][e]===k) e++; l.box((c+(e-c)/2-4)*px,0,(r-3.5)*px,(e-c)*px,.05,px,PAL[k],.25); c=e; } }
+function icon(l,name,px,depth,glow){ const m=ICON[name], N=m.length; px*=8/N; for(let r=0;r<N;r++)for(let c=0;c<N;){ const k=m[r][c]; if(k==="."){ c++; continue; } let e=c; while(e<N&&m[r][e]===k) e++; l.box((c+(e-c)/2-N/2)*px,(N-1-r)*px,0,(e-c)*px,px,depth,PAL[k],glow); c=e; } }
+function flat(l,name,px){ const m=ICON[name], N=m.length; px*=8/N; for(let r=0;r<N;r++)for(let c=0;c<N;){ const k=m[r][c]; if(k==="."){ c++; continue; } let e=c; while(e<N&&m[r][e]===k) e++; l.box((c+(e-c)/2-N/2)*px,0,(r-(N-1)/2)*px,(e-c)*px,.05,px,PAL[k],.25); c=e; } }
 
 /* scenery */
 function tree(l,R,kind){ const h=1.3+R()*1.1;
@@ -103,5 +104,5 @@ const DIG=["111101101101111","010110010010111","111001111100111","11100101100111
 const DF=[[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]],[[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]]]; /* normal, right, up */
 function die(l,x,y,z,q,s,faces){ l.raw(x,y,z,s,s,s,q,"#ffffff",.3);
   DF.forEach(function(f,k){ const g=DIG[faces[k]]; for(let i=0;i<15;i++){ if(g[i]!=="1") continue; const a=(i%3-1)*.2,b=(2-Math.floor(i/3))*.155; const c=[0,1,2].map(function(t){ return (f[0][t]*.5+f[1][t]*a+f[2][t]*b)*s; }),w=NE.qr(q,c),d=[0,1,2].map(function(t){ return (Math.abs(f[0][t])*.06+Math.abs(f[1][t])*.201+Math.abs(f[2][t])*.156)*s; }); l.raw(x+w[0],y+w[1],z+w[2],d[0],d[1],d[2],q,k?"#6b6390":"#ff3f63",.25); } }); }
-return {ICON:ICON,PAL:PAL,get SPACES(){ return SPACES; },setLayout:function(list){ SPACES=list; GAP=90/list.length; },TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
+return {ICON:ICON,PAL:PAL,PADC:PADC,get SPACES(){ return SPACES; },setLayout:function(list){ SPACES=list; GAP=90/list.length; },TH:TH,road:road,heading:heading,pitch:pitch,spaceU:spaceU,side:side,build:build,plot:plot,PLOT:PLOT,PLAZA:PLAZA,die:die,icon:icon,setPhase:function(ch){ ph=ch*1.7+.6; }};
 })();
