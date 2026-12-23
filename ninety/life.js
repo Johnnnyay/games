@@ -291,7 +291,11 @@ const HAP=[null,
 ["Passion","Glasses","The board had words on it all along.",{P:1,H:1}],
 ["Adventure","The bus breaks down","Four hours by the road with your whole class. Best day of the year.",{A:1,L:1}],
 ["Love","Your best friend moves away","You promise to write every week. You write twice.",{L:-1}],
-["coin","Found money","Twenty dollars on the sidewalk, and nobody around.",{m:.02,A:1}]
+["coin","Found money","Twenty dollars on the sidewalk, and nobody around.",{m:.02,A:1}],
+["Love","Cousins for the summer","Six of you, one room, no bedtime.",{L:1,A:1}],
+["Passion","The good seat","You sit next to the kid who draws. By June you both do.",{P:1,L:1}],
+["Giving","Picked first","Someone picks you first. Next time you pick the kid who never is.",{G:1,L:1}],
+["Adventure","The night outside","A tent in the yard, a flashlight, and something that was probably a cat.",{A:2}]
 ],
 [
 ["Work","Laid off","It's a video call and it lasts six minutes. The next job takes four months to find.",{pw:-4,H:-1},{if:job}],
@@ -308,7 +312,10 @@ const HAP=[null,
 ["Health","The long flu","Three weeks. You finish every show there is.",{H:-1}],
 ["Love","The call at 6 AM","Your dad is in the hospital. He'll be fine. You drive there all night anyway.",{L:1,H:-1}],
 ["Giving","The umbrella","A stranger hands you theirs and runs. You've done the same ever since.",{G:1}],
-["bill","Water from upstairs","It was their bathtub. It's your laptop.",{m:-1.8}]
+["bill","Water from upstairs","It was their bathtub. It's your laptop.",{m:-1.8}],
+["Health","The bike lane","They paint one from your door to your work. You sell the bus pass.",{H:1,m:.5}],
+["Love","The neighbor who cooks","She always makes too much, and she always knocks.",{L:1,H:1}],
+["Passion","Someone remembers","A stranger stops you. They still think about the thing you made.",{P:2}]
 ],
 [
 ["Work","Laid off, with bills","Eleven years, one meeting. It takes half a year to find the next one.",{pw:-6,H:-1},{if:job}],
