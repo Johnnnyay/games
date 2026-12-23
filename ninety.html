@@ -113,7 +113,7 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-23T06:02:18Z";
+const BUILD = "2026-12-23T17:48:08Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","lang","looks","life","rules","net","world","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
@@ -128,7 +128,7 @@ function freshen(){
   if(!/^https?:$/.test(location.protocol) || document.hidden || Date.now() - triedAt < 8000) return;
   triedAt = Date.now();
   fetch(location.pathname + "?latest=" + Date.now(), { cache: "no-store" }).then(function(r){ return r.ok ? r.text() : ""; }).then(function(html){
-    const m = /const BUILD = "([^"]+)";/.exec(html); if(!m || !SELF) return;
+    const m = /const BUILD = "2026-12-23T17:48:08Z"]+)";/.exec(html); if(!m || !SELF) return;
     checkedAt = Date.now(); stale = m[1] >= BUILD && html.indexOf(SELF) < 0; staleKey = m[1] + ":" + html.length; paintVer(); reloadWhenSafe();
   }).catch(function(){});
 }
