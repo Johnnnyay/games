@@ -438,6 +438,17 @@ const HAP=[null,
 /* Homes. v: price in thousands of today's dollars. A typical US home sold for $409,400 in November 2026 (National Association of Realtors).
    First-time buyers usually put 10% down (NAR 2025). A 30-year loan was 7.15% in December 2026 (Freddie Mac), which we count as 4.6% after inflation,
    because all money here is today's money. Rents, upkeep and the other prices are our own estimates, for the game. */
+/* Other players. TA is their name. What you do reaches the other person as a card, on their screen, before their next roll. The rules are in game.js (other people) */
+const SOC={
+letters:["\"I found a photo of us today. Your hair! I laughed for an hour.\"","\"You said something years ago and I still use it. I never told you.\"","\"Nothing special. The coffee was good, and I thought of you.\"","\"I'm having a strange year. You're the one I wanted to tell.\"","\"I heard what you did. I'm telling everyone I know you.\"","\"Do you still do that thing you loved? Please say yes.\""],
+trips:["TA has two tickets for the night train, and your name is on one.","TA knows a lake with no signal, and has already packed for two.","TA is standing outside with the engine running. \"Get in. I'll explain later.\""],
+/* [what you do, what they see, the words, what it costs them] */
+pranks:[["Sign someone up for karaoke","Your name is on the list","Karaoke, song four. Somebody signed you up, and TA is filming.",{P:-1}],["Set someone's alarm to 4 AM","4:00 AM","Your alarm plays a trumpet. There's a note from TA: \"Good morning!\"",{H:-1}],["Send forty pizzas to someone's door","Forty pizzas","To be paid at the door. TA says hi.",{m:-.6}],["Bring back someone's school nickname","The nickname is back","It took you ten years to make people forget it. It took TA one dinner.",{F:-1}]],
+loan:[0,.1,3,15,25,20,10], trip:[0,0,1,3,4,3,2]};
+/* The big ones, from 54 on: more points than anything before, and they ask for whole weeks, or a lot of money, or both.
+   Someone who still works rarely has the hours; someone who only ever worked rarely has the money. [title, effects, cost in thousands, free hours a week] */
+const BUYS={4:[["Walk across a whole country",{A:5,H:1},15,42],["A year around the world, now, not later",{A:6,L:1},120,44],["Build a boat in the garage, then sail it",{P:5,A:2},45,38],["The studio you drew on napkins",{P:6},140,32],["Coach the kids nobody else coaches",{G:5,L:1},3,36],["Be there every day for the people you love",{L:5},0,42],["A house where the whole family fits",{L:6},380,14],["Pay for ten kids to go to college",{G:7},500,8],["A wing of the hospital, with your name on it",{G:9,F:5},1300,12]],
+5:[["See every place on the old list",{A:6,P:1},140,42],["The night train, one suitcase, no ticket back",{A:4,L:1},14,38],["Lessons in the thing you never dared",{P:4},12,32],["Write it all down, for whoever comes next",{P:3,F:2},2,36],["Open your kitchen to the whole street on Sundays",{L:3,G:2},8,30],["A big table by the sea, every summer",{L:6,H:1},360,20],["The best doctors, and a garden",{H:5},240,16],["Give your town a library",{G:8,F:3},900,16],["A foundation that goes on without you",{G:9,F:6},1900,16]]};
 const HOMES=[
  {id:"condo",t:"Small condo",v:300,n:"Two rooms, thin walls, ten minutes from everything.",fx:{A:1}},
  {id:"fixer",t:"Old house that needs work",v:260,n:"Cheap for a reason. There go your weekends.",fx:{P:1},fix:1},
@@ -463,5 +474,5 @@ const RC=[
 ["coin","Someone wants to buy it","They stand in the kitchen and name a number.",[["Sell it",{sellr:1}],["Keep it",{P:1}]]],
 ["coin","Short stays?","Travelers pay more than a tenant. They also lose the keys.",[["Try it for a year",{hl:1},{odds:.55,win:["Full all summer.",{mo:5}],lose:["Two good months and one party.",{mo:-2}]}],["One tenant, one lease",{H:1}]]]
 ];
-return {TIES:TIES,BIZ:BIZ,FULL:FULL,HAP:HAP,REN:REN,RC:RC,HOMES:HOMES,LETS:LETS,LAY:LAY,MAJORS:MAJORS,JOBS:JOBS,CAR:CAR,HOURS:HOURS,OPEN:OPEN,EARLY:EARLY,KIN:KIN,kin:kin,at:at,PPL:PPL,NAMES:NAMES,EV:EV,BZ:BZ,MEET:MEET,meetOdds:meetOdds,bizOdds:bizOdds};
+return {SOC:SOC,BUYS:BUYS,TIES:TIES,BIZ:BIZ,FULL:FULL,HAP:HAP,REN:REN,RC:RC,HOMES:HOMES,LETS:LETS,LAY:LAY,MAJORS:MAJORS,JOBS:JOBS,CAR:CAR,HOURS:HOURS,OPEN:OPEN,EARLY:EARLY,KIN:KIN,kin:kin,at:at,PPL:PPL,NAMES:NAMES,EV:EV,BZ:BZ,MEET:MEET,meetOdds:meetOdds,bizOdds:bizOdds};
 })();

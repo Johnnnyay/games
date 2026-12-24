@@ -31,13 +31,15 @@ function block(s,n){ // the first thing that's missing, in words, or ""
 const weight=function(s,opts,icon){ if(!opts.length) return 1; const l=needs(opts,icon).filter(function(n){ return !!block(s,n); }).length; return l===opts.length?.12:l?.6:1; };
 
 /* a business. b: an entry of NL.BIZ. Stage of life, a mentor and your free hours change what it costs, how fast it grows and what it pays */
-const COST={1:1,2:1,3:1.25,4:1.25}, GROW={1:.4,2:1,3:1,4:.8,5:.6,6:.4};
+const COST={1:1,2:1,3:1.25,4:1.25}, GROW={1:.3,2:1,3:1,4:.9,5:.6,6:.4};
 const biz={
   cost:function(b,ch,how){ return +(b.m*(COST[ch]||1.25)*(how==="self"?2:1)).toFixed(2); },
   /* side: next to a job or school */
-  hours:function(b,side,lvl,how,help){ const late=lvl>=6, h=b.h[(side?0:2)+(late?1:0)]+(late&&how!=="mentor"?(side?3:10):0); return Math.max(3,h-(help?(side?5:14):0)); },
-  pay:function(b,lvl,how,ch,help){ return ch===1?lvl*lvl*.3*b.y:lvl*lvl*1.4*b.y*(help?.88:1)-(how==="self"?Math.min(8,b.m):0); },
-  grow:function(b,how,ch,free){ return (how==="mentor"?.14:.06)*b.g*(GROW[ch]||1)*(free<8?.6:1); },
+  hours:function(b,side,lvl,how,help){ const late=lvl>=5, h=b.h[(side?0:2)+(late?1:0)]+(late&&how!=="mentor"?(side?3:10):0); return Math.max(3,h-(lvl>=3&&how==="mentor"?side?2:4:0)-(help?(side?5:14):0)); },
+  pay:function(b,lvl,how,ch,help){ return ch===1?lvl*lvl*.3*b.y:lvl*lvl*2.9*b.y*(help?.88:1)-(how==="self"?Math.min(8,b.m):0); },
+  grow:function(b,how,ch,free){ return (how==="mentor"?.2:.09)*b.g*(GROW[ch]||1)*(free<8?.6:1); },
+  /* what someone would pay for it, and what's left when a manager runs it: a few hours a week, and part of the money */
+  price:function(pay,lvl){ return Math.round(Math.max(0,pay)*(4+.4*lvl)); }, MGR:5, MGRPAY:.7, RUNS:4,
   /* s also has exp, tech */
   block:function(s,b,how){ if(b.exp&&s.exp<b.exp) return {k:"skill",t:"Needs "+b.exp+" years in one job. You have "+s.exp+"."}; if(b.tech&&!s.tech) return {k:"skill",t:"You'd need to know how to build it."};
     const c=biz.cost(b,s.ch,how), h=biz.hours(b,s.side,2,how); if(h>s.free) return {k:"time",t:"Needs "+h+" free hours a week. You have "+Math.round(s.free)+"."};
@@ -46,6 +48,14 @@ const biz={
   /* what to put on the table: what fits you, and something that doesn't yet */
   offer:function(s,list,how,mix){ const l=mix(list.filter(function(b){ return s.ch===1?b.young:!b.young; })), ok=l.filter(function(b){ return !biz.block(s,b,how); }), no=l.filter(function(b){ return ok.indexOf(b)<0; }); return ok.slice(0,no.length?2:3).concat(no).slice(0,3).sort(function(a,b){ return a.m-b.m; }); }
 };
+/* Money you own can work for you: 5% a year. When what you own brings in as much as your life costs, work is a choice.
+   std: what a year costs once you stop, from the life you were used to. It never asks for more than you have coming in */
+const own={ RATE:.05,
+  /* what a year costs. w: pay from a job or a pension, b: from a business */
+  /* or enough put away to carry you to the pension at 62, with something left */
+  bridge:function(m,need,age,has){ return age>=46&&m>=(62-age)*Math.max(0,need-has)+360; },
+  cost:function(w,b,retired,debt){ return retired?8+.85*w+.55*b:(Math.max(w+b>30?0:14-.62*b,Math.min(11+.81*Math.min(w,150),3+.93*w))+.74*Math.max(0,w-150)+.62*b)*(debt?.94:1); },
+  std:function(pay){ return Math.min(90,22+.2*Math.max(0,pay)); } };
 /* A career. The ladders are in life.js (CAR). j: the job, w: where someone is on it: {rung, re: years on this step, exp: years in the job, skill, push: 0 just enough, 1 a steady week, 2 all in}
    Work is a vehicle. It isn't worth points itself: it brings money, and some Impact and Fame, and it takes hours. Long weeks take Health and Love (game.js, year).
    A step comes up when you've put in the years and have the Skill for it. The last one also wants you all in, and it's a gamble */
@@ -93,5 +103,5 @@ const spareTime=function(ch,free){ return free<16?(free-16)*.012:ch===1?free/150
 const TIGHT=22, tired=function(fx){ const o=Object.assign({},fx); Object.keys(LET).forEach(function(k){ if(k!=="F"&&o[k]>1) o[k]--; }); return o; };
 /* how easy it is to meet someone, when your week is full */
 const meet=function(free){ return free<10?.5:free<20?.8:1; };
-return {TIGHT:TIGHT,tired:tired,spareTime:spareTime,career:career,hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
+return {own:own,TIGHT:TIGHT,tired:tired,spareTime:spareTime,career:career,hard:hard,risks:risks,tide:tide,lean:lean,need:need,needs:needs,block:block,weight:weight,biz:biz,meet:meet,LET:LET};
 })();
