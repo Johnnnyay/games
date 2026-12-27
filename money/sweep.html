@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sweep</title><style>body{margin:0}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style><script>
+/* Test page: plays whole games at several screen sizes at once. RES at the end of the line */
+window.OUT={}; const G=+(new URLSearchParams(location.search).get("g")||3), S=(new URLSearchParams(location.search).get("s")||"1280x800,1280x720,1920x1080,375x812,375x667,500x714,768x1024").split(","); let x=0;
+["en","zh"].forEach(function(l){ S.forEach(function(s,i){ const w=s.split("x"), f=document.createElement("iframe"); f.width=w[0]; f.height=w[1]; f.style.left=(i*180)+"px"; f.style.top=(l==="en"?0:380)+"px"; f.style.transform="scale(.14)"; f.src="../money.html?test=1&lang="+l+"&n="+i; document.documentElement.appendChild(f); f.onload=function(){ setTimeout(function(){ const d=f.contentDocument, j=d.createElement("script"); j.src="money/autoplay.js?"+Date.now(); j.onload=function(){ f.contentWindow.AUTO(G); OUT[l+" "+s]=f.contentWindow; }; d.head.appendChild(j); },1500); }; }); });
+window.REPORT=function(){ return Object.keys(OUT).map(function(k){ const r=OUT[k].RES||{}; return k+": "+r.games+(r.done?" done":"")+" free "+r.free+" over "+JSON.stringify(r.over)+" bad "+JSON.stringify(r.bad)+" err "+JSON.stringify(r.err); }); };
+</script>

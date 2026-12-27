@@ -1,0 +1,3 @@
+/* Test helper, not loaded by the game: puts a game in progress into storage, then reload and press Continue. CRAFT("pick",{...}) */
+window.CRAFT=function(step,o){ o=o||{}; const r=o.r||4, G={v:1,dice:o.dice||12345,r:r,step:step,players:[],offer:o.offer||null,res:o.res||null,news:[],ans:""}; MR.use(G); const C=NK.CHARS, mk=function(i,c,h,j,cpu){ return MR.newP({id:i,name:i?C[c].name:"Johnny",cpu:cpu,look:NK.read(C[c].id+".0.buggy"),hue:h,job:j}); };
+  G.players=[mk(0,2,1,o.job||"designer"),mk(1,8,0,"cafe","biz"),mk(2,4,3,"nurse","mix"),mk(3,10,5,"teacher","assets")]; for(let i=1;i<r;i++) G.players.slice(1).forEach(function(p){ MR.cpu(p,i); }); Object.assign(G.players[0],o.p||{}); localStorage.setItem("money-v1",JSON.stringify(G)); return G; };
