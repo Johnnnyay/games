@@ -34,7 +34,7 @@ const esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"
 let paused=false, life=0, waits=[], rush=false; const quick=function(){ return TEST||rush; }, held=function(){ return paused&&!(G&&G.table); };
 const later=function(ms,f){ const w={r:function(){ if(w.ok) return; w.ok=true; waits.splice(waits.indexOf(w),1); f(); }}; waits.push(w); setTimeout(function go(){ if(w.ok) return; if(held()) setTimeout(go,120); else w.r(); },ms); };
 const wait=function(ms){ return quick()?Promise.resolve():new Promise(function(r){ later(ms/spd(),r); }); }, offscreen=function(w){ later((w.d-w.t)*1000,function(){ w.fn(1); w.r(); }); };
-const tween=function(ms,fn){ if(quick()){ fn(1); return Promise.resolve(); } return new Promise(function(r){ const w={t:0,d:ms/spd()/1000,fn:fn,r:r}; if(G&&G.table&&document.hidden) offscreen(w); else tweens.push(w); }); };
+const tween=function(ms,fn){ if(quick()){ fn(1); return Promise.resolve(); } return new Promise(function(r){ const w={t:0,d:ms/spd()/1000,fn:fn,r:r}; if(G&&G.table&&document.hidden) return offscreen(w); tweens.push(w); /* a screen that draws too slowly must not hold the others up */ if(G&&G.table) later(w.d*1000+600,function(){ const i=tweens.indexOf(w); if(i<0) return; tweens.splice(i,1); w.fn(1); r(); }); }); };
 /* a phone in a pocket draws nothing, but a shared game goes on without it */
 document.addEventListener("visibilitychange",function(){ if(document.hidden&&G&&G.table) tweens.splice(0).forEach(offscreen); });
 /* finish everything on its way at once, or drop it */
