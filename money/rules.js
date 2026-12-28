@@ -7,11 +7,11 @@ const START=25, YEARS=2, ROUNDS=10, MONTHS=24, CASH0=3000, FUND=.004, CARD=.02, 
 const JOBS={
  cafe:{pay:3400,cost:3000,h:16,good:"brunch"}, teacher:{pay:4200,cost:3700,h:16,good:"tutor"}, designer:{pay:4200,cost:3650,h:12,good:"photo"},
  electrician:{pay:4400,cost:3750,h:12,good:"repair"}, nurse:{pay:5900,cost:5000,h:10,good:"online"}, engineer:{pay:8000,cost:6400,h:10,good:"web"}};
-/* cost, income a month, hours a week. odds: [chance, income if it works, income if not]. once: busy for one round only */
+/* cost, income a month, hours a week. luck: better business odds for good. rest: better odds for the next two years of business only. odds: [chance, income if it works, income if not]. once: busy for one round only */
 const ASSETS={room:{cost:2000,inc:500,h:2}, vending:{cost:7000,inc:150,h:3}, parking:{cost:25000,inc:130,h:0}, flat:{cost:50000,inc:300,h:2,many:5}, shop:{cost:15000,h:0,odds:[.6,250,0]}, templ:{cost:500,h:8,once:1,odds:[.5,200,20]}};
 const BIZ={tutor:{cost:500,h:6,x:.8}, web:{cost:500,h:8,x:1}, photo:{cost:3000,h:8,x:.9}, online:{cost:4000,h:8,x:1.1}, brunch:{cost:6000,h:10,x:1.1}, repair:{cost:8000,h:10,x:1.25}};
 const LV=[0,300,900,2000,3300];
-const LIFE={parents:{cost:6000,photo:1}, learn:{h:4,photo:1}, dog:{bill:150,h:3,photo:1}, car:{bill:500,photo:1}, small:{bill:-450}, cert:{cost:4000,h:6,once:1,pay:400}};
+const LIFE={parents:{cost:6000,rest:.2,photo:1}, learn:{h:4,photo:1}, dog:{bill:150,h:3,luck:.1,photo:1}, car:{bill:500,photo:1}, small:{bill:-450}, cert:{cost:4000,h:6,once:1,pay:400}};
 const LUCK=["bonus","raise","raise","mentor","client","market","refund","friend","tooth","carfix"];
 const DREAMS=["home","away","little","book","teach","corner"];
 
@@ -22,7 +22,7 @@ const pickOf=function(l){ return l[Math.floor(rand()*l.length)]; };
 const shuffle=function(l){ const a=l.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(rand()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; };
 
 function newP(o){ const J=JOBS[o.job]; return {id:o.id,name:o.name,cpu:o.cpu||"",look:o.look,hue:o.hue,job:o.job,cash:CASH0,fund:0,debt:0,pay:J.pay,cost:J.cost,h:J.h,used:0,
-  items:[],biz:null,shops:[],bonus:0,quit:false,free:0,luck:shuffle(LUCK),had:[],photos:[],dreams:[],closed:0,keep:null,small:false,car:false,dog:false,guitar:false,gone:0}; }
+  items:[],biz:null,shops:[],bonus:0,rest:0,quit:false,free:0,luck:shuffle(LUCK),had:[],photos:[],dreams:[],closed:0,keep:null,small:false,car:false,dog:false,guitar:false,gone:0}; }
 const age=function(r){ return START+YEARS*r; };
 const bizInc=function(p){ return p.biz?Math.round(LV[p.biz.lv]*BIZ[p.biz.k].x):0; };
 const things=function(p){ return p.items.reduce(function(s,i){ return s+i.inc; },0)+p.shops.reduce(function(s,i){ return s+i.inc; },0); };
@@ -46,9 +46,9 @@ function luck(p,r){ const k=p.luck[r-1], o={k:k,cash:0}; const get=function(n){ 
   if(k==="mentor") p.bonus+=.15; if(k==="client"){ o.alt=p.biz?0:1; get(p.biz?4000:1000); }
   if(k==="market"){ if(things(p)>0){ const was=things(p); p.items.concat(p.shops).forEach(function(i){ i.inc=Math.round(i.inc*1.1); }); o.more=things(p)-was; } else { o.alt=1; get(1500); } }
   if(k==="refund") get(1500); if(k==="friend") photo(p,"friend",r); if(k==="tooth") lose(4000); if(k==="carfix") lose(2500); return o; }
-const chance=function(p,k){ return Math.min(TOP,UP+p.bonus+(JOBS[p.job].good===k?.1:0)+(p.quit?.1:0)); };
+const chance=function(p,k){ return Math.min(TOP,UP+p.bonus+(p.rest||0)+(JOBS[p.job].good===k?.1:0)+(p.quit?.1:0)); };
 /* two years of business: up a level, the same, or back one. From the first level, back means it closes */
-function grow(p){ const b=p.biz, up=chance(p,b.k), x=rand(), o={k:b.k,from:b.lv,up:up,x:x}; if(x<up) b.lv=Math.min(4,b.lv+1); else if(x>1-DOWN) b.lv--; o.to=b.lv; if(b.lv===0) shut(p); return o; }
+function grow(p){ const b=p.biz, up=chance(p,b.k), x=rand(), o={k:b.k,from:b.lv,up:up,x:x}; if(x<up) b.lv=Math.min(4,b.lv+1); else if(x>1-DOWN) b.lv--; o.to=b.lv; p.rest=0; if(b.lv===0) shut(p); return o; }
 function shut(p){ p.used-=BIZ[p.biz.k].h; p.biz=null; p.closed++; p.bonus=Math.round((p.bonus+.1)*100)/100; }
 function hand(p){ const b=p.biz; p.shops.push({k:b.k,lv:b.lv,inc:Math.round(bizInc(p)*KEEP)}); p.used-=BIZ[b.k].h; p.biz=null; }
 const photo=function(p,k,r){ p.photos.push({k:k,at:age(r)}); };
@@ -61,7 +61,7 @@ function why(p,kind,k){ const c=kind==="a"?ASSETS[k]:kind==="b"?BIZ[k]:LIFE[k]; 
 function take(p,kind,k,r){ const o={kind:kind,k:k}; 
   if(kind==="a"){ const c=ASSETS[k]; o.pay=pay(p,c.cost); let inc=c.inc; if(c.odds){ o.x=rand(); o.win=o.x<c.odds[0]; inc=o.win?c.odds[1]:c.odds[2]; } if(!c.many) p.had.push("a-"+k); o.inc=inc; if(inc) p.items.push({k:k,inc:inc}); else p.gone++; if(!c.once) p.used+=c.h; }
   if(kind==="b"){ o.pay=pay(p,BIZ[k].cost); p.biz={k:k,lv:1}; p.used+=BIZ[k].h; }
-  if(kind==="l"){ const c=LIFE[k]; if(!p.had.includes(k)) p.had.push(k); if(c.cost) o.pay=pay(p,c.cost); if(c.bill) p.cost+=c.bill; if(c.h&&!c.once) p.used+=c.h; if(c.pay) p.pay+=c.pay; if(c.photo) photo(p,k,r); if(k==="small") p.small=true; if(k==="dog") p.dog=true; if(k==="car") p.car=true; if(k==="learn") p.guitar=true; }
+  if(kind==="l"){ const c=LIFE[k]; if(!p.had.includes(k)) p.had.push(k); if(c.cost) o.pay=pay(p,c.cost); if(c.bill) p.cost+=c.bill; if(c.h&&!c.once) p.used+=c.h; if(c.pay) p.pay+=c.pay; if(c.luck) p.bonus=Math.round((p.bonus+c.luck)*100)/100; if(c.rest) p.rest=c.rest; if(c.photo) photo(p,k,r); if(k==="small") p.small=true; if(k==="dog") p.dog=true; if(k==="car") p.car=true; if(k==="learn") p.guitar=true; }
   return o; }
 function dream(p,k,r){ p.dreams.push(k); photo(p,"d-"+k,r); }
 function quit(p){ p.quit=true; } function back(p){ p.quit=false; } const canBack=function(p){ return p.quit&&hours(p)-40>=0; };
