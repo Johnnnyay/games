@@ -5,7 +5,7 @@ const MT = (function(){
 const D={
  title:["Put Your Money to Work","让钱去上班"],
  sub:["From 25 to 45, build a street that pays for your life","从 25 岁到 45 岁，盖一条能养活你的小街"],
- play:["Play","开始"], cont:["Continue","接着玩"], contAt:["age {0}","{0} 岁"], how:["How it works","怎么玩"], more:["All games","全部游戏"],
+ play:["Play","开始"], cont:["Continue","接着玩"], contAt:["age {0}","{0} 岁"], how:["How it works","怎么玩"],
  note:["Game numbers, made up to keep the game fair and quick. Real pay and returns will differ.","游戏里的数字是为了好玩而设的，和真实收入、真实回报不是一回事。"],
  ver:["Version","版本"], newest:["the newest","已是最新"], newer:["a newer version is out","有新版本"], upd:["A newer version of this game is out.","这个游戏有新版本了。"], reload:["Reload","刷新"],
  no3d:["This game draws in 3D, and this browser has 3D turned off. Open it in the newest Chrome, Safari or Edge.","这个游戏是 3D 画面，这个浏览器没有打开 3D。请用最新的 Chrome、Safari 或 Edge 打开。"],
@@ -18,10 +18,24 @@ const D={
  how2:["What you own stands on your street and pays you every month.","你买下的东西会站在街上，每个月给你交钱。"],
  how3:["A business starts as a folding table. Once it has a helper, you can hand it over: it pays half, and your time comes back.","生意从一张折叠桌开始。有了帮手就能交给别人管，收入剩一半，时间全还给你。"],
  how4:["When what you own covers your monthly costs, you're free. Then come the dreams.","资产收入盖过每月开销的那天，你就自由了，接下来轮到梦想。"],
- got:["Got it","明白了"],
+ got:["Got it","明白了"], done2:["Done","好了"],
 
- age:["Age {0}","{0} 岁"], round:["Round {0} of {1}","第 {0} 轮，共 {1} 轮"], carry:["What you own carries <b>{0}%</b> of your life","你的资产撑起了 <b>{0}%</b> 的生活"], carryFree:["Your street pays for your whole life","这条街养得起你的生活了"],
- cash:["cash","现金"], fund:["fund","基金"], hours:["free hours","小时空闲"], card:["card debt","信用卡"],
+ /* playing together */
+ friends:["Play with friends","和朋友一起玩"], frP:["Open a room and send the link, or type in a room code.","开一个房间，把链接发给大家。或者输入朋友的房间号。"], openR:["Open a room","开房间"], codePh:["Room code","房间号"], joinB:["Join","进入"], backTo:["Back to room {0}","回到房间 {0}"],
+ entering:["Going into room {0}","正在进入房间 {0}"], joinH:["{0} is in room {1}","{0}在房间 {1} 等你"], joinN:["{0} and {1} more are in room {2}","{0}等 {1} 人在房间 {2} 等你"], enter:["Go in","进房间"], needName:["Write your name, so your friends know it's you.","写上名字，朋友才认得出你。"],
+ wbH:["Welcome back","欢迎回来"], wbGo:["Go on as {0}","继续当{0}"], wbNew:["I'm someone else","我是另一个人"],
+ lobH:["Room {0}","房间 {0}"], lobP:["Send the link. Whoever opens it shows up here.","把链接发给大家，打开的人会出现在这里。"], copy:["Copy the link","复制链接"], copied:["Copied","复制好了"],
+ mTable:["Same screen","同一个画面"], mTableP:["You take turns. Everyone sees the same screen and watches each move.","大家轮流玩，所有人看着同一个画面，每一步都看得到。"], mFast:["Fast version","加速版"], mFastP:["Everyone plays at once, and you wait for each other at 35.","各玩各的，到 35 岁等齐了再往下走。"],
+ turnsN:["{0} people, {1} turns in all","{0} 个人，一共 {1} 回合"], tooMany:["One screen fits up to 8 people. With more, pick the fast version.","同一个画面最多 8 个人，人再多就选加速版。"], aloneT:["Start alone and three computer neighbors move in.","现在开始的话，会有三位电脑邻居陪你。"],
+ startB:["Start","开始"], waitHost:["{0} will start the game","等{0}开始"], edit:["Change my character","换个样子"], leaveR:["Leave the room","离开房间"], leaveRP:["Your street stays in the game, and the computer plays your turns.","你的街会留在这一局，轮到你时由电脑来走。"], leaveRF:["Your street stops here.","你的街就停在这里了。"], remove:["Remove {0}","移出{0}"], hostT:["host","房主"], youT:["you","你"],
+ yourTurn:["Your turn","轮到你了"], turnOf:["{0}'s turn","轮到{0}"], offl:["{0} lost the connection","{0}掉线了"], autoB:["Play this turn for them","替 TA 走这一轮"], autoDid:["The computer played this turn. {0}","电脑代走了一轮。{0}"], autoNone:["The computer played this turn for {0}","电脑替{0}走了这一轮"],
+ watching:["You're watching this game. The next one has a street for you.","这一局先看着，下一局就有你的街。"], waitOn:["{0} moves everyone on","等{0}点继续"], gateW:["Waiting for {0}","在等{0}"], gateYou:["Everyone who is here has arrived.","在场的都到了。"], dontWait:["Go on without them","先走，不等了"],
+ againAll:["Play again together","一起再玩一局"], waitAgain:["{0} can start another game","等{0}再开一局"], againQ:["Someone is still playing. Start over for everyone?","还有人没玩完，要让大家一起重新开始吗？"], againP:["This game ends for everyone and you all meet in the lobby.","这一局到此为止，所有人回到等候室。"], backLob:["Start over together","大家重新开始"],
+ endAllH:["45. These are the streets you built","45 岁，这是大家盖的街"], mine:["My 20 years","我的这二十年"], askAll:["Everyone in the room can see it","房间里的人都看得到"], recon:["Reconnecting","正在重连"],
+ no_gone:["This room has closed","这个房间已经关了"], no_full:["This room is full","这个房间满了"], no_removed:["The host took you off the list","房主把你移出了房间"], no_ended:["The room has closed","房间关了"], no_net:["Can't reach the room. Check the connection and try again.","连不上房间，检查一下网络再试。"], no_code:["A room code is 5 letters or numbers","房间号是 5 位字母和数字"], alone:["The room has closed. You can finish your street here.","房间关了，你可以在这里把这条街玩完。"],
+
+ age:["Age {0}","{0} 岁"], round:["Round {0} of {1}","第 {0} 轮，共 {1} 轮"], carry:["What you own carries <b>{0}%</b> of your life","你的资产撑起了 <b>{0}%</b> 的生活"], carryT:["This street carries <b>{0}%</b> of life","资产撑起了 <b>{0}%</b> 的生活"], carryFreeT:["This street pays for a whole life","这条街养得起一家的生活了"], carryFree:["Your street pays for your whole life","这条街养得起你的生活了"],
+ cash:["cash","现金"], fund:["fund","基金"], hours:["h free","小时空闲"], card:["card debt","信用卡"],
  ledger:["Money","账本"], album:["Album","相册"], streets:["Neighbors","邻居"], menu:["Menu","菜单"],
 
  payH:["{0} to {1}","{0} 到 {1} 岁"], payP:["Two years of pay, bills and everything in between.","两年的工资进来，两年的账单出去。"], payQ:["No boss, no paycheck. The street paid the bills.","没有老板，也没有工资，账单由这条街来付。"],
@@ -38,7 +52,7 @@ const D={
  pickH:["Pick one","选一张"], pickP:["Or keep your money and your time.","也可以都不选。"], own:["OWN","资产"], business:["BUSINESS","生意"], life:["LIFE","生活"], dreamT:["DREAM","梦想"],
  take:["Take it","就这张"], none:["None of these","都不选"], none2:["Sure? Pass this round","确定，这轮都不选"],
  after:["After this: {0} in hand, {1} a month to spare, {2} free hours","选了以后：手上 {0}，每月余 {1}，每周空 {2} 小时"], afterNeg:["After this: {0} in hand, and every month runs {1} short","选了以后：手上 {0}，每个月还差 {1}"],
- wMoney:["{0} short","还差 {0}"], wHours:["Needs {0} more free hours","每周还缺 {0} 小时"], fromFund:["uses {0} of your fund","会用掉基金 {0}"],
+ wMoney:["{0} short","还差 {0}"], wHours:["Needs {0} h more a week","每周还缺 {0} 小时"], fromFund:["uses {0} of your fund","会用掉基金 {0}"],
  onceH:["{0} h a week, this round only","每周 {0} 小时，只忙这一轮"], extra:["{0}% chance it works","{0}% 机会做成"], from_to:["{0} to {1} a month","每月 {0} 到 {1}"], perkY:["You're good at this: +10% odds","你擅长这个：机会多 10%"], photoC:["a photo for the album","相册多一张"],
  running:["Running now: {0}","正在做：{0}"], runP:["{0} a month, {1} hours a week. One business at a time.","每月 {0}，每周 {1} 小时。一次只做一个生意。"], handBtn:["Hand it over","交给别人管"], handHint:["At “A helper” you can hand it over.","做到“有帮手”就能交给别人管。"], handLast:["Last round: hand it over now and it counts as yours to keep.","最后一轮了，现在交出去，就算你的资产。"],
  handQ:["{0}: hand it over?","把{0}交给别人管？"], handP:["A manager takes the keys. It pays you {0} a month instead of {1}, and gives you back {2} hours a week.","店长接过钥匙。每月给你 {0}（原来是 {1}），每周还你 {2} 小时。"], handY:["Hand over the keys","交钥匙"], notYet:["Not yet","先不交"],
@@ -78,7 +92,8 @@ const L={
  "k-bonus":["The company had a good year and remembered you.","公司今年不错，也没忘了你。"],"k-raise":["The pay goes up. Somehow, so does lunch.","工资涨了，午饭也跟着吃得好了一点。"],"k-mentor":["Twenty years in business, and they like the way you ask questions.","人家做了二十年生意，就喜欢你会问问题。"],"k-client":["“You have to try them. Tell them I sent you.”","“你一定要找他，就说是我介绍的。”"],"k-market":["Rents went up, and so did what you own.","租金涨了，你手上的东西也跟着值钱了。"],"k-refund":["You filled in the form right.","表填对了，钱退回来了。"],"k-friend":["Two hours at the door, still saying goodbye.","在门口说了两个小时的再见。"],"k-tooth":["It waited until you had plans.","它专挑你有安排的那天疼。"],"k-carfix":["Right outside the mechanic, at least.","还好就坏在修车铺门口。"],
  "k-dinner":["They still can't find anything without you.","你走以后，他们到现在什么都找不到。"],"k-back":["Two weeks of help, paid at a proper rate.","去帮了两个星期，这次按顾问的价钱算。"]};
 const E={cash:["{0} in hand","手上 {0}"],raise:["+$250 pay a month, +$100 costs a month","工资每月 +$250，开销每月 +$100"],mentor:["Your businesses have 15% better odds from now on","以后做生意，升级机会多 15%"],market:["What you own pays {0} more a month","资产每月多收 {0}"],photo:["A photo for the album","相册多了一张照片"]};
-let lang="en"; const fill=function(s,a){ return s.replace(/\{(\d)\}/g,function(_,i){ return a[+i]==null?"":a[+i]; }); };
+let lang="en"; /* in Chinese, a name in Latin letters gets a little air on both sides */
+const CJK=/[\u4e00-\u9fff]/, LAT=/[A-Za-z0-9]/; const fill=function(s,a){ return s.replace(/\{(\d)\}/g,function(_,i,at,all){ let v=a[+i]==null?"":String(a[+i]); if(lang==="zh"&&v){ if(LAT.test(v[0])&&CJK.test(all[at-1]||"")) v=" "+v; if(LAT.test(v[v.length-1])&&CJK.test(all[at+3]||"")) v+=" "; } return v; }); };
 const T=function(k){ const v=D[k]; return v?fill(v[lang==="zh"?1:0],[].slice.call(arguments,1)):k; };
 return {T:T,name:function(k){ return (N[k]||[k,k])[lang==="zh"?1:0]; },line:function(k){ return (L[k]||["",""])[lang==="zh"?1:0]; },fx:function(k){ return fill(E[k][lang==="zh"?1:0],[].slice.call(arguments,1)); },get lang(){ return lang; },set:function(v){ lang=v==="zh"?"zh":"en"; document.documentElement.lang=lang; },D:D,N:N,L:L};
 })();

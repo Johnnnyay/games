@@ -69,13 +69,13 @@ function sellCar(p){ p.car=false; p.cost-=LIFE.car.bill; }
 function split(p,cash){ const all=p.cash+p.fund; cash=Math.max(0,Math.min(all,cash)); p.cash=cash; p.fund=all-cash; }
 function endRound(p,r){ if(!p.free&&freeNow(p)){ p.free=r; return true; } return false; }
 
-/* a neighbor's two years. Styles: mix, biz, assets, saver, random */
-function cpu(p,r){ const news=[]; collect(p); luck(p,r);
-  if(p.biz){ const g=grow(p); if(g.to===0) news.push(["shut",g.k]); else if(p.biz&&(p.biz.lv===4||p.biz.lv===3&&(rand()<.4||r===ROUNDS))){ news.push(["hand",g.k]); hand(p); } else if(g.to>g.from) news.push(["up",g.k,g.to]); }
-  const o=offers(p), A=!why(p,"a",o.a), B=!why(p,"b",o.b), Lf=!why(p,"l",o.l), s=p.cpu; let c="";
+/* a neighbor's two years. Styles: mix, biz, assets, saver, random. at: how much of it is already played, when the computer steps in for someone (1 paid, 2 luck, 3 business, 4 card, 5 savings) */
+function cpu(p,r,at,off){ at=at||0; const news=[]; if(at<1) collect(p); if(at<2) luck(p,r);
+  if(p.biz&&at<3){ const g=grow(p); if(g.to===0) news.push(["shut",g.k]); else if(p.biz&&(p.biz.lv===4||p.biz.lv===3&&(rand()<.4||r===ROUNDS))){ news.push(["hand",g.k]); hand(p); } else if(g.to>g.from) news.push(["up",g.k,g.to]); }
+  if(at<4){ const o=at===3&&off||offers(p), A=!why(p,"a",o.a), B=!why(p,"b",o.b), Lf=!why(p,"l",o.l), s=p.cpu; let c="";
   if(s==="saver") c=""; else if(s==="assets") c=A?"a":""; else if(s==="biz") c=B?"b":A?"a":""; else if(s==="random") c=pickOf(["l",""].concat(A?["a"]:[],B?["b"]:[])); else c=B&&rand()<.8?"b":rand()<.4?"l":A?"a":"l";
   if(c==="l"&&p.free&&rand()<.7){ const d=DREAMS.filter(function(k){ return !p.dreams.includes(k); }); if(d.length){ const k=pickOf(d); dream(p,k,r); news.push(["dream",k]); c=""; } }
-  if(c==="l"&&!Lf) c=""; if(c){ const w=take(p,c,o[c],r); news.push([c,o[c],w.inc]); }
-  if(p.cash>5000) split(p,5000); if(endRound(p,r)) news.unshift(["free"]); if(canQuit(p)){ quit(p); if(!p.free) news.unshift(["quit"]); } if(p.free===r&&!p.dreams.length){ dream(p,pickOf(DREAMS),r); } return news; }
+  if(c==="l"&&!Lf) c=""; if(c){ const w=take(p,c,o[c],r); news.push([c,o[c],w.inc]); } }
+  if(p.cash>5000&&at<5) split(p,5000); if(endRound(p,r)) news.unshift(["free"]); if(canQuit(p)){ quit(p); if(!p.free) news.unshift(["quit"]); } if(p.free===r&&!p.dreams.length){ dream(p,pickOf(DREAMS),r); } return news; }
 return {START:START,YEARS:YEARS,ROUNDS:ROUNDS,MONTHS:MONTHS,FUND:FUND,CARD:CARD,DOWN:DOWN,JOBS:JOBS,ASSETS:ASSETS,BIZ:BIZ,LV:LV,LIFE:LIFE,LUCK:LUCK,DREAMS:DREAMS,use:use,rand:rand,pickOf:pickOf,shuffle:shuffle,newP:newP,age:age,bizInc:bizInc,things:things,fundInc:fundInc,passive:passive,wage:wage,interest:interest,monthIn:monthIn,monthOut:monthOut,hours:hours,cover:cover,freeNow:freeNow,canQuit:canQuit,collect:collect,luck:luck,chance:chance,grow:grow,shut:shut,hand:hand,offers:offers,why:why,take:take,dream:dream,quit:quit,back:back,canBack:canBack,sellCar:sellCar,split:split,endRound:endRound,cpu:cpu};
 })();
