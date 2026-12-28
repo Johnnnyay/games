@@ -113,6 +113,13 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 @media(max-width:760px) and (max-height:740px){.panel.card:not(.wide):has(.opts>button:nth-child(4)) .art{display:none}}
 @media(max-width:760px) and (max-height:760px){.panel.dress{max-height:76dvh}.panel.dress .tiles .th,.panel.dress .tiles.car .th{height:37px}}
 @media(prefers-reduced-motion:reduce){#roll,.panel,#banner,#big{animation:none}}
+/* a shared screen: someone else's turn */
+.watch [data-v],.watch [data-p],.watch [data-ok]{pointer-events:none}.picked{background:var(--sun)!important;box-shadow:0 0 0 4px var(--pink),0 4px 0 var(--line)}.dim{opacity:.4}
+.watch .off{background:var(--soft);box-shadow:none;border-color:transparent}
+#roll.off{background:var(--cream);color:var(--ink);font-size:20px;padding:10px 26px;animation:none;opacity:1}
+#stand{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:11;background:var(--cream);max-width:calc(100vw - 24px)}#stand:active{transform:translate(-50%,3px)}
+#chips.tap .chip{pointer-events:auto;cursor:pointer}
+.lob .crowd{flex:none}@media(min-width:761px){.panel.lob{display:grid;grid-template-columns:1fr 1fr;width:min(660px,100%)}.lob>*{grid-column:1/-1}.lob .len:not(.play){grid-column:auto}}@media(min-width:761px) and (max-height:860px){.panel.lob{gap:9px;padding:14px 20px 18px}.lob .how{display:none}}@media(max-width:760px) and (min-height:741px) and (max-height:860px){.panel.lob{gap:9px}.lob .how{display:none}.lob .len small{font-size:12px;line-height:1.2}.lob .len button{padding:6px}}@media(max-width:760px) and (max-height:740px){.panel.lob{gap:7px;padding:11px 13px 15px}.lob .how,.lob .len:not(.play) small{display:none}.lob .len button{padding:5px 6px;justify-content:center}.lob .crowd{max-height:90px}.lob .link{padding:6px 10px}.lob .copy button,.lob .btns button{padding:7px 10px}.lob .go{padding:9px 14px}}
 </style>
 <canvas id="c" aria-label="A 3D road through the chapters of a life"></canvas>
 <div id="hud" hidden><div id="chips"></div><div id="chapwrap"><div id="chap"></div><div id="line"></div></div><div id="dock"><button type="button" id="roll" hidden>Roll</button><div id="me"></div></div></div>
@@ -122,11 +129,12 @@ button.chip{pointer-events:auto;box-shadow:none;border-color:var(--line);font-we
 <button type="button" id="gear" aria-label="Menu"><span></span></button>
 <div id="shade" class="shade" hidden><div id="panel" class="panel" role="dialog" aria-modal="true"></div></div>
 <div id="mshade" class="shade" hidden><div id="mpanel" class="panel" role="dialog" aria-modal="true"></div></div>
+<button type="button" id="stand" hidden></button>
 <div id="upd" hidden><span id="updt"></span><button type="button" id="updgo">Reload now</button></div>
 <script>
 /* The pre-commit hook rewrites this time on every commit that touches this file.
    The game lives in ninety/*.js and loads with this stamp, so touch this file whenever those change. */
-const BUILD = "2026-12-24T03:19:35Z";
+const BUILD = "2026-12-28T03:17:30Z";
 const SELF = document.currentScript ? document.currentScript.textContent : "";
 if(/[?&]v=/.test(location.search)) history.replaceState(null, "", location.pathname + location.hash);
 ["engine","lang","looks","more","life","lives","rules","ties","net","world","themes","ways","gameworld","game"].forEach(function(f){ const s = document.createElement("script"); s.src = "ninety/" + f + ".js?v=" + encodeURIComponent(BUILD); s.async = false; document.head.appendChild(s); });
